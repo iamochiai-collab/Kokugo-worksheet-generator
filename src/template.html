@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第47版(2026-11-26)">
+<meta name="app-version" content="第48版(2026-11-30)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -587,8 +587,8 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .vocab .v { display: flex; align-items: flex-end; gap: 6px; font-size: 10pt; }
 .vocab .v .n { min-width: 2.3em; font-size: 9pt; color: #333; }
 .vocab .v .word { min-width: 6em; font-weight: bold; }
-.vocab .v .line { flex: 1; border-bottom: 1.2px solid var(--rule); height: 5mm; }
-.vocab .v .line .ans.vm { font-size: 8.5pt; }
+.vocab .v .line { flex: 1; border-bottom: 1.2px solid var(--rule); min-height: 5mm; }
+.vocab .v .line .ans.vm { font-size: 8.5pt; line-height: 1.25; display: inline-block; }
 .q-read.vq-list .q .word { font-weight: bold; margin-right: 0.3em; }
 
 .ans-list { margin-top: 8mm; }
@@ -1391,6 +1391,22 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     return a;
   }
+  /* 記号で えらぶ 問題の 正解の いち(0=ア,1=イ,2=ウ)を、1枚の 中で ばらけさせる。
+     ア・イ・ウを 同じ 数ずつ(あまりは ランダム)ならべて まぜ、同じ 記号が 3つ つづかない ように する */
+  function spreadAnswers(k, n, rng) {
+    const base = [];
+    while (base.length < k) base.push(...shuffled([...Array(n).keys()], rng));
+    let a = shuffled(base.slice(0, k), rng);
+    const bad = (x) => x.some((v, i) => i >= 2 && v === x[i - 1] && v === x[i - 2]);
+    for (let t = 0; t < 30 && bad(a); t++) a = shuffled(a, rng);
+    return a;
+  }
+  // 正解(c[a])を いち pos に おき、のこりの 選択肢は まぜて ならべる
+  function placeAnswer(c, a, pos, rng) {
+    const rest = shuffled(c.filter((_, i) => i !== a), rng);
+    const out = rest.slice(0, pos).concat([c[a]], rest.slice(pos));
+    return { c: out, a: pos };
+  }
 
   /* ===== 語を 漢字の ぶぶんと おくりがなに 分ける ===== */
   function splitWord(w, r) {
@@ -1475,11 +1491,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         genre: story.genre,
         passage: story.passage,
         vocab: story.vocab,
-        questions: story.questions.map((q) => {
-          // 選択肢を シードで 並べかえて、正解の かたよりを なくす
-          const order = shuffled([0, 1, 2].slice(0, q.c.length), rng);
-          return { q: q.q, c: order.map((i) => q.c[i]), a: order.indexOf(q.a) };
-        })
+        // 選択肢を シードで 並べかえ、1枚の 中で 正解が ア・イ・ウに ばらける ように する
+        questions: ((pos) => story.questions.map((q, i) =>
+          Object.assign({ q: q.q }, placeAnswer(q.c, q.a, Math.min(pos[i], q.c.length - 1), rng))))(spreadAnswers(story.questions.length, 3, rng))
       };
       // 語句の 問題: えらぶ(3つの 意味から)か 書く(調べて 書く)
       sheet.vmode = ["choice", "none"].includes(vmode) ? vmode : "write";
@@ -1514,14 +1528,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function vocabQ(vocab, g, rng, worst) {
     if (!vocab || !vocab.length || vocab.some((w) => !VM[w])) return null;
     const pool = vocabPoolOf(g), own = new Set(vocab.map((w) => VM[w]));
-    return vocab.map((w) => {
+    const pos = worst ? null : spreadAnswers(vocab.length, 3, rng);
+    return vocab.map((w, k) => {
       const m = VM[w], cls = vClass(m);
       let cand = pool.filter((x) => !own.has(x) && vClass(x) === cls);
       if (cand.length < 2) cand = pool.filter((x) => !own.has(x));
       const picks = worst ? cand.slice().sort((a, b) => b.length - a.length).slice(0, 2) : shuffled(cand, rng).slice(0, 2);
       const opts = [m].concat(picks);
-      const order = worst ? [1, 2, 0] : shuffled([0, 1, 2], rng);
-      return { w, c: order.map((i) => opts[i]), a: order.indexOf(0) };
+      if (worst) return { w, c: [picks[0], picks[1], m], a: 2 };
+      return Object.assign({ w }, placeAnswer(opts, 0, Math.min(pos[k], opts.length - 1), rng));
     });
   }
 
@@ -4043,6 +4058,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/11/30", t: "文章読解:答えの 記号が ア・イ・ウに ばらける ように", g: 4, sel: '.kk-card[data-story]', opts: { vmode: "choice" } },
     { d: "26/11/26", t: "漢字練習帳:学年を 書かずに「漢字練習 No.1」に", g: 3, sel: '.kk-card[data-kind="renshu"]' },
     { d: "26/11/26", t: "ことば あそび:クロスワード(絵が ヒント)・しりとり めいろ・ことばの かいだん", g: 0, sel: '.yj-card[data-ykind="play"]' },
     { d: "26/11/26", t: "漢字練習帳(1字ずつ):書き順・音訓・画数・ことば → なぞって 書く", g: 3, sel: '.kk-card[data-kind="renshu"]' },
