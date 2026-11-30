@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第48版(2026-11-30)">
+<meta name="app-version" content="第49版(2026-11-30)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -536,6 +536,32 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .sheet.tk .wbox.mid .cell { width: 17mm; height: 15.5mm; }
 .sheet.tk .wbox.small .cell { width: 15mm; height: 14.5mm; }
 .sheet.tk .wbox .cell .ans { font-size: 22pt; }
+/* 書く ますを 大きく(ふつう・大きい 字の どちらにも) */
+.sheet.bigbox .wbox .ruby { font-size: 13pt; line-height: 1.2; }
+.sheet.bigbox .wbox .cell { width: 19mm; height: 18mm; }
+.sheet.bigbox .wbox.mid .cell { width: 16.5mm; height: 16mm; }
+.sheet.bigbox .wbox.small .cell { width: 14mm; height: 14mm; }
+.sheet.bigbox .wbox .cell .ans { font-size: 22pt; }
+.sheet.tk.bigbox .wbox .ruby { font-size: 16pt; }
+.sheet.tk.bigbox .wbox .cell { width: 27mm; height: 24mm; }
+.sheet.tk.bigbox .wbox.mid .cell { width: 23mm; height: 21mm; }
+.sheet.tk.bigbox .wbox.small .cell { width: 19mm; height: 18mm; }
+.sheet.tk.bigbox .wbox .cell .ans { font-size: 30pt; }
+/* 文が 長くて 1行に 入らない ときは、ますの 横はばだけ ちぢめる(ふつうの ますの はばまで)。2行に しない */
+.sheet.bigbox .item:not(.r) > .body { display: flex; align-items: flex-end; white-space: nowrap; min-width: 0; }
+.sheet.bigbox .item:not(.r) > .body > .wbox { flex: 0 100 auto; min-width: 0; }
+.sheet.bigbox .item:not(.r) > .body > .pre, .sheet.bigbox .item:not(.r) > .body > .post { flex: 0 1 auto; white-space: normal; }
+.sheet.bigbox .wbox .cells { width: 100%; }
+.sheet.bigbox .wbox .cell { flex: 1 1 auto; min-width: 16mm; }
+.sheet.bigbox .wbox.mid .cell { min-width: 13.5mm; }
+.sheet.bigbox .wbox.small .cell { min-width: 11.5mm; }
+.sheet.tk.bigbox .wbox .cell { min-width: 20mm; }
+.sheet.tk.bigbox .wbox.mid .cell { min-width: 17mm; }
+.sheet.tk.bigbox .wbox.small .cell { min-width: 15mm; }
+/* 番号は 文の 行と 同じ 高さに そろえる(ますから はじまる 問題でも) */
+.sheet.bigbox .item:not(.r) { align-items: flex-end; }
+.sheet.bigbox .item:not(.r) > .n { line-height: 25.3pt; }
+.sheet.tk.bigbox .item:not(.r) > .n { line-height: 30.4pt; }
 
 /* ふりがな */
 ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height: 1; }
@@ -1145,6 +1171,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   </label>
   <label class="check sheet-only kk-only"><input id="f-model" type="checkbox"> お手本（うすい字）</label>
   <label class="check sheet-only kk-only"><input id="f-tk" type="checkbox"> 大きい 字(1れつ)</label>
+  <label class="check sheet-only kk-only"><input id="f-big" type="checkbox"> 書く ますを 大きく</label>
   <label class="check sheet-only"><input id="f-ans" type="checkbox" checked> 答えのページ</label>
   <label class="check sheet-only kk-only"><input id="f-anslist" type="checkbox"> 答えは 一覧で</label>
   <label class="check sheet-only" title="文章や 絵の プリントで 下が 大きく あいた ときに、中身を すこし 大きく します"><input id="f-fit" type="checkbox" checked> 下が あいたら 大きく する</label>
@@ -1439,7 +1466,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // grade は 子どもの 学年(見出しの 字と ふりがなの 基準)。
   // gRead・gWrite・gStory は 読み・書き・長文の 学年(なければ grade と 同じ)。
   // exclude: 出さない 語(まとめて 何まいも 作る とき、まえの ページと かぶらないように)
-  function buildSheet({ grade, kind, level, count, seed, no, nRead, nWrite, gRead, gWrite, gStory, furi, genre, tk, exclude, vmode, stdir }) {
+  function buildSheet({ grade, kind, level, count, seed, no, nRead, nWrite, gRead, gWrite, gStory, furi, genre, tk, big, exclude, vmode, stdir }) {
     VM_OVERRIDE = ["choice", "none"].includes(vmode) ? vmode : "write";
     gRead = gRead || grade; gWrite = gWrite || grade; gStory = gStory || grade; furi = furi || "none";
     genre = genreFor(gStory, genre);
@@ -1473,7 +1500,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       });
     }
     const sheet = { grade, gRead, gWrite, gStory, furi, genre, kind, level, count, seed, no, groups,
-                    tk: !!tk && kind !== "long", label: BANKS[grade - 1].label };
+                    tk: !!tk && kind !== "long", big: !!big && kind !== "long", label: BANKS[grade - 1].label };
     if (kind === "long" && hasLong(gStory)) {
       // えらんだ 漢字の 数と いっしょに 1枚に 入る 話だけから えらぶ
       const L = layoutOf("long", gStory, furi, genre);
@@ -1561,15 +1588,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     // 大きい 字(特別支援学校むけ)。1れつに 1問ずつ
     tk:     { base: 48.5, group: 28, read: 16.6, write: 26.4, limit: 292, cap: 10, top: 12, cols: 1 }
   };
+  // 書く ますを 大きく した とき(書きの 1行が 高く なる)
+  const WRITE_NL = 30.6, WRITE_TL = 34.8;
+  LAYOUT.normalL = Object.assign({}, LAYOUT.normal, { write: WRITE_NL });
+  LAYOUT.tkL = Object.assign({}, LAYOUT.tk, { write: WRITE_TL });
   const DEFAULTS = { both: [8, 8], read: [16, 0], write: [0, 12], long: [4, 8] };
   const TK_DEFAULTS = { both: [4, 4], read: [8, 0], write: [0, 6] };
   // 大きい 字の ときは レイアウトの 種類を "tk" に して 見つもる
-  const layoutKind = (kind, tk) => (tk && kind !== "long" ? "tk" : kind);
+  const layoutKind = (kind, tk, big) => (kind === "long" ? kind : (tk ? "tk" : "normal") + (big ? "L" : ""));
   // grade は 長文の 学年。furi は ふりがな("none" / "over" / "all")。genre は ジャンル(なければ すべて)
   // 土台は「学年:ジャンル」ごとにも 測って あるので、ジャンルを しぼると その ジャンルの 話の 長さで 見つもる
   function layoutOf(kind, grade, furi, genre) {
-    if (kind === "tk") return LAYOUT.tk;
-    if (kind !== "long") return LAYOUT.normal;
+    if (kind !== "long") return LAYOUT[kind] || LAYOUT.normal;
     const table = tbl(furi && furi !== "none" ? "longBaseR" : "longBase");
     const key = genre && genre !== "all" ? `${grade}:${genre}` : null;
     const base = (key && table[key]) || table[grade] || tbl("longBase")[grade] || LAYOUT.long.base;
@@ -1702,7 +1732,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }).join("");
     const box = `<span class="wbox${item.head.length > 3 ? " small" : item.head.length === 3 ? " mid" : ""}">` +
       `<span class="ruby">${esc(item.ruby)}</span><span class="cells">${cells}</span></span>`;
-    const sentence = esc(item.s).replace("{}", box + esc(item.tail));
+    // 前と 後ろの 文を span に 分ける(書く ますを 大きく した ときに、ますの はばと 文の おりかえしを 調整する ため)
+    const at = item.s.indexOf("{}");
+    const pre = at < 0 ? item.s : item.s.slice(0, at), post = at < 0 ? "" : item.tail + item.s.slice(at + 2);
+    const sentence = (pre ? `<span class="pre">${esc(pre)}</span>` : "") + box + (post ? `<span class="post">${esc(post)}</span>` : "");
     return `<div class="item">${n}<span class="body">${sentence}</span></div>`;
   }
 
@@ -1759,7 +1792,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     // 問題が 少ないときは、あまった 高さを 行の あいだと 大問の あいだに 同じだけ くばる
     const nr = sheet.groups.filter((g) => g.type === "read").reduce((s, g) => s + g.items.length, 0);
     const nw = sheet.groups.filter((g) => g.type === "write").reduce((s, g) => s + g.items.length, 0);
-    const lk = layoutKind(sheet.kind, sheet.tk);
+    const lk = layoutKind(sheet.kind, sheet.tk, sheet.big);
     const gs = sheet.gStory || sheet.grade;
     const L = layoutOf(lk, gs, furi, sheet.genre);
     let slots = sheet.groups.reduce((s, g) => s + Math.ceil(g.items.length / (L.cols || 2)), 0);
@@ -1771,7 +1804,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const storyOnly = sheet.kind === "long" && sheet.story && !sheet.groups.length;
     const tate = storyOnly && sheet.tate;
     const extra = storyOnly ? 0 : slots ? Math.max(0, Math.min(L.cap, (L.limit - used) / slots)) : 0;
-    return `<div class="sheet g${gs}${opt.answer ? " answer" : ""}${sheet.kind === "long" ? " long" : ""}${sheet.tk ? " tk" : ""}` +
+    return `<div class="sheet g${gs}${opt.answer ? " answer" : ""}${sheet.kind === "long" ? " long" : ""}${sheet.tk ? " tk" : ""}${sheet.big ? " bigbox" : ""}` +
       `${sheet.story && furi !== "none" ? " furi" : ""}${tate ? " tate stv" : ""}"` +
       ` style="--row-extra:${extra.toFixed(2)}mm">` +
       `<div class="sheet-head"><span class="label">${lab.title}</span>` +
@@ -3060,7 +3093,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
-                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
+                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
   const gradeLabel = (g) => (g === 0 ? "ようじ" : BANKS[g - 1].label);
 
@@ -3069,7 +3102,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
   // 読みと 書きの 数を そろえる。入らない ときは、さわって いない ほうを へらす
   function settleCounts(changed) {
-    const kind = layoutKind(state.kind, state.tk);
+    const kind = layoutKind(state.kind, state.tk, state.big);
     let note = "";
     if (!fits(kind, state.nRead, state.nWrite, state.gStory, state.furi, state.genre)) {
       if (changed === "write") {
@@ -3175,8 +3208,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (storyOnly) kind = "long";
     if (kind === "long" && !hasLong(state.gStory)) kind = "both";
     state.tk = $("f-tk").checked;
+    state.big = $("f-big").checked;
+    if (changedId === "f-big") store.set("bigBox", state.big ? "1" : "0");
     const longChanged = (kind === "long") !== (state.kind === "long");
-    if (changedId === "f-kind" || changedId === "f-tk" || longChanged ||
+    if (changedId === "f-kind" || changedId === "f-tk" || changedId === "f-big" || longChanged ||
         (kind === "long" && ["f-grade", "f-gstory", "f-genre"].includes(changedId))) {
       [state.nRead, state.nWrite] = countsFor(kind);
     } else {
@@ -3193,11 +3228,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
   // 種類を えらんだ ときの 読み・書きの 数(大きい 字なら 少なめ)
   function countsFor(kind) {
-    if (state.tk && kind !== "long") return TK_DEFAULTS[kind].slice();
-    return defaultCounts(kind, state.gStory, state.furi, state.genre);
+    const c = state.tk && kind !== "long" ? TK_DEFAULTS[kind].slice() : defaultCounts(kind, state.gStory, state.furi, state.genre);
+    // 書く ますを 大きく した ときは、入る ところまで 書きを へらす
+    if (state.big && kind !== "long") {
+      const lk = layoutKind(kind, state.tk, true);
+      while (c[1] > 2 && !fits(lk, c[0], c[1], state.gStory, state.furi, state.genre)) c[1] -= 2;
+    }
+    return c;
   }
   function countOptions(kind, which) {
-    kind = layoutKind(kind, state.tk);
+    kind = layoutKind(kind, state.tk, state.big);
     const out = [];
     for (let n = 0; n <= layoutOf(kind, state.gStory, state.furi, state.genre).top; n += 2) {
       const alone = which === "read" ? fits(kind, n, 0, state.gStory, state.furi, state.genre)
@@ -3309,7 +3349,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-rn").value = String(state.rn);
       $("f-rtext").value = state.rtext;
       for (const id of ["f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ans", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
-                        "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-stdir"]) $(id).closest("label").hidden = true;
+                        "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
       $("f-seed").value = String(state.seed);
       return;
     }
@@ -3338,7 +3378,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (g >= 7) state.klearn = "this";
       $("f-klearn").value = state.klearn;
       $("f-klearn").closest("label").hidden = !!(kt && kt.nofuri) || !["over", "kana"].includes(state.kfuri);
-      for (const id of ["f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-stdir"]) $(id).closest("label").hidden = true;
+      for (const id of ["f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
       $("f-seed").value = String(state.seed);
       return;
     }
@@ -3365,6 +3405,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     $("f-stdir").closest("label").hidden = !storyOnly;
     $("f-tk").checked = state.tk;
     $("f-tk").closest("label").hidden = isLong;
+    $("f-big").checked = state.big;
+    // 書きの 問題が ある ときだけ
+    $("f-big").closest("label").hidden = isLong || !state.nWrite;
     $("f-level").value = String(state.level);
     $("f-read").innerHTML = countOptions(state.kind, "read");
     $("f-write").innerHTML = countOptions(state.kind, "write");
@@ -4058,6 +4101,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/11/30", t: "漢字の 書き:「書く ますを 大きく」を えらべる", g: 3, sel: '.kk-card[data-kind="write"]', opts: { big: true } },
     { d: "26/11/30", t: "文章読解:答えの 記号が ア・イ・ウに ばらける ように", g: 4, sel: '.kk-card[data-story]', opts: { vmode: "choice" } },
     { d: "26/11/26", t: "漢字練習帳:学年を 書かずに「漢字練習 No.1」に", g: 3, sel: '.kk-card[data-kind="renshu"]' },
     { d: "26/11/26", t: "ことば あそび:クロスワード(絵が ヒント)・しりとり めいろ・ことばの かいだん", g: 0, sel: '.yj-card[data-ykind="play"]' },
@@ -4220,7 +4264,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const keys = st.grade === 0 ? ["grade", ...FAV_Y]
       : st.kind === "kimari" ? ["grade", "kind", "ktopic", "rcase", "rstyle", "kfuri", "klearn"]
       : st.kind === "renshu" ? ["grade", "kind", "rn", "rtext"]
-      : ["grade", "gRead", "gWrite", "gStory", "furi", "genre", "vmode", "kind", "level", "nRead", "nWrite", "tk", "stdir"];
+      : ["grade", "gRead", "gWrite", "gStory", "furi", "genre", "vmode", "kind", "level", "nRead", "nWrite", "tk", "big", "stdir"];
     const o = {};
     for (const k of keys) o[k] = st[k];
     return o;
@@ -4534,6 +4578,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       store.set("panelMini", on ? "1" : "0");
     });
     if (store.get("panelMini") === "1") setMini(true);
+    state.big = store.get("bigBox") === "1";
     if (store.get("autoFit") === "0") $("f-fit").checked = false;
     $("f-fit").addEventListener("change", () => {
       store.set("autoFit", $("f-fit").checked ? "1" : "0");
@@ -4726,7 +4771,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-tk", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);

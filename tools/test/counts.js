@@ -16,7 +16,7 @@ const path = require('path');
     const bad = [];
     let n = 0, maxH = 0, worst = '', combos = 0;
     const jobs = [];
-    for (const kind of ['both', 'tk', 'long']) {  // tk = 大きい 字(1れつ)
+    for (const kind of ['both', 'tk', 'normalL', 'tkL', 'long']) {  // tk = 大きい 字(1れつ)、〜L = 書く ますを 大きく
       const grades = kind === 'long' ? Object.keys(T.READS).map(Number) : [1, 2, 3, 4, 5, 6, 7];
       // 長文は ふりがな なし と すべての 漢字に ふりがな(いちばん 高く なる)の 両方を 調べる
       for (const furi of kind === 'long' ? ['none', 'all'] : ['none'])
@@ -40,7 +40,7 @@ const path = require('path');
       for (const level of kind === 'long' ? [2] : [1, 3]) for (const seed of seeds) {
         // 子どもの 学年は 1(ふりがなが いちばん 多く つく)、長文の 学年は g
         const s = T.buildSheet({ grade: furi === 'none' ? g : 1, gRead: g, gWrite: g, gStory: g, furi,
-                                 kind: kind === 'tk' ? 'both' : kind, tk: kind === 'tk', level, seed, no: 1, nRead: r, nWrite: w, genre });
+                                 kind: kind === 'long' ? kind : 'both', tk: kind.startsWith('tk'), big: kind.endsWith('L'), level, seed, no: 1, nRead: r, nWrite: w, genre });
         if (kind === 'long' && genre !== 'all' && s.story.genre !== genre)
           bad.push(`${kind} 学年${g} ${genre} seed${seed}: ジャンルが ${s.story.genre}`);
         for (const answer of [false, true]) {
@@ -54,6 +54,14 @@ const path = require('path');
           if (h > 297.5) bad.push(`${where}: ${h.toFixed(1)}mm`);
           const items = el.querySelectorAll('.item').length;
           if (items !== r + w) bad.push(`${where}: 問題が ${items} 問`);
+          // 横の はみ出し(文が 2行に なる・となりの 列に かかる)
+          for (const it of el.querySelectorAll('.item:not(.r)')) {
+            const b = it.querySelector('.body'), bx = it.querySelector('.wbox');
+            if (b.scrollWidth > b.clientWidth + 1 || it.getBoundingClientRect().right > it.parentElement.getBoundingClientRect().right + 1 ||
+                (kind.endsWith('L') && b.getBoundingClientRect().bottom > bx.getBoundingClientRect().bottom + 3)) {
+              bad.push(`${where}: 横に はみ出し「${it.textContent.slice(0, 20)}」`); break;
+            }
+          }
         }
       }
     }
