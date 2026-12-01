@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第53版(2026-12-02)">
+<meta name="app-version" content="第54版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -1457,9 +1457,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const allow = level === 1 ? [1, 2] : level === 3 ? [2, 3] : [1, 2, 3];
     let pool = bank.filter((e) => allow.includes(e.lv));
     if (pool.length < n * 3) pool = bank.slice();
-    const L = pool.length, at = (seed - 1) * n, round = Math.floor(at / L), start = at % L;
-    const deck = shuffled(pool, makeRng(strHash(key) + round * 7919));
-    const order = deck.slice(start).concat(deck.slice(0, start), bank.filter((e) => !pool.includes(e)));
+    const order = deckSeq(pool, n, seed, key, pool.length).map((x) => x[0]).concat(bank.filter((e) => !pool.includes(e)));
     const out = [];
     for (const e of order) {
       if (out.length >= n) break;
@@ -1881,6 +1879,24 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // データの «教科書¦ハイフン¦1音ずつ» から えらぶ(tools/make_romaji.py が 作る)
   const RSTYLES = ["std", "hyp", "sep"];
   const hasRstyle = (id) => /^romaji(0[4-9]|1[0-2])$/.test(id || "");
+  // 山札:list を key で きまった じゅんに まぜ、シード 1 から じゅんに n こずつ くばる。
+  // 1まわり したら まぜなおした 山札から つづける(さかいめの まいも 前の まいと かさならない)。
+  // 返す ものは [もの, まわった 回数] の ならび。extra こ よぶんに 返す(とばす ものが ある とき用)
+  function deckSeq(list, n, seed, key, extra) {
+    const L = list.length, out = [];
+    if (!L) return out;
+    const decks = {};
+    const deckOf = (r) => decks[r] || (decks[r] = shuffled(list, makeRng(strHash(key) + r * 7919)));
+    const at = (seed - 1) * n, want = Math.min(L, n + (extra || 0)), seen = new Set();
+    // さかいめで 前の 山札と 次の 山札に またがっても、同じ ものは 1回だけ
+    for (let j = at; out.length < want && j < at + 2 * L; j++) {
+      const r = Math.floor(j / L), x = deckOf(r)[j % L];
+      if (seen.has(x)) continue;
+      seen.add(x); out.push([x, r]);
+    }
+    return out;
+  }
+
   // 文字列から きまった 数を 作る(山札の まぜかたを 単元ごとに きめる ため)
   function strHash(str) {
     let h = 2166136261;
@@ -1920,12 +1936,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       let picked;
       if (sec.seq) picked = Array.from({ length: Math.min(sec.n, sec.items.length) }, (_, k) => sec.items[((seed - 1) * sec.n + k) % sec.items.length]);
       else {
-        const L = sec.items.length, at = (seed - 1) * sec.n, round = Math.floor(at / L);
-        const deck = shuffled(sec.items, makeRng(strHash(t.id + "/" + sec0.title) + round * 7919));
-        const start = at % L;
-        const order = deck.slice(start).concat(deck.slice(0, start));
-        const ok = order.filter((it) => !used.has(keyOf(it)));
-        picked = shuffled((ok.length >= sec.n ? ok : order).slice(0, sec.n), rng);
+        // 同じ #かぎ の 問題(「暑い・熱い」の 文 いくつか など)は 1つの「組」。山札は 組で つくり、1まいに 1組 1問。
+        // 組の 中の どの 文を 出すかは、まわる たびに かえる(ちがう プリントで 同じ 文が 出にくい)
+        const groups = new Map();
+        sec.items.forEach((it, i) => { const k = keyOf(it) || "@" + i; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); });
+        const order = deckSeq([...groups.entries()], sec.n, seed, t.id + "/" + sec0.title, groups.size);
+        const ok = order.filter(([[k]]) => !used.has(k));
+        picked = shuffled((ok.length >= sec.n ? ok : order).slice(0, sec.n), rng)
+          .map(([[k, list], round]) => list[(strHash(k) + round) % list.length]);
       }
       for (const it of picked) used.add(keyOf(it));
       const items = picked.map((it) => {
@@ -2702,9 +2720,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       // (おまかせの ときは、その テーマが 何回め かで かぞえる)
       const W = s.theme.words, wn = Math.max(3, Math.min(7, W.length, Number(ywn) || 7));
       const k = auto ? Math.floor((seed - 1) / t.length) : seed - 1;
-      const at = k * wn, start = at % W.length;
-      const deck = shuffled(W, makeRng(strHash("yw" + ti) + Math.floor(at / W.length) * 7919));
-      s.words = deck.slice(start).concat(deck.slice(0, start)).slice(0, wn);
+      s.words = deckSeq(W, wn, k + 1, "yw" + ti).map((x) => x[0]);
     } else {
       s.play = yplay && yplay !== "mix" ? yplay : PLAY_ORDER[(seed - 1) % PLAY_ORDER.length];
       s.data = PLAYS[s.play](rng);
@@ -4163,6 +4179,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "同じ 読み方の 漢字・まちがえやすい 漢字・同音異義語:組と 文を ふやし、作る たびに ちがう 文が 出る", g: 4, sel: '.km-card[data-topic="doukun"]' },
     { d: "26/12/02", t: "漢字の 読み書き:語を 約400 ふやして 学年の 漢字を ぜんぶ 入れ、続けて 作っても 同じ 語が 出にくく", g: 3, sel: '.kk-card[data-kind="both"]' },
     { d: "26/12/02", t: "ことばを なぞろう:テーマの ことばを 14語に ふやす", g: 0, sel: '.yj-card[data-ykind="word"]' },
     { d: "26/12/02", t: "ことばの きまり:問題を 約680問 ふやし、続けて 作っても 同じ 問題が 出にくく", g: 4, sel: '.km-card[data-topic="doukun"]' },
