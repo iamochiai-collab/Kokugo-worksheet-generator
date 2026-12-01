@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第52版(2026-12-02)">
+<meta name="app-version" content="第53版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -2695,11 +2695,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.items = items;
       s.cards = shuffled(items.map((it) => it.ch), rng);
     } else if (ykind === "word") {
-      const t = YD.themes;
-      s.theme = t[ytheme === "auto" || ytheme == null ? (seed - 1) % t.length : Number(ytheme) % t.length];
-      // ywn: 1まいの ことばの かず(3〜7)。7より 少ない ときは シードで えらぶ
-      const wn = Math.max(3, Math.min(s.theme.words.length, Number(ywn) || s.theme.words.length));
-      s.words = wn >= s.theme.words.length ? s.theme.words.slice() : shuffled(s.theme.words, rng).slice(0, wn);
+      const t = YD.themes, auto = ytheme === "auto" || ytheme == null;
+      const ti = auto ? (seed - 1) % t.length : Number(ytheme) % t.length;
+      s.theme = t[ti];
+      // ywn: 1まいの ことばの かず(3〜7)。テーマの ことば(14語)を 山札に して、シードの じゅんに ywn こずつ 使う
+      // (おまかせの ときは、その テーマが 何回め かで かぞえる)
+      const W = s.theme.words, wn = Math.max(3, Math.min(7, W.length, Number(ywn) || 7));
+      const k = auto ? Math.floor((seed - 1) / t.length) : seed - 1;
+      const at = k * wn, start = at % W.length;
+      const deck = shuffled(W, makeRng(strHash("yw" + ti) + Math.floor(at / W.length) * 7919));
+      s.words = deck.slice(start).concat(deck.slice(0, start)).slice(0, wn);
     } else {
       s.play = yplay && yplay !== "mix" ? yplay : PLAY_ORDER[(seed - 1) % PLAY_ORDER.length];
       s.data = PLAYS[s.play](rng);
@@ -4158,6 +4163,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "漢字の 読み書き:語を 約400 ふやして 学年の 漢字を ぜんぶ 入れ、続けて 作っても 同じ 語が 出にくく", g: 3, sel: '.kk-card[data-kind="both"]' },
+    { d: "26/12/02", t: "ことばを なぞろう:テーマの ことばを 14語に ふやす", g: 0, sel: '.yj-card[data-ykind="word"]' },
     { d: "26/12/02", t: "ことばの きまり:問題を 約680問 ふやし、続けて 作っても 同じ 問題が 出にくく", g: 4, sel: '.km-card[data-topic="doukun"]' },
     { d: "26/12/01", t: "ようじの たて書き:なまえ(4字)・ならべかえで ますが 切れるのを 直す", g: 0, sel: '.yj-card[data-ykind="name"]', opts: { ytate: "v" } },
     { d: "26/12/01", t: "ふりがな:的(まと)・実(み)・種(たね)・鏡(かがみ)、一回(いっかい)などの 読みを 直す", g: 7, sel: '.kk-card[data-story]', opts: { furi: "all" } },
