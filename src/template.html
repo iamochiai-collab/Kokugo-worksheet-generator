@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第51版(2026-12-01)">
+<meta name="app-version" content="第52版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -1848,6 +1848,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // データの «教科書¦ハイフン¦1音ずつ» から えらぶ(tools/make_romaji.py が 作る)
   const RSTYLES = ["std", "hyp", "sep"];
   const hasRstyle = (id) => /^romaji(0[4-9]|1[0-2])$/.test(id || "");
+  // 文字列から きまった 数を 作る(山札の まぜかたを 単元ごとに きめる ため)
+  function strHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+    return (h >>> 0) % 1000003;
+  }
+
   function buildKimariSheet({ grade, ktopic, seed, no, rcase, kfuri, klearn, rstyle }) {
     const t = kimariTopicFor(grade, ktopic, seed);
     const si = Math.max(0, RSTYLES.indexOf(rstyle));
@@ -1874,11 +1881,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         if (p[0] === "w") longest = Math.max(longest, kmLen(p[1]));
         if (p[0] === "wl") longestL = Math.max(longestL, kmLen(p[1]));
       }
-      const pool = sec.items.filter((it) => !used.has(keyOf(it)));
       // seq: 前から じゅんばんに(シード 1 → 1〜n こめ、シード 2 → その つぎ …)
-      const picked = sec.seq
-        ? Array.from({ length: Math.min(sec.n, sec.items.length) }, (_, k) => sec.items[((seed - 1) * sec.n + k) % sec.items.length])
-        : shuffled(pool.length >= sec.n ? pool : sec.items, rng).slice(0, sec.n);
+      // それ いがいは「山札」:単元と 大問で きまった じゅんに まぜた 問題を、シード 1 から じゅんに n こずつ 使う。
+      // シード 1・2・3 … と 作ると、ぜんぶ 出きるまで 同じ 問題が 出ない。1まわり したら まぜなおす
+      let picked;
+      if (sec.seq) picked = Array.from({ length: Math.min(sec.n, sec.items.length) }, (_, k) => sec.items[((seed - 1) * sec.n + k) % sec.items.length]);
+      else {
+        const L = sec.items.length, at = (seed - 1) * sec.n, round = Math.floor(at / L);
+        const deck = shuffled(sec.items, makeRng(strHash(t.id + "/" + sec0.title) + round * 7919));
+        const start = at % L;
+        const order = deck.slice(start).concat(deck.slice(0, start));
+        const ok = order.filter((it) => !used.has(keyOf(it)));
+        picked = shuffled((ok.length >= sec.n ? ok : order).slice(0, sec.n), rng);
+      }
       for (const it of picked) used.add(keyOf(it));
       const items = picked.map((it) => {
         if (it.order) {
@@ -4110,6 +4125,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "ことばの きまり:問題を 約680問 ふやし、続けて 作っても 同じ 問題が 出にくく", g: 4, sel: '.km-card[data-topic="doukun"]' },
     { d: "26/12/01", t: "ようじの たて書き:なまえ(4字)・ならべかえで ますが 切れるのを 直す", g: 0, sel: '.yj-card[data-ykind="name"]', opts: { ytate: "v" } },
     { d: "26/12/01", t: "ふりがな:的(まと)・実(み)・種(たね)・鏡(かがみ)、一回(いっかい)などの 読みを 直す", g: 7, sel: '.kk-card[data-story]', opts: { furi: "all" } },
     { d: "26/11/30", t: "漢字の 書き:「書く ますを 大きく」を えらべる", g: 3, sel: '.kk-card[data-kind="write"]', opts: { big: true } },
