@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第50版(2026-12-01)">
+<meta name="app-version" content="第51版(2026-12-01)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -946,6 +946,8 @@ body[data-orient="l"] { --paper-w: 297mm; --paper-h: 210mm; }
 .sheet.stv .vocab .v .word { min-width: 0; min-inline-size: 5em; }
 .sheet.stv .vocab .v .line { height: auto; width: auto; flex: 1; block-size: 7mm; border: 0; border-inline-start: 0; border-left: 1.2px solid var(--rule); }
 .sheet.yj.tate .yj-rows .yn { writing-mode: horizontal-tb; }
+/* なまえ:見出し(よく みよう・なぞろう・かいて みよう)の 高さを そろえて、ますの 上の はしを ならべる */
+.sheet.yj.tate .nm-lbl { width: auto; inline-size: 26mm; }
 .sheet.yj.tate .yj-row { flex-direction: column; align-items: flex-start; gap: 3mm; }
 .sheet.yj.tate .yj-rows.ana { flex-direction: column; justify-content: space-evenly; align-items: flex-start; overflow: hidden; }
 .sheet.yj.tate .ana-item { gap: 3mm; }
@@ -3068,8 +3070,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const chars = s.name ? [...s.name] : [" ", " ", " ", " ", " "].map(() => "");
       const nCh = chars.filter((c) => c !== " ").length || 5;
       const nGap = chars.filter((c) => c === " ").length;
-      // たて書き(A4 よこ)では、見出しの 字を のぞいた たかさ 約106mm に 入る 大きさまで
-      const size = Math.min(nCh <= 4 ? 26 : nCh <= 6 ? 22 : 18, s.tate ? 106 / (nCh + nGap * 0.45) : 99);
+      // たて書き(A4 よこ)では、番号と 見出し(高さ 26mm に そろえる)を のぞいた たかさ 約96mm に 入る 大きさまで
+      const size = Math.min(nCh <= 4 ? 26 : nCh <= 6 ? 22 : 18, s.tate ? 96 / (nCh + nGap * 0.45) : 99);
       const line = (cls) => `<div class="wline nm" style="--mb:${size}mm">` +
         chars.map((c) => c === " " ? `<span class="gap"></span>` : ybox(cls === "blank" ? "" : c, cls === "blank" ? "" : cls)).join("") + `</div>`;
       const rows = [["model", "よく みよう"], ["trace", "なぞろう"], ["trace", "なぞろう"], ["blank", "かいて みよう"], ["blank", "かいて みよう"]]
@@ -3539,9 +3541,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     // 4本線の 字が わくから はみ出す ときも ちぢめる(2だんの はばが せまい ため)
     const lines = [...box.querySelectorAll(".km-4l")];
-    const over = () => box.scrollWidth > box.clientWidth + 2 || box.scrollHeight > box.clientHeight + 2 ||
+    const parts = [...box.querySelectorAll(".ybox, .mb, .wline, img, .acard, .yn")];
+    // 1px より 大きく はみ出したら ちぢめる(2px まで 見のがすと、ますの 下の 線が 切れる ことが あった)
+    const over = () => box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1 ||
       [...box.children].some((k) => k.getBoundingClientRect().right > box.getBoundingClientRect().right + 2) ||
-      lines.some((l) => { const t = l.querySelector(".tx"); return t && t.offsetLeft + t.scrollWidth > l.clientWidth + 1; });
+      lines.some((l) => { const t = l.querySelector(".tx"); return t && t.offsetLeft + t.scrollWidth > l.clientWidth + 1; }) ||
+      parts.some((x) => {
+        // ます・絵・カードが わくの 下・左・右に すこしでも 出たら(たて書きは 左へ はみ出しても scrollWidth に 出ない)
+        const q = x.getBoundingClientRect(), r = box.getBoundingClientRect();
+        return q.width > 0 && (q.bottom > r.bottom + 0.5 || q.left < r.left - 0.5 || q.right > r.right + 0.5);
+      });
     box.style.zoom = "";
     if (!over()) return;
     let lo = 0.55, hi = 1;
@@ -4101,6 +4110,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/01", t: "ようじの たて書き:なまえ(4字)・ならべかえで ますが 切れるのを 直す", g: 0, sel: '.yj-card[data-ykind="name"]', opts: { ytate: "v" } },
     { d: "26/12/01", t: "ふりがな:的(まと)・実(み)・種(たね)・鏡(かがみ)、一回(いっかい)などの 読みを 直す", g: 7, sel: '.kk-card[data-story]', opts: { furi: "all" } },
     { d: "26/11/30", t: "漢字の 書き:「書く ますを 大きく」を えらべる", g: 3, sel: '.kk-card[data-kind="write"]', opts: { big: true } },
     { d: "26/11/30", t: "文章読解:答えの 記号が ア・イ・ウに ばらける ように", g: 4, sel: '.kk-card[data-story]', opts: { vmode: "choice" } },

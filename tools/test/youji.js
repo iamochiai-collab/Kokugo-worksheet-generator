@@ -96,7 +96,35 @@ const path = require('path');
         }
       }
     }
-    return { n, maxH, worst, bad };
+    // たて書き(A4 よこ):ますや 絵が 下・左に はみ出さないか
+    T.orient('l');
+    const tjobs = [];
+    T.YD.hira.forEach((_, i) => tjobs.push({ ykind: 'hira', yrow: String(i), seed: 1 }));
+    T.YD.kata.forEach((_, i) => tjobs.push({ ykind: 'kata', yrow: String(i), seed: 1 }));
+    T.YD.themes.forEach((_, i) => { for (const ywn of [7, 5, 3]) tjobs.push({ ykind: 'word', ytheme: String(i), ywn, seed: 1 }); });
+    for (const ypn of [3, 5, 8]) for (let seed = 1; seed <= 4; seed++) { tjobs.push({ ykind: 'pic', ypn, seed }); tjobs.push({ ykind: 'ana', ypn, seed }); }
+    for (const yplay of ['shiri', 'search', 'miss', 'sort']) for (let seed = 1; seed <= 6; seed++) tjobs.push({ ykind: 'play', yplay, seed });
+    for (const yname of ['', 'あ', 'はな', 'さくら', 'さくらこ', 'みどりかわ', 'やまだ はな', 'やまだ はなこ', 'すずき いちろう', 'あいうえおかきくけこ', 'あい うえお かき'])
+      tjobs.push({ ykind: 'name', yname, seed: 1 });
+    let tn = 0;
+    for (const j of tjobs) {
+      const s = T.buildYoujiSheet(Object.assign({ no: 1, ytate: 'v' }, j));
+      if (!s.tate) continue;
+      host.innerHTML = T.youjiSheetHtml(s, {});
+      T.applyOrient(host);
+      const el = host.querySelector('.sheet'), lb = el.querySelector('.lbody');
+      const where = `たて ${j.ykind} ${j.yrow || j.ytheme || j.yplay || j.yname || ''}${j.ywn ? ' ' + j.ywn + 'こ' : ''}${j.ypn ? ' ' + j.ypn + 'こ' : ''} seed${j.seed}`;
+      tn++;
+      if (!lb) { bad.push(`${where}: よこ むきに ならない`); continue; }
+      const r = lb.getBoundingClientRect();
+      for (const x of lb.querySelectorAll('.ybox, .mb, .wline, img, .acard, .yn')) {
+        const q = x.getBoundingClientRect();
+        if (!q.width) continue;
+        if (q.bottom > r.bottom + 0.3 * mm || q.left < r.left - 0.3 * mm || q.right > r.right + 0.3 * mm) { bad.push(`${where}: はみ出し(${((q.bottom - r.bottom) / mm).toFixed(1)}mm)`); break; }
+      }
+    }
+    T.orient('');
+    return { n: n + tn, maxH, worst, bad };
   });
   await b.close();
   console.log(`ようじ プリント ${res.n} 枚  いちばん 高い ${res.maxH.toFixed(1)}mm (${res.worst})`);
