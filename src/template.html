@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第49版(2026-11-30)">
+<meta name="app-version" content="第50版(2026-12-01)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -4101,6 +4101,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/01", t: "ふりがな:的(まと)・実(み)・種(たね)・鏡(かがみ)、一回(いっかい)などの 読みを 直す", g: 7, sel: '.kk-card[data-story]', opts: { furi: "all" } },
     { d: "26/11/30", t: "漢字の 書き:「書く ますを 大きく」を えらべる", g: 3, sel: '.kk-card[data-kind="write"]', opts: { big: true } },
     { d: "26/11/30", t: "文章読解:答えの 記号が ア・イ・ウに ばらける ように", g: 4, sel: '.kk-card[data-story]', opts: { vmode: "choice" } },
     { d: "26/11/26", t: "漢字練習帳:学年を 書かずに「漢字練習 No.1」に", g: 3, sel: '.kk-card[data-kind="renshu"]' },
