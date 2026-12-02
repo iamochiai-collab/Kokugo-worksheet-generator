@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第54版(2026-12-02)">
+<meta name="app-version" content="第55版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -1047,6 +1047,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   </label>
   <label class="sheet-only yj-only">お手本の いち
     <select id="f-ypos"><option value="l">左(右へ なぞる・右ききに 見やすい)</option><option value="r">右(たて書きの じゅん・左へ)</option></select>
+  </label>
+  <label class="sheet-only yj-only">書く ます
+    <select id="f-ykn"><option value="full">はばいっぱい(行も つめる)</option><option value="2">2つ(前の 形)</option></select>
   </label>
   <label class="sheet-only yj-only">書く むき
     <select id="f-ydir"><option value="v">たて書き</option><option value="h">よこ書き</option></select>
@@ -2610,7 +2613,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return shuffled(((YD.pics || {})[script] || []).filter((x) => YPICS[x.pic]), rng)
       .filter((x) => !seenW.has(x.w) && !seenP.has(x.pic) && seenW.add(x.w) && seenP.add(x.pic)).slice(0, n);
   }
-  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ypn, ytate, yapos, yans, seed, no }) {
+  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ykn, ypn, ytate, yapos, yans, seed, no }) {
     const rng = makeRng(seed * 7919 + 4243);
     // ylstyle: なぞる 線の 種類 / ycorner: かどに 点 / ytrace: font(うすい 字)・lines(線で なぞる)・order(書き順)
     const s = { youji: true, ykind, seed, no, lstyle: ylstyle || "dash", corner: !!ycorner, trace: ytrace || "font" };
@@ -2627,6 +2630,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.layout = ["char", "word", "otehon", "trace", "anaume"].includes(ylayout) ? ylayout : "char";
       s.dir = ydir === "h" ? "h" : "v";
       s.pos = ypos === "r" ? "r" : "l";
+      s.kn = ykn === "2" ? "2" : "full";
       s.size = ["s", "m", "l"].includes(ysize) ? ysize : "m";
       s.lstyle = ylstyle && ylstyle !== "none" ? ylstyle : "fukuro";
       s.mk = { num: ynum !== false, arr: yarr !== false, mid: !!ymid, sdot: ysdot !== false, edot: !!yedot };
@@ -2839,12 +2843,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const fit = (k) => Math.max(1, k);
     if (s.layout === "char" && s.pos === "l") {
       // お手本が 左: 1字が 1ぎょう(左から お手本・書き順・うすい 字・書く・書く)。右へ なぞって いく
-      const chars = lines.join("").split("");
-      const gap = B * 0.3, per = fit(Math.floor((AH + gap) / (B + gap)));
+      // 書く ます「はばいっぱい」:1行に 入るだけ 書く ますを ふやし(小 9ます・中 6ます。大は 5ます)、行の あいだも せまく。
+      // 「2つ」:お手本・書き順・うすい 字・書く 2つ(前の 形)
+      const chars = lines.join("").split(""), full = s.kn !== "2";
+      const gap = B * (full ? 0.15 : 0.3), per = fit(Math.floor((AH + gap) / (B + gap)));
+      const nCell = full ? Math.max(5, Math.floor(AW / B)) : 5;
+      const kinds = ["model", "order", "light"].concat(Array(nCell - 3).fill("blank"));
       const list = chars.length ? chars : Array(3).fill("");
       for (let p = 0; p < list.length; p += per)
         pagesOut.push(`<div class="kk-rows" style="gap:${gap.toFixed(1)}mm">` + list.slice(p, p + per).map((ch) =>
-          `<div class="kk-row">${["model", "order", "light", "blank", "blank"].map((k) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>`);
+          `<div class="kk-row">${kinds.map((k) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>`);
     } else if (s.layout === "char") {
       // 1字が 1れつ(上から お手本・書き順・うすい 字・書く・書く)。右から ならべる
       const chars = lines.join("").split("");
@@ -3164,7 +3172,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
-                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
+                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
   const gradeLabel = (g) => (g === 0 ? "ようじ" : BANKS[g - 1].label);
 
@@ -3224,6 +3232,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.ysize = $("f-ysize").value || "m";
       state.ydir = $("f-ydir").value || "v";
       state.ypos = $("f-ypos").value || "l";
+      state.ykn = $("f-ykn").value || "full";
       if (state.ykind !== "unpitsu" && state.ystep > 3) state.ystep = 3;
       if (!picCats(state.yscript).includes(state.ycat)) state.ycat = "all";
       if (changedId === "f-ykind") state.yrow = "auto";
@@ -3395,6 +3404,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-ydir").value = state.ydir;
       $("f-ypos").value = state.ypos;
       $("f-ypos").closest("label").hidden = state.ykind !== "kakikata" || anK;
+      $("f-ykn").value = state.ykn;
+      // 書く ますの かずは「1字ずつ」で お手本が 左の ときだけ
+      $("f-ykn").closest("label").hidden = state.ykind !== "kakikata" || state.ylayout !== "char" || state.ypos !== "l";
       $("f-ydir").closest("label").hidden = !anK;
       document.querySelector(".an-tools").hidden = !anK;
       $("f-ynum").closest("label").hidden = state.ykind !== "kakikata" || anK;
@@ -4179,6 +4191,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "かきかた:書く ますを はばいっぱいに ふやせる(えらべる)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "おかめいんこ", ykn: "full" } },
     { d: "26/12/02", t: "同じ 読み方の 漢字・まちがえやすい 漢字・同音異義語:組と 文を ふやし、作る たびに ちがう 文が 出る", g: 4, sel: '.km-card[data-topic="doukun"]' },
     { d: "26/12/02", t: "漢字の 読み書き:語を 約400 ふやして 学年の 漢字を ぜんぶ 入れ、続けて 作っても 同じ 語が 出にくく", g: 3, sel: '.kk-card[data-kind="both"]' },
     { d: "26/12/02", t: "ことばを なぞろう:テーマの ことばを 14語に ふやす", g: 0, sel: '.yj-card[data-ykind="word"]' },
@@ -4296,7 +4309,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   let THUMB_OBS = null;
   function thumbKey() {
-    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.tk, state.stage, state.domain].join("|");
+    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.ykn, state.tk, state.stage, state.domain].join("|");
   }
   function makeThumb(b) {
     const key = thumbKey();
@@ -4855,7 +4868,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);
