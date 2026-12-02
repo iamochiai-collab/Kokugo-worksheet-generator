@@ -21,7 +21,7 @@ const path = require('path');
     for (const t of T.KM) for (const g of t.grades) {
       for (const rcase of t.id.startsWith('romaji') ? ['lower', 'upper'] : ['lower']) for (let seed = 1; seed <= 40; seed++) jobs.push([t, g, rcase, 'normal', seed, 'std']);
       // ローマ字の 書き方(ハイフン・1音ずつ)
-      if (t.id.startsWith('romaji')) for (const rstyle of ['hyp', 'sep']) for (let seed = 1; seed <= 30; seed++) jobs.push([t, g, 'upper', 'normal', seed, rstyle]);
+      if (t.id.startsWith('romaji')) for (const rstyle of ['hyp', 'sep', 'kana']) for (let seed = 1; seed <= 30; seed++) jobs.push([t, g, 'upper', 'normal', seed, rstyle]);
       if (!t.nofuri) for (const kfuri of ['all', 'kana']) for (let seed = 1; seed <= 12; seed++) jobs.push([t, g, 'lower', kfuri, seed, 'std']);
     }
     for (const [t, g, rcase, kfuri, seed, rstyle] of jobs) {

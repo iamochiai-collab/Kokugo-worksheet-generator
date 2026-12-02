@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第56版(2026-12-02)">
+<meta name="app-version" content="第57版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -1121,7 +1121,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <select id="f-klearn"></select>
   </label>
   <label class="sheet-only kk-only">ローマ字の 書き方
-    <select id="f-rstyle"><option value="std">教科書(ten'in・okâsan)</option><option value="hyp">ハイフン(oka-san・ten in)</option><option value="sep">1音ずつ 区切る(te n i n)</option></select>
+    <select id="f-rstyle"><option value="std">教科書(ten'in・okâsan)</option><option value="hyp">ハイフン(oka-san・ten in)</option><option value="sep">1音ずつ 区切る(te n i n)</option><option value="kana">パソコンで 打つ ときと 同じ(kinou・tenninn)</option></select>
   </label>
   <label class="sheet-only kk-only">ローマ字の 字
     <select id="f-rcase"><option value="lower">小文字(ka ki ku)</option><option value="upper">大文字(KA KI KU)</option></select>
@@ -1878,9 +1878,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // ローマ字で 小文字・大文字を えらべる 単元(①②③⑩は 大文字・小文字 そのものを 学ぶので のぞく)
   const RCASE_SKIP = ["romaji01", "romaji02", "romaji03", "romaji10"];
   const hasRcase = (id) => !!id && id.startsWith("romaji") && !RCASE_SKIP.includes(id);
-  // ローマ字の 書き方: std = 教科書(ten'in・okâsan)/ hyp = のばす 音は ハイフン・ん の 区切りは すきま(oka-san・ten in)/ sep = 1音ずつ(te n i n)
-  // データの «教科書¦ハイフン¦1音ずつ» から えらぶ(tools/make_romaji.py が 作る)
-  const RSTYLES = ["std", "hyp", "sep"];
+  // ローマ字の 書き方: std = 教科書(ten'in・okâsan)/ hyp = のばす 音は ハイフン・ん の 区切りは すきま(oka-san・ten in)/ sep = 1音ずつ(te n i n)/ kana = パソコンで 打つ ときと 同じ(kinou・okaasan・tenninn・mikaduki)
+  // データの «教科書¦ハイフン¦1音ずつ¦パソコン» から えらぶ(tools/make_romaji.py が 作る)
+  const RSTYLES = ["std", "hyp", "sep", "kana"];
   const hasRstyle = (id) => /^romaji(0[4-9]|1[0-2])$/.test(id || "");
   // 山札:list を key で きまった じゅんに まぜ、シード 1 から じゅんに n こずつ くばる。
   // 1まわり したら まぜなおした 山札から つづける(さかいめの まいも 前の まいと かさならない)。
@@ -1910,7 +1910,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function buildKimariSheet({ grade, ktopic, seed, no, rcase, kfuri, klearn, rstyle }) {
     const t = kimariTopicFor(grade, ktopic, seed);
     const si = Math.max(0, RSTYLES.indexOf(rstyle));
-    const SEL = (x) => (typeof x === "string" && x.includes("«") ? x.replace(/«([^¦»]*)¦([^¦»]*)¦([^»]*)»/g, (m, a, b, c) => [a, b, c][si]) : x);
+    const SEL = (x) => (typeof x === "string" && x.includes("«") ? x.replace(/«([^¦»]*)¦([^¦»]*)¦([^¦»]*)(?:¦([^»]*))?»/g, (m, a, b, c, d) => [a, b, c, d == null ? a : d][si]) : x);
     const styleItem = (it) => (it.order ? it : it.map((p) => p[0] === "c" ? ["c", p[1].map(SEL), p[2]] : p.map((x, k) => (k === 0 ? x : SEL(x)))));
     const upper = rcase === "upper" && hasRcase(t.id);
     const UP = (x) => (upper ? x.replace(/[a-zâêîôû]/g, (c) => c.toUpperCase()) : x);
@@ -4191,6 +4191,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "ローマ字:パソコンで 打つ ときと 同じ 書き方(kinou・tenninn)も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "kana" } },
     { d: "26/12/02", t: "ことばの きまり:どの 単元も 問題を 8まいぶん 以上に ふやし(約2,800問)、続けて 8まい 作っても ぜんぶ ちがう 問題に", g: 4, sel: '.km-card[data-topic="keigo"]' },
     { d: "26/12/02", t: "かきかた:書く ますを はばいっぱいに ふやせる(えらべる)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "おかめいんこ", ykn: "full" } },
     { d: "26/12/02", t: "同じ 読み方の 漢字・まちがえやすい 漢字・同音異義語:組と 文を ふやし、作る たびに ちがう 文が 出る", g: 4, sel: '.km-card[data-topic="doukun"]' },

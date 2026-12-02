@@ -85,7 +85,7 @@ def mora_roman(m, hep):
     return syll(m, hep)
 
 
-def roman(w, hep=False):
+def roman(w, hep=False, long=True):
     ms = morae(w)
     out, i = '', 0
     while i < len(ms):
@@ -101,7 +101,7 @@ def roman(w, hep=False):
             if n0[0] in 'aiueoy':
                 r = "n'"
         # のばす 音
-        if i + 1 < len(ms) and r[-1] in 'aiueo':
+        if long and i + 1 < len(ms) and r[-1] in 'aiueo':
             v, nx = r[-1], ms[i + 1]
             if (v == 'o' and nx in 'うお') or (v == 'u' and nx == 'う') or (v == 'a' and nx == 'あ') \
                or (v == 'i' and nx == 'い') or (v == 'e' and nx == 'え'):
@@ -121,6 +121,26 @@ def roman_hyphen(w, hep=False):
     return r.replace("'", ' ')
 
 
+def roman_kana(w, hep=False):
+    """パソコンで 打つ ときと 同じ(きのう → kinou、おかあさん → okaasan、てんいん → tenninn、
+    ほんや → honnya、みかん → mikann、みかづき → mikaduki、を → wo)"""
+    ms = morae(w)
+    out = ''
+    for i, m in enumerate(ms):
+        if m == 'っ':
+            nxt = roman_kana(ms[i + 1], hep) if i + 1 < len(ms) else 'xtu'
+            out += 't' if (hep and nxt.startswith('ch')) else nxt[0]
+        elif m == 'ん':
+            nx = mora_roman(ms[i + 1], hep) if i + 1 < len(ms) else ''
+            # あいうえお・や行・な行の 前と、さいごの ん は nn(n 1つだと 打てない)
+            out += 'nn' if (not nx or nx[:1] in ('a', 'i', 'u', 'e', 'o', 'y', 'n')) else 'n'
+        elif m in ('ぢ', 'づ', 'を'):
+            out += {'ぢ': 'di', 'づ': 'du', 'を': 'wo'}[m]
+        else:
+            out += mora_roman(m, hep)
+    return out
+
+
 def roman_sep(w, hep=False):
     """1音ずつ 区切る(てんいん → te n i n、きって → ki t te、おかあさん → o ka a sa n)"""
     ms = morae(w)
@@ -137,14 +157,15 @@ def roman_sep(w, hep=False):
 
 
 def M(w, hep=False, capital=False):
-    """3つの 書き方を «教科書¦ハイフン¦1音ずつ» に まとめる(アプリが えらぶ)"""
+    """4つの 書き方を «教科書¦ハイフン¦1音ずつ¦パソコン» に まとめる(アプリが えらぶ)"""
     words = w.split(' ')
     def cp(x):
         return x[:1].upper() + x[1:] if capital else x
     a = ' '.join(cp(roman(x, hep)) for x in words)
     b = ' '.join(cp(roman_hyphen(x, hep)) for x in words)
     c = '　'.join(cp(roman_sep(x, hep)) for x in words)
-    return f'«{a}¦{b}¦{c}»'
+    d = ' '.join(cp(roman_kana(x, hep)) for x in words)
+    return f'«{a}¦{b}¦{c}¦{d}»'
 
 
 def feats(w):
@@ -322,7 +343,7 @@ out.append(topic('romaji09', 'ローマ字⑨ のばす 音・つまる 音・�
     ('のばす 音 | 正しい ほうを ○で かこみましょう。 | 4 | cols=2', [choice(w) for w in longw]),
     ('つまる 音 | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2', [f'{w}　[={M(w)}] #{w}' for w in sokuw if fits(w)]),
     ('はねる 音 | 正しい ほうを ○で かこみましょう。 | 4 | cols=2', [choice(w) for w in aposw] +
-     [f'{w}　{{*{M(w)}|«{roman(w).replace("n", "n\'", 1)}¦{roman(w).replace("n", "n ", 1)}¦{roman_sep(w.replace("ん", "ぬ", 1))}»}} #{w}' for w in nonap]),
+     [f'{w}　{{*{M(w)}|«{roman(w).replace("n", "n\'", 1)}¦{roman(w).replace("n", "n ", 1)}¦{roman_sep(w.replace("ん", "ぬ", 1))}¦{roman_kana(w.replace("ん", "ぬ", 1))}»}} #{w}' for w in nonap]),
 ]))
 towns = [f'(地名){t}　[={M(t, capital=True)}] #{t}' for t in TOWNS]
 rnd = random.Random(5)

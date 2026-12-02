@@ -1240,21 +1240,21 @@ e　{*え|お|あ}
 お　{*o|i|a}
 o　{*お|え|あ}
 == ことばを 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-あい　[=«ai¦ai¦a i»] #あい
-あお　[=«ao¦ao¦a o»] #あお
-いえ　[=«ie¦ie¦i e»] #いえ
-うえ　[=«ue¦ue¦u e»] #うえ
-おい　[=«oi¦oi¦o i»] #おい
-えい　[=«ei¦ei¦e i»] #えい
-あおい　[=«aoi¦aoi¦a o i»] #あおい
+あい　[=«ai¦ai¦a i¦ai»] #あい
+あお　[=«ao¦ao¦a o¦ao»] #あお
+いえ　[=«ie¦ie¦i e¦ie»] #いえ
+うえ　[=«ue¦ue¦u e¦ue»] #うえ
+おい　[=«oi¦oi¦o i¦oi»] #おい
+えい　[=«ei¦ei¦e i¦ei»] #えい
+あおい　[=«aoi¦aoi¦a o i¦aoi»] #あおい
 == ことばを 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 2 | cols=2
-«ai¦ai¦a i»　[あい] #あい
-«ao¦ao¦a o»　[あお] #あお
-«ie¦ie¦i e»　[いえ] #いえ
-«ue¦ue¦u e»　[うえ] #うえ
-«oi¦oi¦o i»　[おい] #おい
-«ei¦ei¦e i»　[えい] #えい
-«aoi¦aoi¦a o i»　[あおい] #あおい
+«ai¦ai¦a i¦ai»　[あい] #あい
+«ao¦ao¦a o¦ao»　[あお] #あお
+«ie¦ie¦i e¦ie»　[いえ] #いえ
+«ue¦ue¦u e¦ue»　[うえ] #うえ
+«oi¦oi¦o i¦oi»　[おい] #おい
+«ei¦ei¦e i¦ei»　[えい] #えい
+«aoi¦aoi¦a o i¦aoi»　[あおい] #あおい
 
 @ romaji05 | 3 | ローマ字⑤ か行・さ行・た行・な行 | k・s・t・n に a・i・u・e・o を 組み合わせる。
 == 行を なぞる | うすい 字を なぞりましょう。 | 3 | seq
@@ -1304,143 +1304,143 @@ ne　{*ね|こ|な}
 の　{*no|ne|na}
 no　{*の|く|ぬ}
 == ことばを 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-かさ　[=«kasa¦kasa¦ka sa»] #かさ
-いけ　[=«ike¦ike¦i ke»] #いけ
-あさ　[=«asa¦asa¦a sa»] #あさ
-すいか　[=«suika¦suika¦su i ka»] #すいか
-たこ　[=«tako¦tako¦ta ko»] #たこ
-なつ　[=«natu¦natu¦na tu»] #なつ
-ねこ　[=«neko¦neko¦ne ko»] #ねこ
-いぬ　[=«inu¦inu¦i nu»] #いぬ
-きつね　[=«kitune¦kitune¦ki tu ne»] #きつね
-さかな　[=«sakana¦sakana¦sa ka na»] #さかな
-くつ　[=«kutu¦kutu¦ku tu»] #くつ
-あし　[=«asi¦asi¦a si»] #あし
-なす　[=«nasu¦nasu¦na su»] #なす
-たね　[=«tane¦tane¦ta ne»] #たね
-そと　[=«soto¦soto¦so to»] #そと
-かき　[=«kaki¦kaki¦ka ki»] #かき
-かお　[=«kao¦kao¦ka o»] #かお
-せき　[=«seki¦seki¦se ki»] #せき
-あき　[=«aki¦aki¦a ki»] #あき
-いか　[=«ika¦ika¦i ka»] #いか
-うし　[=«usi¦usi¦u si»] #うし
-おに　[=«oni¦oni¦o ni»] #おに
-かに　[=«kani¦kani¦ka ni»] #かに
-くち　[=«kuti¦kuti¦ku ti»] #くち
-こし　[=«kosi¦kosi¦ko si»] #こし
-さけ　[=«sake¦sake¦sa ke»] #さけ
-しか　[=«sika¦sika¦si ka»] #しか
-すし　[=«susi¦susi¦su si»] #すし
-せなか　[=«senaka¦senaka¦se na ka»] #せなか
-たき　[=«taki¦taki¦ta ki»] #たき
-たけ　[=«take¦take¦ta ke»] #たけ
-つくえ　[=«tukue¦tukue¦tu ku e»] #つくえ
-つの　[=«tuno¦tuno¦tu no»] #つの
-つな　[=«tuna¦tuna¦tu na»] #つな
-なか　[=«naka¦naka¦na ka»] #なか
-なし　[=«nasi¦nasi¦na si»] #なし
-にく　[=«niku¦niku¦ni ku»] #にく
-ぬの　[=«nuno¦nuno¦nu no»] #ぬの
-のき　[=«noki¦noki¦no ki»] #のき
-おかし　[=«okasi¦okasi¦o ka si»] #おかし
-おなか　[=«onaka¦onaka¦o na ka»] #おなか
-かたな　[=«katana¦katana¦ka ta na»] #かたな
-きのこ　[=«kinoko¦kinoko¦ki no ko»] #きのこ
-くさ　[=«kusa¦kusa¦ku sa»] #くさ
-こたつ　[=«kotatu¦kotatu¦ko ta tu»] #こたつ
-えき　[=«eki¦eki¦e ki»] #えき
-いす　[=«isu¦isu¦i su»] #いす
-うち　[=«uti¦uti¦u ti»] #うち
-おけ　[=«oke¦oke¦o ke»] #おけ
-きく　[=«kiku¦kiku¦ki ku»] #きく
-くき　[=«kuki¦kuki¦ku ki»] #くき
-こい　[=«koi¦koi¦ko i»] #こい
-すな　[=«suna¦suna¦su na»] #すな
-たいこ　[=«taiko¦taiko¦ta i ko»] #たいこ
-とけい　[=«tokei¦tokei¦to ke i»] #とけい
-にし　[=«nisi¦nisi¦ni si»] #にし
-いと　[=«ito¦ito¦i to»] #いと
-うた　[=«uta¦uta¦u ta»] #うた
-おかき　[=«okaki¦okaki¦o ka ki»] #おかき
-せかい　[=«sekai¦sekai¦se ka i»] #せかい
-そこ　[=«soko¦soko¦so ko»] #そこ
-つき　[=«tuki¦tuki¦tu ki»] #つき
-てつ　[=«tetu¦tetu¦te tu»] #てつ
-とし　[=«tosi¦tosi¦to si»] #とし
-こいぬ　[=«koinu¦koinu¦ko i nu»] #こいぬ
-たぬき　[=«tanuki¦tanuki¦ta nu ki»] #たぬき
-いのしし　[=«inosisi¦inosisi¦i no si si»] #いのしし
-いね　[=«ine¦ine¦i ne»] #いね
+かさ　[=«kasa¦kasa¦ka sa¦kasa»] #かさ
+いけ　[=«ike¦ike¦i ke¦ike»] #いけ
+あさ　[=«asa¦asa¦a sa¦asa»] #あさ
+すいか　[=«suika¦suika¦su i ka¦suika»] #すいか
+たこ　[=«tako¦tako¦ta ko¦tako»] #たこ
+なつ　[=«natu¦natu¦na tu¦natu»] #なつ
+ねこ　[=«neko¦neko¦ne ko¦neko»] #ねこ
+いぬ　[=«inu¦inu¦i nu¦inu»] #いぬ
+きつね　[=«kitune¦kitune¦ki tu ne¦kitune»] #きつね
+さかな　[=«sakana¦sakana¦sa ka na¦sakana»] #さかな
+くつ　[=«kutu¦kutu¦ku tu¦kutu»] #くつ
+あし　[=«asi¦asi¦a si¦asi»] #あし
+なす　[=«nasu¦nasu¦na su¦nasu»] #なす
+たね　[=«tane¦tane¦ta ne¦tane»] #たね
+そと　[=«soto¦soto¦so to¦soto»] #そと
+かき　[=«kaki¦kaki¦ka ki¦kaki»] #かき
+かお　[=«kao¦kao¦ka o¦kao»] #かお
+せき　[=«seki¦seki¦se ki¦seki»] #せき
+あき　[=«aki¦aki¦a ki¦aki»] #あき
+いか　[=«ika¦ika¦i ka¦ika»] #いか
+うし　[=«usi¦usi¦u si¦usi»] #うし
+おに　[=«oni¦oni¦o ni¦oni»] #おに
+かに　[=«kani¦kani¦ka ni¦kani»] #かに
+くち　[=«kuti¦kuti¦ku ti¦kuti»] #くち
+こし　[=«kosi¦kosi¦ko si¦kosi»] #こし
+さけ　[=«sake¦sake¦sa ke¦sake»] #さけ
+しか　[=«sika¦sika¦si ka¦sika»] #しか
+すし　[=«susi¦susi¦su si¦susi»] #すし
+せなか　[=«senaka¦senaka¦se na ka¦senaka»] #せなか
+たき　[=«taki¦taki¦ta ki¦taki»] #たき
+たけ　[=«take¦take¦ta ke¦take»] #たけ
+つくえ　[=«tukue¦tukue¦tu ku e¦tukue»] #つくえ
+つの　[=«tuno¦tuno¦tu no¦tuno»] #つの
+つな　[=«tuna¦tuna¦tu na¦tuna»] #つな
+なか　[=«naka¦naka¦na ka¦naka»] #なか
+なし　[=«nasi¦nasi¦na si¦nasi»] #なし
+にく　[=«niku¦niku¦ni ku¦niku»] #にく
+ぬの　[=«nuno¦nuno¦nu no¦nuno»] #ぬの
+のき　[=«noki¦noki¦no ki¦noki»] #のき
+おかし　[=«okasi¦okasi¦o ka si¦okasi»] #おかし
+おなか　[=«onaka¦onaka¦o na ka¦onaka»] #おなか
+かたな　[=«katana¦katana¦ka ta na¦katana»] #かたな
+きのこ　[=«kinoko¦kinoko¦ki no ko¦kinoko»] #きのこ
+くさ　[=«kusa¦kusa¦ku sa¦kusa»] #くさ
+こたつ　[=«kotatu¦kotatu¦ko ta tu¦kotatu»] #こたつ
+えき　[=«eki¦eki¦e ki¦eki»] #えき
+いす　[=«isu¦isu¦i su¦isu»] #いす
+うち　[=«uti¦uti¦u ti¦uti»] #うち
+おけ　[=«oke¦oke¦o ke¦oke»] #おけ
+きく　[=«kiku¦kiku¦ki ku¦kiku»] #きく
+くき　[=«kuki¦kuki¦ku ki¦kuki»] #くき
+こい　[=«koi¦koi¦ko i¦koi»] #こい
+すな　[=«suna¦suna¦su na¦suna»] #すな
+たいこ　[=«taiko¦taiko¦ta i ko¦taiko»] #たいこ
+とけい　[=«tokei¦tokei¦to ke i¦tokei»] #とけい
+にし　[=«nisi¦nisi¦ni si¦nisi»] #にし
+いと　[=«ito¦ito¦i to¦ito»] #いと
+うた　[=«uta¦uta¦u ta¦uta»] #うた
+おかき　[=«okaki¦okaki¦o ka ki¦okaki»] #おかき
+せかい　[=«sekai¦sekai¦se ka i¦sekai»] #せかい
+そこ　[=«soko¦soko¦so ko¦soko»] #そこ
+つき　[=«tuki¦tuki¦tu ki¦tuki»] #つき
+てつ　[=«tetu¦tetu¦te tu¦tetu»] #てつ
+とし　[=«tosi¦tosi¦to si¦tosi»] #とし
+こいぬ　[=«koinu¦koinu¦ko i nu¦koinu»] #こいぬ
+たぬき　[=«tanuki¦tanuki¦ta nu ki¦tanuki»] #たぬき
+いのしし　[=«inosisi¦inosisi¦i no si si¦inosisi»] #いのしし
+いね　[=«ine¦ine¦i ne¦ine»] #いね
 == ことばを 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 4 | cols=2
-«kasa¦kasa¦ka sa»　[かさ] #かさ
-«ike¦ike¦i ke»　[いけ] #いけ
-«asa¦asa¦a sa»　[あさ] #あさ
-«suika¦suika¦su i ka»　[すいか] #すいか
-«tako¦tako¦ta ko»　[たこ] #たこ
-«natu¦natu¦na tu»　[なつ] #なつ
-«neko¦neko¦ne ko»　[ねこ] #ねこ
-«inu¦inu¦i nu»　[いぬ] #いぬ
-«kitune¦kitune¦ki tu ne»　[きつね] #きつね
-«sakana¦sakana¦sa ka na»　[さかな] #さかな
-«kutu¦kutu¦ku tu»　[くつ] #くつ
-«asi¦asi¦a si»　[あし] #あし
-«nasu¦nasu¦na su»　[なす] #なす
-«tane¦tane¦ta ne»　[たね] #たね
-«soto¦soto¦so to»　[そと] #そと
-«kaki¦kaki¦ka ki»　[かき] #かき
-«kao¦kao¦ka o»　[かお] #かお
-«seki¦seki¦se ki»　[せき] #せき
-«aki¦aki¦a ki»　[あき] #あき
-«ika¦ika¦i ka»　[いか] #いか
-«usi¦usi¦u si»　[うし] #うし
-«oni¦oni¦o ni»　[おに] #おに
-«kani¦kani¦ka ni»　[かに] #かに
-«kuti¦kuti¦ku ti»　[くち] #くち
-«kosi¦kosi¦ko si»　[こし] #こし
-«sake¦sake¦sa ke»　[さけ] #さけ
-«sika¦sika¦si ka»　[しか] #しか
-«susi¦susi¦su si»　[すし] #すし
-«senaka¦senaka¦se na ka»　[せなか] #せなか
-«taki¦taki¦ta ki»　[たき] #たき
-«take¦take¦ta ke»　[たけ] #たけ
-«tukue¦tukue¦tu ku e»　[つくえ] #つくえ
-«tuno¦tuno¦tu no»　[つの] #つの
-«tuna¦tuna¦tu na»　[つな] #つな
-«naka¦naka¦na ka»　[なか] #なか
-«nasi¦nasi¦na si»　[なし] #なし
-«niku¦niku¦ni ku»　[にく] #にく
-«nuno¦nuno¦nu no»　[ぬの] #ぬの
-«noki¦noki¦no ki»　[のき] #のき
-«okasi¦okasi¦o ka si»　[おかし] #おかし
-«onaka¦onaka¦o na ka»　[おなか] #おなか
-«katana¦katana¦ka ta na»　[かたな] #かたな
-«kinoko¦kinoko¦ki no ko»　[きのこ] #きのこ
-«kusa¦kusa¦ku sa»　[くさ] #くさ
-«kotatu¦kotatu¦ko ta tu»　[こたつ] #こたつ
-«eki¦eki¦e ki»　[えき] #えき
-«isu¦isu¦i su»　[いす] #いす
-«uti¦uti¦u ti»　[うち] #うち
-«oke¦oke¦o ke»　[おけ] #おけ
-«kiku¦kiku¦ki ku»　[きく] #きく
-«kuki¦kuki¦ku ki»　[くき] #くき
-«koi¦koi¦ko i»　[こい] #こい
-«suna¦suna¦su na»　[すな] #すな
-«taiko¦taiko¦ta i ko»　[たいこ] #たいこ
-«tokei¦tokei¦to ke i»　[とけい] #とけい
-«nisi¦nisi¦ni si»　[にし] #にし
-«ito¦ito¦i to»　[いと] #いと
-«uta¦uta¦u ta»　[うた] #うた
-«okaki¦okaki¦o ka ki»　[おかき] #おかき
-«sekai¦sekai¦se ka i»　[せかい] #せかい
-«soko¦soko¦so ko»　[そこ] #そこ
-«tuki¦tuki¦tu ki»　[つき] #つき
-«tetu¦tetu¦te tu»　[てつ] #てつ
-«tosi¦tosi¦to si»　[とし] #とし
-«koinu¦koinu¦ko i nu»　[こいぬ] #こいぬ
-«tanuki¦tanuki¦ta nu ki»　[たぬき] #たぬき
-«inosisi¦inosisi¦i no si si»　[いのしし] #いのしし
-«ine¦ine¦i ne»　[いね] #いね
+«kasa¦kasa¦ka sa¦kasa»　[かさ] #かさ
+«ike¦ike¦i ke¦ike»　[いけ] #いけ
+«asa¦asa¦a sa¦asa»　[あさ] #あさ
+«suika¦suika¦su i ka¦suika»　[すいか] #すいか
+«tako¦tako¦ta ko¦tako»　[たこ] #たこ
+«natu¦natu¦na tu¦natu»　[なつ] #なつ
+«neko¦neko¦ne ko¦neko»　[ねこ] #ねこ
+«inu¦inu¦i nu¦inu»　[いぬ] #いぬ
+«kitune¦kitune¦ki tu ne¦kitune»　[きつね] #きつね
+«sakana¦sakana¦sa ka na¦sakana»　[さかな] #さかな
+«kutu¦kutu¦ku tu¦kutu»　[くつ] #くつ
+«asi¦asi¦a si¦asi»　[あし] #あし
+«nasu¦nasu¦na su¦nasu»　[なす] #なす
+«tane¦tane¦ta ne¦tane»　[たね] #たね
+«soto¦soto¦so to¦soto»　[そと] #そと
+«kaki¦kaki¦ka ki¦kaki»　[かき] #かき
+«kao¦kao¦ka o¦kao»　[かお] #かお
+«seki¦seki¦se ki¦seki»　[せき] #せき
+«aki¦aki¦a ki¦aki»　[あき] #あき
+«ika¦ika¦i ka¦ika»　[いか] #いか
+«usi¦usi¦u si¦usi»　[うし] #うし
+«oni¦oni¦o ni¦oni»　[おに] #おに
+«kani¦kani¦ka ni¦kani»　[かに] #かに
+«kuti¦kuti¦ku ti¦kuti»　[くち] #くち
+«kosi¦kosi¦ko si¦kosi»　[こし] #こし
+«sake¦sake¦sa ke¦sake»　[さけ] #さけ
+«sika¦sika¦si ka¦sika»　[しか] #しか
+«susi¦susi¦su si¦susi»　[すし] #すし
+«senaka¦senaka¦se na ka¦senaka»　[せなか] #せなか
+«taki¦taki¦ta ki¦taki»　[たき] #たき
+«take¦take¦ta ke¦take»　[たけ] #たけ
+«tukue¦tukue¦tu ku e¦tukue»　[つくえ] #つくえ
+«tuno¦tuno¦tu no¦tuno»　[つの] #つの
+«tuna¦tuna¦tu na¦tuna»　[つな] #つな
+«naka¦naka¦na ka¦naka»　[なか] #なか
+«nasi¦nasi¦na si¦nasi»　[なし] #なし
+«niku¦niku¦ni ku¦niku»　[にく] #にく
+«nuno¦nuno¦nu no¦nuno»　[ぬの] #ぬの
+«noki¦noki¦no ki¦noki»　[のき] #のき
+«okasi¦okasi¦o ka si¦okasi»　[おかし] #おかし
+«onaka¦onaka¦o na ka¦onaka»　[おなか] #おなか
+«katana¦katana¦ka ta na¦katana»　[かたな] #かたな
+«kinoko¦kinoko¦ki no ko¦kinoko»　[きのこ] #きのこ
+«kusa¦kusa¦ku sa¦kusa»　[くさ] #くさ
+«kotatu¦kotatu¦ko ta tu¦kotatu»　[こたつ] #こたつ
+«eki¦eki¦e ki¦eki»　[えき] #えき
+«isu¦isu¦i su¦isu»　[いす] #いす
+«uti¦uti¦u ti¦uti»　[うち] #うち
+«oke¦oke¦o ke¦oke»　[おけ] #おけ
+«kiku¦kiku¦ki ku¦kiku»　[きく] #きく
+«kuki¦kuki¦ku ki¦kuki»　[くき] #くき
+«koi¦koi¦ko i¦koi»　[こい] #こい
+«suna¦suna¦su na¦suna»　[すな] #すな
+«taiko¦taiko¦ta i ko¦taiko»　[たいこ] #たいこ
+«tokei¦tokei¦to ke i¦tokei»　[とけい] #とけい
+«nisi¦nisi¦ni si¦nisi»　[にし] #にし
+«ito¦ito¦i to¦ito»　[いと] #いと
+«uta¦uta¦u ta¦uta»　[うた] #うた
+«okaki¦okaki¦o ka ki¦okaki»　[おかき] #おかき
+«sekai¦sekai¦se ka i¦sekai»　[せかい] #せかい
+«soko¦soko¦so ko¦soko»　[そこ] #そこ
+«tuki¦tuki¦tu ki¦tuki»　[つき] #つき
+«tetu¦tetu¦te tu¦tetu»　[てつ] #てつ
+«tosi¦tosi¦to si¦tosi»　[とし] #とし
+«koinu¦koinu¦ko i nu¦koinu»　[こいぬ] #こいぬ
+«tanuki¦tanuki¦ta nu ki¦tanuki»　[たぬき] #たぬき
+«inosisi¦inosisi¦i no si si¦inosisi»　[いのしし] #いのしし
+«ine¦ine¦i ne¦ine»　[いね] #いね
 
 @ romaji06 | 3 | ローマ字⑥ は行・ま行・や行・ら行・わ行・ん | h・m・y・r・w と、「ん」の n。
 == 行を なぞる | うすい 字を なぞりましょう。 | 3 | seq
@@ -1491,154 +1491,154 @@ wa　{*わ|ほ|る}
 ん　{*n|ra|hi}
 n　{*ん|ふ|ろ}
 == ことばを 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-なかま　[=«nakama¦nakama¦na ka ma»] #なかま
-あたま　[=«atama¦atama¦a ta ma»] #あたま
-おもち　[=«omoti¦omoti¦o mo ti»] #おもち
-かえる　[=«kaeru¦kaeru¦ka e ru»] #かえる
-きりん　[=«kirin¦kirin¦ki ri n»] #きりん
-けむし　[=«kemusi¦kemusi¦ke mu si»] #けむし
-さくら　[=«sakura¦sakura¦sa ku ra»] #さくら
-しろ　[=«siro¦siro¦si ro»] #しろ
-すみれ　[=«sumire¦sumire¦su mi re»] #すみれ
-せみ　[=«semi¦semi¦se mi»] #せみ
-そら　[=«sora¦sora¦so ra»] #そら
-とり　[=«tori¦tori¦to ri»] #とり
-のり　[=«nori¦nori¦no ri»] #のり
-はさみ　[=«hasami¦hasami¦ha sa mi»] #はさみ
-ひよこ　[=«hiyoko¦hiyoko¦hi yo ko»] #ひよこ
-ふね　[=«hune¦hune¦hu ne»] #ふね
-ほし　[=«hosi¦hosi¦ho si»] #ほし
-まめ　[=«mame¦mame¦ma me»] #まめ
-みかん　[=«mikan¦mikan¦mi ka n»] #みかん
-むし　[=«musi¦musi¦mu si»] #むし
-もも　[=«momo¦momo¦mo mo»] #もも
-やま　[=«yama¦yama¦ya ma»] #やま
-ゆき　[=«yuki¦yuki¦yu ki»] #ゆき
-よる　[=«yoru¦yoru¦yo ru»] #よる
-りす　[=«risu¦risu¦ri su»] #りす
-わに　[=«wani¦wani¦wa ni»] #わに
-はな　[=«hana¦hana¦ha na»] #はな
-ひも　[=«himo¦himo¦hi mo»] #ひも
-ふえ　[=«hue¦hue¦hu e»] #ふえ
-へや　[=«heya¦heya¦he ya»] #へや
-ほん　[=«hon¦hon¦ho n»] #ほん
-みみ　[=«mimi¦mimi¦mi mi»] #みみ
-むね　[=«mune¦mune¦mu ne»] #むね
-もり　[=«mori¦mori¦mo ri»] #もり
-やね　[=«yane¦yane¦ya ne»] #やね
-よこ　[=«yoko¦yoko¦yo ko»] #よこ
-あめ　[=«ame¦ame¦a me»] #あめ
-うみ　[=«umi¦umi¦u mi»] #うみ
-えほん　[=«ehon¦ehon¦e ho n»] #えほん
-かめ　[=«kame¦kame¦ka me»] #かめ
-くま　[=«kuma¦kuma¦ku ma»] #くま
-くも　[=«kumo¦kumo¦ku mo»] #くも
-くり　[=«kuri¦kuri¦ku ri»] #くり
-こま　[=«koma¦koma¦ko ma»] #こま
-さる　[=«saru¦saru¦sa ru»] #さる
-しま　[=«sima¦sima¦si ma»] #しま
-はし　[=«hasi¦hasi¦ha si»] #はし
-はち　[=«hati¦hati¦ha ti»] #はち
-ひと　[=«hito¦hito¦hi to»] #ひと
-ふく　[=«huku¦huku¦hu ku»] #ふく
-へそ　[=«heso¦heso¦he so»] #へそ
-ほたる　[=«hotaru¦hotaru¦ho ta ru»] #ほたる
-まくら　[=«makura¦makura¦ma ku ra»] #まくら
-みそ　[=«miso¦miso¦mi so»] #みそ
-むかし　[=«mukasi¦mukasi¦mu ka si»] #むかし
-もち　[=«moti¦moti¦mo ti»] #もち
-やさい　[=«yasai¦yasai¦ya sa i»] #やさい
-ゆめ　[=«yume¦yume¦yu me»] #ゆめ
-りか　[=«rika¦rika¦ri ka»] #りか
-れきし　[=«rekisi¦rekisi¦re ki si»] #れきし
-わた　[=«wata¦wata¦wa ta»] #わた
-からす　[=«karasu¦karasu¦ka ra su»] #からす
-ほたて　[=«hotate¦hotate¦ho ta te»] #ほたて
-みなと　[=«minato¦minato¦mi na to»] #みなと
-さいふ　[=«saihu¦saihu¦sa i hu»] #さいふ
-れんこん　[=«renkon¦renkon¦re n ko n»] #れんこん
-からて　[=«karate¦karate¦ka ra te»] #からて
-てまり　[=«temari¦temari¦te ma ri»] #てまり
-あみ　[=«ami¦ami¦a mi»] #あみ
-おふろ　[=«ohuro¦ohuro¦o hu ro»] #おふろ
-かみ　[=«kami¦kami¦ka mi»] #かみ
-くわ　[=«kuwa¦kuwa¦ku wa»] #くわ
-さら　[=«sara¦sara¦sa ra»] #さら
+なかま　[=«nakama¦nakama¦na ka ma¦nakama»] #なかま
+あたま　[=«atama¦atama¦a ta ma¦atama»] #あたま
+おもち　[=«omoti¦omoti¦o mo ti¦omoti»] #おもち
+かえる　[=«kaeru¦kaeru¦ka e ru¦kaeru»] #かえる
+きりん　[=«kirin¦kirin¦ki ri n¦kirinn»] #きりん
+けむし　[=«kemusi¦kemusi¦ke mu si¦kemusi»] #けむし
+さくら　[=«sakura¦sakura¦sa ku ra¦sakura»] #さくら
+しろ　[=«siro¦siro¦si ro¦siro»] #しろ
+すみれ　[=«sumire¦sumire¦su mi re¦sumire»] #すみれ
+せみ　[=«semi¦semi¦se mi¦semi»] #せみ
+そら　[=«sora¦sora¦so ra¦sora»] #そら
+とり　[=«tori¦tori¦to ri¦tori»] #とり
+のり　[=«nori¦nori¦no ri¦nori»] #のり
+はさみ　[=«hasami¦hasami¦ha sa mi¦hasami»] #はさみ
+ひよこ　[=«hiyoko¦hiyoko¦hi yo ko¦hiyoko»] #ひよこ
+ふね　[=«hune¦hune¦hu ne¦hune»] #ふね
+ほし　[=«hosi¦hosi¦ho si¦hosi»] #ほし
+まめ　[=«mame¦mame¦ma me¦mame»] #まめ
+みかん　[=«mikan¦mikan¦mi ka n¦mikann»] #みかん
+むし　[=«musi¦musi¦mu si¦musi»] #むし
+もも　[=«momo¦momo¦mo mo¦momo»] #もも
+やま　[=«yama¦yama¦ya ma¦yama»] #やま
+ゆき　[=«yuki¦yuki¦yu ki¦yuki»] #ゆき
+よる　[=«yoru¦yoru¦yo ru¦yoru»] #よる
+りす　[=«risu¦risu¦ri su¦risu»] #りす
+わに　[=«wani¦wani¦wa ni¦wani»] #わに
+はな　[=«hana¦hana¦ha na¦hana»] #はな
+ひも　[=«himo¦himo¦hi mo¦himo»] #ひも
+ふえ　[=«hue¦hue¦hu e¦hue»] #ふえ
+へや　[=«heya¦heya¦he ya¦heya»] #へや
+ほん　[=«hon¦hon¦ho n¦honn»] #ほん
+みみ　[=«mimi¦mimi¦mi mi¦mimi»] #みみ
+むね　[=«mune¦mune¦mu ne¦mune»] #むね
+もり　[=«mori¦mori¦mo ri¦mori»] #もり
+やね　[=«yane¦yane¦ya ne¦yane»] #やね
+よこ　[=«yoko¦yoko¦yo ko¦yoko»] #よこ
+あめ　[=«ame¦ame¦a me¦ame»] #あめ
+うみ　[=«umi¦umi¦u mi¦umi»] #うみ
+えほん　[=«ehon¦ehon¦e ho n¦ehonn»] #えほん
+かめ　[=«kame¦kame¦ka me¦kame»] #かめ
+くま　[=«kuma¦kuma¦ku ma¦kuma»] #くま
+くも　[=«kumo¦kumo¦ku mo¦kumo»] #くも
+くり　[=«kuri¦kuri¦ku ri¦kuri»] #くり
+こま　[=«koma¦koma¦ko ma¦koma»] #こま
+さる　[=«saru¦saru¦sa ru¦saru»] #さる
+しま　[=«sima¦sima¦si ma¦sima»] #しま
+はし　[=«hasi¦hasi¦ha si¦hasi»] #はし
+はち　[=«hati¦hati¦ha ti¦hati»] #はち
+ひと　[=«hito¦hito¦hi to¦hito»] #ひと
+ふく　[=«huku¦huku¦hu ku¦huku»] #ふく
+へそ　[=«heso¦heso¦he so¦heso»] #へそ
+ほたる　[=«hotaru¦hotaru¦ho ta ru¦hotaru»] #ほたる
+まくら　[=«makura¦makura¦ma ku ra¦makura»] #まくら
+みそ　[=«miso¦miso¦mi so¦miso»] #みそ
+むかし　[=«mukasi¦mukasi¦mu ka si¦mukasi»] #むかし
+もち　[=«moti¦moti¦mo ti¦moti»] #もち
+やさい　[=«yasai¦yasai¦ya sa i¦yasai»] #やさい
+ゆめ　[=«yume¦yume¦yu me¦yume»] #ゆめ
+りか　[=«rika¦rika¦ri ka¦rika»] #りか
+れきし　[=«rekisi¦rekisi¦re ki si¦rekisi»] #れきし
+わた　[=«wata¦wata¦wa ta¦wata»] #わた
+からす　[=«karasu¦karasu¦ka ra su¦karasu»] #からす
+ほたて　[=«hotate¦hotate¦ho ta te¦hotate»] #ほたて
+みなと　[=«minato¦minato¦mi na to¦minato»] #みなと
+さいふ　[=«saihu¦saihu¦sa i hu¦saihu»] #さいふ
+れんこん　[=«renkon¦renkon¦re n ko n¦renkonn»] #れんこん
+からて　[=«karate¦karate¦ka ra te¦karate»] #からて
+てまり　[=«temari¦temari¦te ma ri¦temari»] #てまり
+あみ　[=«ami¦ami¦a mi¦ami»] #あみ
+おふろ　[=«ohuro¦ohuro¦o hu ro¦ohuro»] #おふろ
+かみ　[=«kami¦kami¦ka mi¦kami»] #かみ
+くわ　[=«kuwa¦kuwa¦ku wa¦kuwa»] #くわ
+さら　[=«sara¦sara¦sa ra¦sara»] #さら
 == ことばを 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 4 | cols=2
-«nakama¦nakama¦na ka ma»　[なかま] #なかま
-«atama¦atama¦a ta ma»　[あたま] #あたま
-«omoti¦omoti¦o mo ti»　[おもち] #おもち
-«kaeru¦kaeru¦ka e ru»　[かえる] #かえる
-«kirin¦kirin¦ki ri n»　[きりん] #きりん
-«kemusi¦kemusi¦ke mu si»　[けむし] #けむし
-«sakura¦sakura¦sa ku ra»　[さくら] #さくら
-«siro¦siro¦si ro»　[しろ] #しろ
-«sumire¦sumire¦su mi re»　[すみれ] #すみれ
-«semi¦semi¦se mi»　[せみ] #せみ
-«sora¦sora¦so ra»　[そら] #そら
-«tori¦tori¦to ri»　[とり] #とり
-«niwatori¦niwatori¦ni wa to ri»　[にわとり] #にわとり
-«nori¦nori¦no ri»　[のり] #のり
-«hasami¦hasami¦ha sa mi»　[はさみ] #はさみ
-«hiyoko¦hiyoko¦hi yo ko»　[ひよこ] #ひよこ
-«hune¦hune¦hu ne»　[ふね] #ふね
-«hosi¦hosi¦ho si»　[ほし] #ほし
-«mame¦mame¦ma me»　[まめ] #まめ
-«mikan¦mikan¦mi ka n»　[みかん] #みかん
-«musi¦musi¦mu si»　[むし] #むし
-«momo¦momo¦mo mo»　[もも] #もも
-«yama¦yama¦ya ma»　[やま] #やま
-«yuki¦yuki¦yu ki»　[ゆき] #ゆき
-«yoru¦yoru¦yo ru»　[よる] #よる
-«risu¦risu¦ri su»　[りす] #りす
-«wani¦wani¦wa ni»　[わに] #わに
-«hana¦hana¦ha na»　[はな] #はな
-«himo¦himo¦hi mo»　[ひも] #ひも
-«hue¦hue¦hu e»　[ふえ] #ふえ
-«heya¦heya¦he ya»　[へや] #へや
-«hon¦hon¦ho n»　[ほん] #ほん
-«mimi¦mimi¦mi mi»　[みみ] #みみ
-«mune¦mune¦mu ne»　[むね] #むね
-«mori¦mori¦mo ri»　[もり] #もり
-«yane¦yane¦ya ne»　[やね] #やね
-«yoko¦yoko¦yo ko»　[よこ] #よこ
-«ame¦ame¦a me»　[あめ] #あめ
-«umi¦umi¦u mi»　[うみ] #うみ
-«ehon¦ehon¦e ho n»　[えほん] #えほん
-«kame¦kame¦ka me»　[かめ] #かめ
-«kuma¦kuma¦ku ma»　[くま] #くま
-«kumo¦kumo¦ku mo»　[くも] #くも
-«kuri¦kuri¦ku ri»　[くり] #くり
-«koma¦koma¦ko ma»　[こま] #こま
-«saru¦saru¦sa ru»　[さる] #さる
-«sima¦sima¦si ma»　[しま] #しま
-«hasi¦hasi¦ha si»　[はし] #はし
-«hati¦hati¦ha ti»　[はち] #はち
-«hito¦hito¦hi to»　[ひと] #ひと
-«huku¦huku¦hu ku»　[ふく] #ふく
-«heso¦heso¦he so»　[へそ] #へそ
-«hotaru¦hotaru¦ho ta ru»　[ほたる] #ほたる
-«makura¦makura¦ma ku ra»　[まくら] #まくら
-«miso¦miso¦mi so»　[みそ] #みそ
-«mukasi¦mukasi¦mu ka si»　[むかし] #むかし
-«moti¦moti¦mo ti»　[もち] #もち
-«yasai¦yasai¦ya sa i»　[やさい] #やさい
-«yume¦yume¦yu me»　[ゆめ] #ゆめ
-«rika¦rika¦ri ka»　[りか] #りか
-«rekisi¦rekisi¦re ki si»　[れきし] #れきし
-«wata¦wata¦wa ta»　[わた] #わた
-«karasu¦karasu¦ka ra su»　[からす] #からす
-«hotate¦hotate¦ho ta te»　[ほたて] #ほたて
-«minato¦minato¦mi na to»　[みなと] #みなと
-«saihu¦saihu¦sa i hu»　[さいふ] #さいふ
-«renkon¦renkon¦re n ko n»　[れんこん] #れんこん
-«karate¦karate¦ka ra te»　[からて] #からて
-«temari¦temari¦te ma ri»　[てまり] #てまり
-«ami¦ami¦a mi»　[あみ] #あみ
-«ohuro¦ohuro¦o hu ro»　[おふろ] #おふろ
-«kami¦kami¦ka mi»　[かみ] #かみ
-«kuwa¦kuwa¦ku wa»　[くわ] #くわ
-«sara¦sara¦sa ra»　[さら] #さら
+«nakama¦nakama¦na ka ma¦nakama»　[なかま] #なかま
+«atama¦atama¦a ta ma¦atama»　[あたま] #あたま
+«omoti¦omoti¦o mo ti¦omoti»　[おもち] #おもち
+«kaeru¦kaeru¦ka e ru¦kaeru»　[かえる] #かえる
+«kirin¦kirin¦ki ri n¦kirinn»　[きりん] #きりん
+«kemusi¦kemusi¦ke mu si¦kemusi»　[けむし] #けむし
+«sakura¦sakura¦sa ku ra¦sakura»　[さくら] #さくら
+«siro¦siro¦si ro¦siro»　[しろ] #しろ
+«sumire¦sumire¦su mi re¦sumire»　[すみれ] #すみれ
+«semi¦semi¦se mi¦semi»　[せみ] #せみ
+«sora¦sora¦so ra¦sora»　[そら] #そら
+«tori¦tori¦to ri¦tori»　[とり] #とり
+«niwatori¦niwatori¦ni wa to ri¦niwatori»　[にわとり] #にわとり
+«nori¦nori¦no ri¦nori»　[のり] #のり
+«hasami¦hasami¦ha sa mi¦hasami»　[はさみ] #はさみ
+«hiyoko¦hiyoko¦hi yo ko¦hiyoko»　[ひよこ] #ひよこ
+«hune¦hune¦hu ne¦hune»　[ふね] #ふね
+«hosi¦hosi¦ho si¦hosi»　[ほし] #ほし
+«mame¦mame¦ma me¦mame»　[まめ] #まめ
+«mikan¦mikan¦mi ka n¦mikann»　[みかん] #みかん
+«musi¦musi¦mu si¦musi»　[むし] #むし
+«momo¦momo¦mo mo¦momo»　[もも] #もも
+«yama¦yama¦ya ma¦yama»　[やま] #やま
+«yuki¦yuki¦yu ki¦yuki»　[ゆき] #ゆき
+«yoru¦yoru¦yo ru¦yoru»　[よる] #よる
+«risu¦risu¦ri su¦risu»　[りす] #りす
+«wani¦wani¦wa ni¦wani»　[わに] #わに
+«hana¦hana¦ha na¦hana»　[はな] #はな
+«himo¦himo¦hi mo¦himo»　[ひも] #ひも
+«hue¦hue¦hu e¦hue»　[ふえ] #ふえ
+«heya¦heya¦he ya¦heya»　[へや] #へや
+«hon¦hon¦ho n¦honn»　[ほん] #ほん
+«mimi¦mimi¦mi mi¦mimi»　[みみ] #みみ
+«mune¦mune¦mu ne¦mune»　[むね] #むね
+«mori¦mori¦mo ri¦mori»　[もり] #もり
+«yane¦yane¦ya ne¦yane»　[やね] #やね
+«yoko¦yoko¦yo ko¦yoko»　[よこ] #よこ
+«ame¦ame¦a me¦ame»　[あめ] #あめ
+«umi¦umi¦u mi¦umi»　[うみ] #うみ
+«ehon¦ehon¦e ho n¦ehonn»　[えほん] #えほん
+«kame¦kame¦ka me¦kame»　[かめ] #かめ
+«kuma¦kuma¦ku ma¦kuma»　[くま] #くま
+«kumo¦kumo¦ku mo¦kumo»　[くも] #くも
+«kuri¦kuri¦ku ri¦kuri»　[くり] #くり
+«koma¦koma¦ko ma¦koma»　[こま] #こま
+«saru¦saru¦sa ru¦saru»　[さる] #さる
+«sima¦sima¦si ma¦sima»　[しま] #しま
+«hasi¦hasi¦ha si¦hasi»　[はし] #はし
+«hati¦hati¦ha ti¦hati»　[はち] #はち
+«hito¦hito¦hi to¦hito»　[ひと] #ひと
+«huku¦huku¦hu ku¦huku»　[ふく] #ふく
+«heso¦heso¦he so¦heso»　[へそ] #へそ
+«hotaru¦hotaru¦ho ta ru¦hotaru»　[ほたる] #ほたる
+«makura¦makura¦ma ku ra¦makura»　[まくら] #まくら
+«miso¦miso¦mi so¦miso»　[みそ] #みそ
+«mukasi¦mukasi¦mu ka si¦mukasi»　[むかし] #むかし
+«moti¦moti¦mo ti¦moti»　[もち] #もち
+«yasai¦yasai¦ya sa i¦yasai»　[やさい] #やさい
+«yume¦yume¦yu me¦yume»　[ゆめ] #ゆめ
+«rika¦rika¦ri ka¦rika»　[りか] #りか
+«rekisi¦rekisi¦re ki si¦rekisi»　[れきし] #れきし
+«wata¦wata¦wa ta¦wata»　[わた] #わた
+«karasu¦karasu¦ka ra su¦karasu»　[からす] #からす
+«hotate¦hotate¦ho ta te¦hotate»　[ほたて] #ほたて
+«minato¦minato¦mi na to¦minato»　[みなと] #みなと
+«saihu¦saihu¦sa i hu¦saihu»　[さいふ] #さいふ
+«renkon¦renkon¦re n ko n¦renkonn»　[れんこん] #れんこん
+«karate¦karate¦ka ra te¦karate»　[からて] #からて
+«temari¦temari¦te ma ri¦temari»　[てまり] #てまり
+«ami¦ami¦a mi¦ami»　[あみ] #あみ
+«ohuro¦ohuro¦o hu ro¦ohuro»　[おふろ] #おふろ
+«kami¦kami¦ka mi¦kami»　[かみ] #かみ
+«kuwa¦kuwa¦ku wa¦kuwa»　[くわ] #くわ
+«sara¦sara¦sa ra¦sara»　[さら] #さら
 
 @ romaji07 | 3 | ローマ字⑦ が行・ざ行・だ行・ば行・ぱ行 | にごる 音(g・z・d・b)と、半だく音(p)。
 == 行を なぞる | うすい 字を なぞりましょう。 | 3 | seq
@@ -1693,109 +1693,109 @@ pe　{*ぺ|ど|ぷ}
 ぽ　{*po|pe|pu}
 po　{*ぽ|ぶ|ぐ}
 == ことばを 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-うさぎ　[=«usagi¦usagi¦u sa gi»] #うさぎ
-えのぐ　[=«enogu¦enogu¦e no gu»] #えのぐ
-くじら　[=«kuzira¦kuzira¦ku zi ra»] #くじら
-ちず　[=«tizu¦tizu¦ti zu»] #ちず
-つばめ　[=«tubame¦tubame¦tu ba me»] #つばめ
-てがみ　[=«tegami¦tegami¦te ga mi»] #てがみ
-なべ　[=«nabe¦nabe¦na be»] #なべ
-ねずみ　[=«nezumi¦nezumi¦ne zu mi»] #ねずみ
-へび　[=«hebi¦hebi¦he bi»] #へび
-めがね　[=«megane¦megane¦me ga ne»] #めがね
-らくだ　[=«rakuda¦rakuda¦ra ku da»] #らくだ
-まど　[=«mado¦mado¦ma do»] #まど
-めだか　[=«medaka¦medaka¦me da ka»] #めだか
-ゆび　[=«yubi¦yubi¦yu bi»] #ゆび
-りんご　[=«ringo¦ringo¦ri n go»] #りんご
-ろば　[=«roba¦roba¦ro ba»] #ろば
-わなげ　[=«wanage¦wanage¦wa na ge»] #わなげ
-はなび　[=«hanabi¦hanabi¦ha na bi»] #はなび
-にんじん　[=«ninzin¦ninzin¦ni n zi n»] #にんじん
-げた　[=«geta¦geta¦ge ta»] #げた
-ごま　[=«goma¦goma¦go ma»] #ごま
-ざる　[=«zaru¦zaru¦za ru»] #ざる
-ずかん　[=«zukan¦zukan¦zu ka n»] #ずかん
-ぜんまい　[=«zenmai¦zenmai¦ze n ma i»] #ぜんまい
-だんご　[=«dango¦dango¦da n go»] #だんご
-でんわ　[=«denwa¦denwa¦de n wa»] #でんわ
-どんぐり　[=«donguri¦donguri¦do n gu ri»] #どんぐり
-びん　[=«bin¦bin¦bi n»] #びん
-ぶた　[=«buta¦buta¦bu ta»] #ぶた
-ぺんぎん　[=«pengin¦pengin¦pe n gi n»] #ぺんぎん
-かぎ　[=«kagi¦kagi¦ka gi»] #かぎ
-ひざ　[=«hiza¦hiza¦hi za»] #ひざ
-かぜ　[=«kaze¦kaze¦ka ze»] #かぜ
-ごはん　[=«gohan¦gohan¦go ha n»] #ごはん
-かば　[=«kaba¦kaba¦ka ba»] #かば
-えんぴつ　[=«enpitu¦enpitu¦e n pi tu»] #えんぴつ
-てんぷら　[=«tenpura¦tenpura¦te n pu ra»] #てんぷら
-うで　[=«ude¦ude¦u de»] #うで
-おでこ　[=«odeko¦odeko¦o de ko»] #おでこ
-かがみ　[=«kagami¦kagami¦ka ga mi»] #かがみ
-どんぶり　[=«donburi¦donburi¦do n bu ri»] #どんぶり
-かばん　[=«kaban¦kaban¦ka ba n»] #かばん
-かいだん　[=«kaidan¦kaidan¦ka i da n»] #かいだん
-がけ　[=«gake¦gake¦ga ke»] #がけ
-ぎんなん　[=«ginnan¦ginnan¦gi n na n»] #ぎんなん
-すずめ　[=«suzume¦suzume¦su zu me»] #すずめ
-ずぼん　[=«zubon¦zubon¦zu bo n»] #ずぼん
-だるま　[=«daruma¦daruma¦da ru ma»] #だるま
-でぐち　[=«deguti¦deguti¦de gu ti»] #でぐち
+うさぎ　[=«usagi¦usagi¦u sa gi¦usagi»] #うさぎ
+えのぐ　[=«enogu¦enogu¦e no gu¦enogu»] #えのぐ
+くじら　[=«kuzira¦kuzira¦ku zi ra¦kuzira»] #くじら
+ちず　[=«tizu¦tizu¦ti zu¦tizu»] #ちず
+つばめ　[=«tubame¦tubame¦tu ba me¦tubame»] #つばめ
+てがみ　[=«tegami¦tegami¦te ga mi¦tegami»] #てがみ
+なべ　[=«nabe¦nabe¦na be¦nabe»] #なべ
+ねずみ　[=«nezumi¦nezumi¦ne zu mi¦nezumi»] #ねずみ
+へび　[=«hebi¦hebi¦he bi¦hebi»] #へび
+めがね　[=«megane¦megane¦me ga ne¦megane»] #めがね
+らくだ　[=«rakuda¦rakuda¦ra ku da¦rakuda»] #らくだ
+まど　[=«mado¦mado¦ma do¦mado»] #まど
+めだか　[=«medaka¦medaka¦me da ka¦medaka»] #めだか
+ゆび　[=«yubi¦yubi¦yu bi¦yubi»] #ゆび
+りんご　[=«ringo¦ringo¦ri n go¦ringo»] #りんご
+ろば　[=«roba¦roba¦ro ba¦roba»] #ろば
+わなげ　[=«wanage¦wanage¦wa na ge¦wanage»] #わなげ
+はなび　[=«hanabi¦hanabi¦ha na bi¦hanabi»] #はなび
+にんじん　[=«ninzin¦ninzin¦ni n zi n¦ninzinn»] #にんじん
+げた　[=«geta¦geta¦ge ta¦geta»] #げた
+ごま　[=«goma¦goma¦go ma¦goma»] #ごま
+ざる　[=«zaru¦zaru¦za ru¦zaru»] #ざる
+ずかん　[=«zukan¦zukan¦zu ka n¦zukann»] #ずかん
+ぜんまい　[=«zenmai¦zenmai¦ze n ma i¦zenmai»] #ぜんまい
+だんご　[=«dango¦dango¦da n go¦dango»] #だんご
+でんわ　[=«denwa¦denwa¦de n wa¦denwa»] #でんわ
+どんぐり　[=«donguri¦donguri¦do n gu ri¦donguri»] #どんぐり
+びん　[=«bin¦bin¦bi n¦binn»] #びん
+ぶた　[=«buta¦buta¦bu ta¦buta»] #ぶた
+ぺんぎん　[=«pengin¦pengin¦pe n gi n¦penginn»] #ぺんぎん
+かぎ　[=«kagi¦kagi¦ka gi¦kagi»] #かぎ
+ひざ　[=«hiza¦hiza¦hi za¦hiza»] #ひざ
+かぜ　[=«kaze¦kaze¦ka ze¦kaze»] #かぜ
+ごはん　[=«gohan¦gohan¦go ha n¦gohann»] #ごはん
+かば　[=«kaba¦kaba¦ka ba¦kaba»] #かば
+えんぴつ　[=«enpitu¦enpitu¦e n pi tu¦enpitu»] #えんぴつ
+てんぷら　[=«tenpura¦tenpura¦te n pu ra¦tenpura»] #てんぷら
+うで　[=«ude¦ude¦u de¦ude»] #うで
+おでこ　[=«odeko¦odeko¦o de ko¦odeko»] #おでこ
+かがみ　[=«kagami¦kagami¦ka ga mi¦kagami»] #かがみ
+どんぶり　[=«donburi¦donburi¦do n bu ri¦donburi»] #どんぶり
+かばん　[=«kaban¦kaban¦ka ba n¦kabann»] #かばん
+かいだん　[=«kaidan¦kaidan¦ka i da n¦kaidann»] #かいだん
+がけ　[=«gake¦gake¦ga ke¦gake»] #がけ
+ぎんなん　[=«ginnan¦ginnan¦gi n na n¦ginnnann»] #ぎんなん
+すずめ　[=«suzume¦suzume¦su zu me¦suzume»] #すずめ
+ずぼん　[=«zubon¦zubon¦zu bo n¦zubonn»] #ずぼん
+だるま　[=«daruma¦daruma¦da ru ma¦daruma»] #だるま
+でぐち　[=«deguti¦deguti¦de gu ti¦deguti»] #でぐち
 == ことばを 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 4 | cols=2
-«usagi¦usagi¦u sa gi»　[うさぎ] #うさぎ
-«enogu¦enogu¦e no gu»　[えのぐ] #えのぐ
-«kuzira¦kuzira¦ku zi ra»　[くじら] #くじら
-«tizu¦tizu¦ti zu»　[ちず] #ちず
-«tubame¦tubame¦tu ba me»　[つばめ] #つばめ
-«tegami¦tegami¦te ga mi»　[てがみ] #てがみ
-«nabe¦nabe¦na be»　[なべ] #なべ
-«nuigurumi¦nuigurumi¦nu i gu ru mi»　[ぬいぐるみ] #ぬいぐるみ
-«nezumi¦nezumi¦ne zu mi»　[ねずみ] #ねずみ
-«hebi¦hebi¦he bi»　[へび] #へび
-«megane¦megane¦me ga ne»　[めがね] #めがね
-«rakuda¦rakuda¦ra ku da»　[らくだ] #らくだ
-«mado¦mado¦ma do»　[まど] #まど
-«medaka¦medaka¦me da ka»　[めだか] #めだか
-«yubi¦yubi¦yu bi»　[ゆび] #ゆび
-«ringo¦ringo¦ri n go»　[りんご] #りんご
-«roba¦roba¦ro ba»　[ろば] #ろば
-«wanage¦wanage¦wa na ge»　[わなげ] #わなげ
-«hanabi¦hanabi¦ha na bi»　[はなび] #はなび
-«tamanegi¦tamanegi¦ta ma ne gi»　[たまねぎ] #たまねぎ
-«ninzin¦ninzin¦ni n zi n»　[にんじん] #にんじん
-«geta¦geta¦ge ta»　[げた] #げた
-«goma¦goma¦go ma»　[ごま] #ごま
-«zaru¦zaru¦za ru»　[ざる] #ざる
-«zukan¦zukan¦zu ka n»　[ずかん] #ずかん
-«zenmai¦zenmai¦ze n ma i»　[ぜんまい] #ぜんまい
-«dango¦dango¦da n go»　[だんご] #だんご
-«denwa¦denwa¦de n wa»　[でんわ] #でんわ
-«donguri¦donguri¦do n gu ri»　[どんぐり] #どんぐり
-«bin¦bin¦bi n»　[びん] #びん
-«buta¦buta¦bu ta»　[ぶた] #ぶた
-«pengin¦pengin¦pe n gi n»　[ぺんぎん] #ぺんぎん
-«kagi¦kagi¦ka gi»　[かぎ] #かぎ
-«hiza¦hiza¦hi za»　[ひざ] #ひざ
-«kaze¦kaze¦ka ze»　[かぜ] #かぜ
-«gohan¦gohan¦go ha n»　[ごはん] #ごはん
-«kaba¦kaba¦ka ba»　[かば] #かば
-«enpitu¦enpitu¦e n pi tu»　[えんぴつ] #えんぴつ
-«tenpura¦tenpura¦te n pu ra»　[てんぷら] #てんぷら
-«ude¦ude¦u de»　[うで] #うで
-«odeko¦odeko¦o de ko»　[おでこ] #おでこ
-«kagami¦kagami¦ka ga mi»　[かがみ] #かがみ
-«donburi¦donburi¦do n bu ri»　[どんぶり] #どんぶり
-«kaban¦kaban¦ka ba n»　[かばん] #かばん
-«kaidan¦kaidan¦ka i da n»　[かいだん] #かいだん
-«gake¦gake¦ga ke»　[がけ] #がけ
-«ginnan¦ginnan¦gi n na n»　[ぎんなん] #ぎんなん
-«suzume¦suzume¦su zu me»　[すずめ] #すずめ
-«zubon¦zubon¦zu bo n»　[ずぼん] #ずぼん
-«daruma¦daruma¦da ru ma»　[だるま] #だるま
-«deguti¦deguti¦de gu ti»　[でぐち] #でぐち
-«nagagutu¦nagagutu¦na ga gu tu»　[ながぐつ] #ながぐつ
-«mikazuki¦mikazuki¦mi ka zu ki»　[みかづき] #みかづき
+«usagi¦usagi¦u sa gi¦usagi»　[うさぎ] #うさぎ
+«enogu¦enogu¦e no gu¦enogu»　[えのぐ] #えのぐ
+«kuzira¦kuzira¦ku zi ra¦kuzira»　[くじら] #くじら
+«tizu¦tizu¦ti zu¦tizu»　[ちず] #ちず
+«tubame¦tubame¦tu ba me¦tubame»　[つばめ] #つばめ
+«tegami¦tegami¦te ga mi¦tegami»　[てがみ] #てがみ
+«nabe¦nabe¦na be¦nabe»　[なべ] #なべ
+«nuigurumi¦nuigurumi¦nu i gu ru mi¦nuigurumi»　[ぬいぐるみ] #ぬいぐるみ
+«nezumi¦nezumi¦ne zu mi¦nezumi»　[ねずみ] #ねずみ
+«hebi¦hebi¦he bi¦hebi»　[へび] #へび
+«megane¦megane¦me ga ne¦megane»　[めがね] #めがね
+«rakuda¦rakuda¦ra ku da¦rakuda»　[らくだ] #らくだ
+«mado¦mado¦ma do¦mado»　[まど] #まど
+«medaka¦medaka¦me da ka¦medaka»　[めだか] #めだか
+«yubi¦yubi¦yu bi¦yubi»　[ゆび] #ゆび
+«ringo¦ringo¦ri n go¦ringo»　[りんご] #りんご
+«roba¦roba¦ro ba¦roba»　[ろば] #ろば
+«wanage¦wanage¦wa na ge¦wanage»　[わなげ] #わなげ
+«hanabi¦hanabi¦ha na bi¦hanabi»　[はなび] #はなび
+«tamanegi¦tamanegi¦ta ma ne gi¦tamanegi»　[たまねぎ] #たまねぎ
+«ninzin¦ninzin¦ni n zi n¦ninzinn»　[にんじん] #にんじん
+«geta¦geta¦ge ta¦geta»　[げた] #げた
+«goma¦goma¦go ma¦goma»　[ごま] #ごま
+«zaru¦zaru¦za ru¦zaru»　[ざる] #ざる
+«zukan¦zukan¦zu ka n¦zukann»　[ずかん] #ずかん
+«zenmai¦zenmai¦ze n ma i¦zenmai»　[ぜんまい] #ぜんまい
+«dango¦dango¦da n go¦dango»　[だんご] #だんご
+«denwa¦denwa¦de n wa¦denwa»　[でんわ] #でんわ
+«donguri¦donguri¦do n gu ri¦donguri»　[どんぐり] #どんぐり
+«bin¦bin¦bi n¦binn»　[びん] #びん
+«buta¦buta¦bu ta¦buta»　[ぶた] #ぶた
+«pengin¦pengin¦pe n gi n¦penginn»　[ぺんぎん] #ぺんぎん
+«kagi¦kagi¦ka gi¦kagi»　[かぎ] #かぎ
+«hiza¦hiza¦hi za¦hiza»　[ひざ] #ひざ
+«kaze¦kaze¦ka ze¦kaze»　[かぜ] #かぜ
+«gohan¦gohan¦go ha n¦gohann»　[ごはん] #ごはん
+«kaba¦kaba¦ka ba¦kaba»　[かば] #かば
+«enpitu¦enpitu¦e n pi tu¦enpitu»　[えんぴつ] #えんぴつ
+«tenpura¦tenpura¦te n pu ra¦tenpura»　[てんぷら] #てんぷら
+«ude¦ude¦u de¦ude»　[うで] #うで
+«odeko¦odeko¦o de ko¦odeko»　[おでこ] #おでこ
+«kagami¦kagami¦ka ga mi¦kagami»　[かがみ] #かがみ
+«donburi¦donburi¦do n bu ri¦donburi»　[どんぶり] #どんぶり
+«kaban¦kaban¦ka ba n¦kabann»　[かばん] #かばん
+«kaidan¦kaidan¦ka i da n¦kaidann»　[かいだん] #かいだん
+«gake¦gake¦ga ke¦gake»　[がけ] #がけ
+«ginnan¦ginnan¦gi n na n¦ginnnann»　[ぎんなん] #ぎんなん
+«suzume¦suzume¦su zu me¦suzume»　[すずめ] #すずめ
+«zubon¦zubon¦zu bo n¦zubonn»　[ずぼん] #ずぼん
+«daruma¦daruma¦da ru ma¦daruma»　[だるま] #だるま
+«deguti¦deguti¦de gu ti¦deguti»　[でぐち] #でぐち
+«nagagutu¦nagagutu¦na ga gu tu¦nagagutu»　[ながぐつ] #ながぐつ
+«mikazuki¦mikazuki¦mi ka zu ki¦mikaduki»　[みかづき] #みかづき
 
 @ romaji08 | 3 | ローマ字⑧ きゃ・しゅ・ちょ(ねじれる 音) | 小さい「ゃ・ゅ・ょ」の つく 音は y を 入れる。
 == ねじれる 音を なぞる | うすい 字を なぞりましょう。 | 3 | seq
@@ -1845,294 +1845,294 @@ po　{*ぽ|ぶ|ぐ}
 ぴゅ　{*pyu|piyu|pu}
 ぴょ　{*pyo|piyo|po}
 == ことばを 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-きゃべつ　[=«kyabetu¦kyabetu¦kya be tu»] #きゃべつ
-しゃしん　[=«syasin¦syasin¦sya si n»] #しゃしん
-ちゃわん　[=«tyawan¦tyawan¦tya wa n»] #ちゃわん
-ひゃく　[=«hyaku¦hyaku¦hya ku»] #ひゃく
-りょかん　[=«ryokan¦ryokan¦ryo ka n»] #りょかん
-じゃんけん　[=«zyanken¦zyanken¦zya n ke n»] #じゃんけん
-じゅんばん　[=«zyunban¦zyunban¦zyu n ba n»] #じゅんばん
-きんぎょ　[=«kingyo¦kingyo¦ki n gyo»] #きんぎょ
-おもちゃ　[=«omotya¦omotya¦o mo tya»] #おもちゃ
-いしゃ　[=«isya¦isya¦i sya»] #いしゃ
-でんしゃ　[=«densya¦densya¦de n sya»] #でんしゃ
-にんじゃ　[=«ninzya¦ninzya¦ni n zya»] #にんじゃ
-きょり　[=«kyori¦kyori¦kyo ri»] #きょり
-しょくじ　[=«syokuzi¦syokuzi¦syo ku zi»] #しょくじ
-おちゃ　[=«otya¦otya¦o tya»] #おちゃ
-きゃく　[=«kyaku¦kyaku¦kya ku»] #きゃく
-さんしょ　[=«sansyo¦sansyo¦sa n syo»] #さんしょ
-しゅみ　[=«syumi¦syumi¦syu mi»] #しゅみ
-しゃもじ　[=«syamozi¦syamozi¦sya mo zi»] #しゃもじ
-ちゃいろ　[=«tyairo¦tyairo¦tya i ro»] #ちゃいろ
-じゃり　[=«zyari¦zyari¦zya ri»] #じゃり
-きょねん　[=«kyonen¦kyonen¦kyo ne n»] #きょねん
-ちょきん　[=«tyokin¦tyokin¦tyo ki n»] #ちょきん
-しゃこ　[=«syako¦syako¦sya ko»] #しゃこ
-しゅるい　[=«syurui¦syurui¦syu ru i»] #しゅるい
-にんぎょ　[=«ningyo¦ningyo¦ni n gyo»] #にんぎょ
-おしゃれ　[=«osyare¦osyare¦o sya re»] #おしゃれ
-かしゅ　[=«kasyu¦kasyu¦ka syu»] #かしゅ
-ぎゃく　[=«gyaku¦gyaku¦gya ku»] #ぎゃく
-しゃち　[=«syati¦syati¦sya ti»] #しゃち
-じゃま　[=«zyama¦zyama¦zya ma»] #じゃま
-きんじょ　[=«kinzyo¦kinzyo¦ki n zyo»] #きんじょ
-かいしゃ　[=«kaisya¦kaisya¦ka i sya»] #かいしゃ
-ひゃくえん　[=«hyakuen¦hyakuen¦hya ku e n»] #ひゃくえん
+きゃべつ　[=«kyabetu¦kyabetu¦kya be tu¦kyabetu»] #きゃべつ
+しゃしん　[=«syasin¦syasin¦sya si n¦syasinn»] #しゃしん
+ちゃわん　[=«tyawan¦tyawan¦tya wa n¦tyawann»] #ちゃわん
+ひゃく　[=«hyaku¦hyaku¦hya ku¦hyaku»] #ひゃく
+りょかん　[=«ryokan¦ryokan¦ryo ka n¦ryokann»] #りょかん
+じゃんけん　[=«zyanken¦zyanken¦zya n ke n¦zyankenn»] #じゃんけん
+じゅんばん　[=«zyunban¦zyunban¦zyu n ba n¦zyunbann»] #じゅんばん
+きんぎょ　[=«kingyo¦kingyo¦ki n gyo¦kingyo»] #きんぎょ
+おもちゃ　[=«omotya¦omotya¦o mo tya¦omotya»] #おもちゃ
+いしゃ　[=«isya¦isya¦i sya¦isya»] #いしゃ
+でんしゃ　[=«densya¦densya¦de n sya¦densya»] #でんしゃ
+にんじゃ　[=«ninzya¦ninzya¦ni n zya¦ninzya»] #にんじゃ
+きょり　[=«kyori¦kyori¦kyo ri¦kyori»] #きょり
+しょくじ　[=«syokuzi¦syokuzi¦syo ku zi¦syokuzi»] #しょくじ
+おちゃ　[=«otya¦otya¦o tya¦otya»] #おちゃ
+きゃく　[=«kyaku¦kyaku¦kya ku¦kyaku»] #きゃく
+さんしょ　[=«sansyo¦sansyo¦sa n syo¦sansyo»] #さんしょ
+しゅみ　[=«syumi¦syumi¦syu mi¦syumi»] #しゅみ
+しゃもじ　[=«syamozi¦syamozi¦sya mo zi¦syamozi»] #しゃもじ
+ちゃいろ　[=«tyairo¦tyairo¦tya i ro¦tyairo»] #ちゃいろ
+じゃり　[=«zyari¦zyari¦zya ri¦zyari»] #じゃり
+きょねん　[=«kyonen¦kyonen¦kyo ne n¦kyonenn»] #きょねん
+ちょきん　[=«tyokin¦tyokin¦tyo ki n¦tyokinn»] #ちょきん
+しゃこ　[=«syako¦syako¦sya ko¦syako»] #しゃこ
+しゅるい　[=«syurui¦syurui¦syu ru i¦syurui»] #しゅるい
+にんぎょ　[=«ningyo¦ningyo¦ni n gyo¦ningyo»] #にんぎょ
+おしゃれ　[=«osyare¦osyare¦o sya re¦osyare»] #おしゃれ
+かしゅ　[=«kasyu¦kasyu¦ka syu¦kasyu»] #かしゅ
+ぎゃく　[=«gyaku¦gyaku¦gya ku¦gyaku»] #ぎゃく
+しゃち　[=«syati¦syati¦sya ti¦syati»] #しゃち
+じゃま　[=«zyama¦zyama¦zya ma¦zyama»] #じゃま
+きんじょ　[=«kinzyo¦kinzyo¦ki n zyo¦kinzyo»] #きんじょ
+かいしゃ　[=«kaisya¦kaisya¦ka i sya¦kaisya»] #かいしゃ
+ひゃくえん　[=«hyakuen¦hyakuen¦hya ku e n¦hyakuenn»] #ひゃくえん
 == ことばを 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 4 | cols=2
-«zitensya¦zitensya¦zi te n sya»　[じてんしゃ] #じてんしゃ
-«kyabetu¦kyabetu¦kya be tu»　[きゃべつ] #きゃべつ
-«syasin¦syasin¦sya si n»　[しゃしん] #しゃしん
-«syukudai¦syukudai¦syu ku da i»　[しゅくだい] #しゅくだい
-«tyawan¦tyawan¦tya wa n»　[ちゃわん] #ちゃわん
-«hyaku¦hyaku¦hya ku»　[ひゃく] #ひゃく
-«ryokan¦ryokan¦ryo ka n»　[りょかん] #りょかん
-«zyanken¦zyanken¦zya n ke n»　[じゃんけん] #じゃんけん
-«zyunban¦zyunban¦zyu n ba n»　[じゅんばん] #じゅんばん
-«kingyo¦kingyo¦ki n gyo»　[きんぎょ] #きんぎょ
-«omotya¦omotya¦o mo tya»　[おもちゃ] #おもちゃ
-«isya¦isya¦i sya»　[いしゃ] #いしゃ
-«densya¦densya¦de n sya»　[でんしゃ] #でんしゃ
-«ninzya¦ninzya¦ni n zya»　[にんじゃ] #にんじゃ
-«kyori¦kyori¦kyo ri»　[きょり] #きょり
-«syokuzi¦syokuzi¦syo ku zi»　[しょくじ] #しょくじ
-«otya¦otya¦o tya»　[おちゃ] #おちゃ
-«zyagaimo¦zyagaimo¦zya ga i mo»　[じゃがいも] #じゃがいも
-«kyaku¦kyaku¦kya ku»　[きゃく] #きゃく
-«sansyo¦sansyo¦sa n syo»　[さんしょ] #さんしょ
-«syumi¦syumi¦syu mi»　[しゅみ] #しゅみ
-«syamozi¦syamozi¦sya mo zi»　[しゃもじ] #しゃもじ
-«tyairo¦tyairo¦tya i ro»　[ちゃいろ] #ちゃいろ
-«zyari¦zyari¦zya ri»　[じゃり] #じゃり
-«kyonen¦kyonen¦kyo ne n»　[きょねん] #きょねん
-«tyokin¦tyokin¦tyo ki n»　[ちょきん] #ちょきん
-«syako¦syako¦sya ko»　[しゃこ] #しゃこ
-«syurui¦syurui¦syu ru i»　[しゅるい] #しゅるい
-«ningyo¦ningyo¦ni n gyo»　[にんぎょ] #にんぎょ
-«osyare¦osyare¦o sya re»　[おしゃれ] #おしゃれ
-«kasyu¦kasyu¦ka syu»　[かしゅ] #かしゅ
-«gyaku¦gyaku¦gya ku»　[ぎゃく] #ぎゃく
-«syati¦syati¦sya ti»　[しゃち] #しゃち
-«zyama¦zyama¦zya ma»　[じゃま] #じゃま
-«syamisen¦syamisen¦sya mi se n»　[しゃみせん] #しゃみせん
-«kinzyo¦kinzyo¦ki n zyo»　[きんじょ] #きんじょ
-«kaisya¦kaisya¦ka i sya»　[かいしゃ] #かいしゃ
-«hyakuen¦hyakuen¦hya ku e n»　[ひゃくえん] #ひゃくえん
+«zitensya¦zitensya¦zi te n sya¦zitensya»　[じてんしゃ] #じてんしゃ
+«kyabetu¦kyabetu¦kya be tu¦kyabetu»　[きゃべつ] #きゃべつ
+«syasin¦syasin¦sya si n¦syasinn»　[しゃしん] #しゃしん
+«syukudai¦syukudai¦syu ku da i¦syukudai»　[しゅくだい] #しゅくだい
+«tyawan¦tyawan¦tya wa n¦tyawann»　[ちゃわん] #ちゃわん
+«hyaku¦hyaku¦hya ku¦hyaku»　[ひゃく] #ひゃく
+«ryokan¦ryokan¦ryo ka n¦ryokann»　[りょかん] #りょかん
+«zyanken¦zyanken¦zya n ke n¦zyankenn»　[じゃんけん] #じゃんけん
+«zyunban¦zyunban¦zyu n ba n¦zyunbann»　[じゅんばん] #じゅんばん
+«kingyo¦kingyo¦ki n gyo¦kingyo»　[きんぎょ] #きんぎょ
+«omotya¦omotya¦o mo tya¦omotya»　[おもちゃ] #おもちゃ
+«isya¦isya¦i sya¦isya»　[いしゃ] #いしゃ
+«densya¦densya¦de n sya¦densya»　[でんしゃ] #でんしゃ
+«ninzya¦ninzya¦ni n zya¦ninzya»　[にんじゃ] #にんじゃ
+«kyori¦kyori¦kyo ri¦kyori»　[きょり] #きょり
+«syokuzi¦syokuzi¦syo ku zi¦syokuzi»　[しょくじ] #しょくじ
+«otya¦otya¦o tya¦otya»　[おちゃ] #おちゃ
+«zyagaimo¦zyagaimo¦zya ga i mo¦zyagaimo»　[じゃがいも] #じゃがいも
+«kyaku¦kyaku¦kya ku¦kyaku»　[きゃく] #きゃく
+«sansyo¦sansyo¦sa n syo¦sansyo»　[さんしょ] #さんしょ
+«syumi¦syumi¦syu mi¦syumi»　[しゅみ] #しゅみ
+«syamozi¦syamozi¦sya mo zi¦syamozi»　[しゃもじ] #しゃもじ
+«tyairo¦tyairo¦tya i ro¦tyairo»　[ちゃいろ] #ちゃいろ
+«zyari¦zyari¦zya ri¦zyari»　[じゃり] #じゃり
+«kyonen¦kyonen¦kyo ne n¦kyonenn»　[きょねん] #きょねん
+«tyokin¦tyokin¦tyo ki n¦tyokinn»　[ちょきん] #ちょきん
+«syako¦syako¦sya ko¦syako»　[しゃこ] #しゃこ
+«syurui¦syurui¦syu ru i¦syurui»　[しゅるい] #しゅるい
+«ningyo¦ningyo¦ni n gyo¦ningyo»　[にんぎょ] #にんぎょ
+«osyare¦osyare¦o sya re¦osyare»　[おしゃれ] #おしゃれ
+«kasyu¦kasyu¦ka syu¦kasyu»　[かしゅ] #かしゅ
+«gyaku¦gyaku¦gya ku¦gyaku»　[ぎゃく] #ぎゃく
+«syati¦syati¦sya ti¦syati»　[しゃち] #しゃち
+«zyama¦zyama¦zya ma¦zyama»　[じゃま] #じゃま
+«syamisen¦syamisen¦sya mi se n¦syamisenn»　[しゃみせん] #しゃみせん
+«kinzyo¦kinzyo¦ki n zyo¦kinzyo»　[きんじょ] #きんじょ
+«kaisya¦kaisya¦ka i sya¦kaisya»　[かいしゃ] #かいしゃ
+«hyakuen¦hyakuen¦hya ku e n¦hyakuenn»　[ひゃくえん] #ひゃくえん
 
 @ romaji09 | 3 | ローマ字⑨ のばす 音・つまる 音・はねる 音 | のばす 音・小さい「っ」・「ん」の 書き方。(教科書では のばす 音は ^、「ん」の 区切りは ')
 == のばす 音 | 正しい ほうを ○で かこみましょう。 | 4 | cols=2
-がっこう　{*«gakkô¦gakko-¦ga k ko u»|«gakô¦gako-¦ga ko u»} #がっこう
-ぞう　{*«zô¦zo-¦zo u»|«zo¦zo¦zo»} #ぞう
-べんとう　{*«bentô¦bento-¦be n to u»|«bento¦bento¦be n to»} #べんとう
-ぼうし　{*«bôsi¦bo-si¦bo u si»|«bosi¦bosi¦bo si»} #ぼうし
-ぶどう　{*«budô¦budo-¦bu do u»|«budo¦budo¦bu do»} #ぶどう
-どうぐ　{*«dôgu¦do-gu¦do u gu»|«dogu¦dogu¦do gu»} #どうぐ
-きゅうり　{*«kyûri¦kyu-ri¦kyu u ri»|«kyuri¦kyuri¦kyu ri»} #きゅうり
-きょうりゅう　{*«kyôryû¦kyo-ryu-¦kyo u ryu u»|«kyoryû¦kyoryu-¦kyo ryu u»} #きょうりゅう
-ちょうちょ　{*«tyôtyo¦tyo-tyo¦tyo u tyo»|«tyotyo¦tyotyo¦tyo tyo»} #ちょうちょ
-りゅう　{*«ryû¦ryu-¦ryu u»|«ryu¦ryu¦ryu»} #りゅう
-ぎゅうにゅう　{*«gyûnyû¦gyu-nyu-¦gyu u nyu u»|«gyunyû¦gyunyu-¦gyu nyu u»} #ぎゅうにゅう
-じょうろ　{*«zyôro¦zyo-ro¦zyo u ro»|«zyoro¦zyoro¦zyo ro»} #じょうろ
-びょういん　{*«byôin¦byo-in¦byo u i n»|«byoin¦byoin¦byo i n»} #びょういん
-ちゅうしゃ　{*«tyûsya¦tyu-sya¦tyu u sya»|«tyusya¦tyusya¦tyu sya»} #ちゅうしゃ
-りょうり　{*«ryôri¦ryo-ri¦ryo u ri»|«ryori¦ryori¦ryo ri»} #りょうり
-ひょう　{*«hyô¦hyo-¦hyo u»|«hyo¦hyo¦hyo»} #ひょう
-しんゆう　{*«sin'yû¦sin yu-¦si n yu u»|«sin'yu¦sin yu¦si n yu»} #しんゆう
-きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi»|«kin'yobi¦kin yobi¦ki n yo bi»} #きんようび
-おかあさん　{*«okâsan¦oka-san¦o ka a sa n»|«okasan¦okasan¦o ka sa n»} #おかあさん
-おとうさん　{*«otôsan¦oto-san¦o to u sa n»|«otosan¦otosan¦o to sa n»} #おとうさん
-おにいさん　{*«onîsan¦oni-san¦o ni i sa n»|«onisan¦onisan¦o ni sa n»} #おにいさん
-おねえさん　{*«onêsan¦one-san¦o ne e sa n»|«onesan¦onesan¦o ne sa n»} #おねえさん
-こおり　{*«kôri¦ko-ri¦ko o ri»|«kori¦kori¦ko ri»} #こおり
-くうき　{*«kûki¦ku-ki¦ku u ki»|«kuki¦kuki¦ku ki»} #くうき
-ひこうき　{*«hikôki¦hiko-ki¦hi ko u ki»|«hikoki¦hikoki¦hi ko ki»} #ひこうき
-ゆうき　{*«yûki¦yu-ki¦yu u ki»|«yuki¦yuki¦yu ki»} #ゆうき
-きのう　{*«kinô¦kino-¦ki no u»|«kino¦kino¦ki no»} #きのう
-ほうき　{*«hôki¦ho-ki¦ho u ki»|«hoki¦hoki¦ho ki»} #ほうき
-とうふ　{*«tôhu¦to-hu¦to u hu»|«tohu¦tohu¦to hu»} #とうふ
-ふうせん　{*«hûsen¦hu-sen¦hu u se n»|«husen¦husen¦hu se n»} #ふうせん
-すうじ　{*«sûzi¦su-zi¦su u zi»|«suzi¦suzi¦su zi»} #すうじ
-こうえん　{*«kôen¦ko-en¦ko u e n»|«koen¦koen¦ko e n»} #こうえん
-おおかみ　{*«ôkami¦o-kami¦o o ka mi»|«okami¦okami¦o ka mi»} #おおかみ
-とおり　{*«tôri¦to-ri¦to o ri»|«tori¦tori¦to ri»} #とおり
-おうさま　{*«ôsama¦o-sama¦o u sa ma»|«osama¦osama¦o sa ma»} #おうさま
-ろうか　{*«rôka¦ro-ka¦ro u ka»|«roka¦roka¦ro ka»} #ろうか
-どうぶつ　{*«dôbutu¦do-butu¦do u bu tu»|«dobutu¦dobutu¦do bu tu»} #どうぶつ
-ようふく　{*«yôhuku¦yo-huku¦yo u hu ku»|«yohuku¦yohuku¦yo hu ku»} #ようふく
-ほうたい　{*«hôtai¦ho-tai¦ho u ta i»|«hotai¦hotai¦ho ta i»} #ほうたい
-ゆうがた　{*«yûgata¦yu-gata¦yu u ga ta»|«yugata¦yugata¦yu ga ta»} #ゆうがた
-ぎょうざ　{*«gyôza¦gyo-za¦gyo u za»|«gyoza¦gyoza¦gyo za»} #ぎょうざ
-でんきゅう　{*«denkyû¦denkyu-¦de n kyu u»|«denkyu¦denkyu¦de n kyu»} #でんきゅう
-しょうゆ　{*«syôyu¦syo-yu¦syo u yu»|«syoyu¦syoyu¦syo yu»} #しょうゆ
+がっこう　{*«gakkô¦gakko-¦ga k ko u¦gakkou»|«gakô¦gako-¦ga ko u¦gakou»} #がっこう
+ぞう　{*«zô¦zo-¦zo u¦zou»|«zo¦zo¦zo¦zo»} #ぞう
+べんとう　{*«bentô¦bento-¦be n to u¦bentou»|«bento¦bento¦be n to¦bento»} #べんとう
+ぼうし　{*«bôsi¦bo-si¦bo u si¦bousi»|«bosi¦bosi¦bo si¦bosi»} #ぼうし
+ぶどう　{*«budô¦budo-¦bu do u¦budou»|«budo¦budo¦bu do¦budo»} #ぶどう
+どうぐ　{*«dôgu¦do-gu¦do u gu¦dougu»|«dogu¦dogu¦do gu¦dogu»} #どうぐ
+きゅうり　{*«kyûri¦kyu-ri¦kyu u ri¦kyuuri»|«kyuri¦kyuri¦kyu ri¦kyuri»} #きゅうり
+きょうりゅう　{*«kyôryû¦kyo-ryu-¦kyo u ryu u¦kyouryuu»|«kyoryû¦kyoryu-¦kyo ryu u¦kyoryuu»} #きょうりゅう
+ちょうちょ　{*«tyôtyo¦tyo-tyo¦tyo u tyo¦tyoutyo»|«tyotyo¦tyotyo¦tyo tyo¦tyotyo»} #ちょうちょ
+りゅう　{*«ryû¦ryu-¦ryu u¦ryuu»|«ryu¦ryu¦ryu¦ryu»} #りゅう
+ぎゅうにゅう　{*«gyûnyû¦gyu-nyu-¦gyu u nyu u¦gyuunyuu»|«gyunyû¦gyunyu-¦gyu nyu u¦gyunyuu»} #ぎゅうにゅう
+じょうろ　{*«zyôro¦zyo-ro¦zyo u ro¦zyouro»|«zyoro¦zyoro¦zyo ro¦zyoro»} #じょうろ
+びょういん　{*«byôin¦byo-in¦byo u i n¦byouinn»|«byoin¦byoin¦byo i n¦byoinn»} #びょういん
+ちゅうしゃ　{*«tyûsya¦tyu-sya¦tyu u sya¦tyuusya»|«tyusya¦tyusya¦tyu sya¦tyusya»} #ちゅうしゃ
+りょうり　{*«ryôri¦ryo-ri¦ryo u ri¦ryouri»|«ryori¦ryori¦ryo ri¦ryori»} #りょうり
+ひょう　{*«hyô¦hyo-¦hyo u¦hyou»|«hyo¦hyo¦hyo¦hyo»} #ひょう
+しんゆう　{*«sin'yû¦sin yu-¦si n yu u¦sinnyuu»|«sin'yu¦sin yu¦si n yu¦sinnyu»} #しんゆう
+きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi¦kinnyoubi»|«kin'yobi¦kin yobi¦ki n yo bi¦kinnyobi»} #きんようび
+おかあさん　{*«okâsan¦oka-san¦o ka a sa n¦okaasann»|«okasan¦okasan¦o ka sa n¦okasann»} #おかあさん
+おとうさん　{*«otôsan¦oto-san¦o to u sa n¦otousann»|«otosan¦otosan¦o to sa n¦otosann»} #おとうさん
+おにいさん　{*«onîsan¦oni-san¦o ni i sa n¦oniisann»|«onisan¦onisan¦o ni sa n¦onisann»} #おにいさん
+おねえさん　{*«onêsan¦one-san¦o ne e sa n¦oneesann»|«onesan¦onesan¦o ne sa n¦onesann»} #おねえさん
+こおり　{*«kôri¦ko-ri¦ko o ri¦koori»|«kori¦kori¦ko ri¦kori»} #こおり
+くうき　{*«kûki¦ku-ki¦ku u ki¦kuuki»|«kuki¦kuki¦ku ki¦kuki»} #くうき
+ひこうき　{*«hikôki¦hiko-ki¦hi ko u ki¦hikouki»|«hikoki¦hikoki¦hi ko ki¦hikoki»} #ひこうき
+ゆうき　{*«yûki¦yu-ki¦yu u ki¦yuuki»|«yuki¦yuki¦yu ki¦yuki»} #ゆうき
+きのう　{*«kinô¦kino-¦ki no u¦kinou»|«kino¦kino¦ki no¦kino»} #きのう
+ほうき　{*«hôki¦ho-ki¦ho u ki¦houki»|«hoki¦hoki¦ho ki¦hoki»} #ほうき
+とうふ　{*«tôhu¦to-hu¦to u hu¦touhu»|«tohu¦tohu¦to hu¦tohu»} #とうふ
+ふうせん　{*«hûsen¦hu-sen¦hu u se n¦huusenn»|«husen¦husen¦hu se n¦husenn»} #ふうせん
+すうじ　{*«sûzi¦su-zi¦su u zi¦suuzi»|«suzi¦suzi¦su zi¦suzi»} #すうじ
+こうえん　{*«kôen¦ko-en¦ko u e n¦kouenn»|«koen¦koen¦ko e n¦koenn»} #こうえん
+おおかみ　{*«ôkami¦o-kami¦o o ka mi¦ookami»|«okami¦okami¦o ka mi¦okami»} #おおかみ
+とおり　{*«tôri¦to-ri¦to o ri¦toori»|«tori¦tori¦to ri¦tori»} #とおり
+おうさま　{*«ôsama¦o-sama¦o u sa ma¦ousama»|«osama¦osama¦o sa ma¦osama»} #おうさま
+ろうか　{*«rôka¦ro-ka¦ro u ka¦rouka»|«roka¦roka¦ro ka¦roka»} #ろうか
+どうぶつ　{*«dôbutu¦do-butu¦do u bu tu¦doubutu»|«dobutu¦dobutu¦do bu tu¦dobutu»} #どうぶつ
+ようふく　{*«yôhuku¦yo-huku¦yo u hu ku¦youhuku»|«yohuku¦yohuku¦yo hu ku¦yohuku»} #ようふく
+ほうたい　{*«hôtai¦ho-tai¦ho u ta i¦houtai»|«hotai¦hotai¦ho ta i¦hotai»} #ほうたい
+ゆうがた　{*«yûgata¦yu-gata¦yu u ga ta¦yuugata»|«yugata¦yugata¦yu ga ta¦yugata»} #ゆうがた
+ぎょうざ　{*«gyôza¦gyo-za¦gyo u za¦gyouza»|«gyoza¦gyoza¦gyo za¦gyoza»} #ぎょうざ
+でんきゅう　{*«denkyû¦denkyu-¦de n kyu u¦denkyuu»|«denkyu¦denkyu¦de n kyu¦denkyu»} #でんきゅう
+しょうゆ　{*«syôyu¦syo-yu¦syo u yu¦syouyu»|«syoyu¦syoyu¦syo yu¦syoyu»} #しょうゆ
 == つまる 音 | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-ばった　[=«batta¦batta¦ba t ta»] #ばった
-きって　[=«kitte¦kitte¦ki t te»] #きって
-らっぱ　[=«rappa¦rappa¦ra p pa»] #らっぱ
-にっき　[=«nikki¦nikki¦ni k ki»] #にっき
-せっけん　[=«sekken¦sekken¦se k ke n»] #せっけん
-はっぱ　[=«happa¦happa¦ha p pa»] #はっぱ
-しっぽ　[=«sippo¦sippo¦si p po»] #しっぽ
-ねっこ　[=«nekko¦nekko¦ne k ko»] #ねっこ
-きっぷ　[=«kippu¦kippu¦ki p pu»] #きっぷ
-ざっし　[=«zassi¦zassi¦za s si»] #ざっし
-らっこ　[=«rakko¦rakko¦ra k ko»] #らっこ
-かっぱ　[=«kappa¦kappa¦ka p pa»] #かっぱ
-ほっぺ　[=«hoppe¦hoppe¦ho p pe»] #ほっぺ
-がっき　[=«gakki¦gakki¦ga k ki»] #がっき
-こっか　[=«kokka¦kokka¦ko k ka»] #こっか
-さっか　[=«sakka¦sakka¦sa k ka»] #さっか
-いっぱい　[=«ippai¦ippai¦i p pa i»] #いっぱい
-はっけん　[=«hakken¦hakken¦ha k ke n»] #はっけん
-びっくり　[=«bikkuri¦bikkuri¦bi k ku ri»] #びっくり
-まっか　[=«makka¦makka¦ma k ka»] #まっか
-まっしろ　[=«massiro¦massiro¦ma s si ro»] #まっしろ
-まっくら　[=«makkura¦makkura¦ma k ku ra»] #まっくら
-けっこん　[=«kekkon¦kekkon¦ke k ko n»] #けっこん
-いっしょ　[=«issyo¦issyo¦i s syo»] #いっしょ
-みっか　[=«mikka¦mikka¦mi k ka»] #みっか
+ばった　[=«batta¦batta¦ba t ta¦batta»] #ばった
+きって　[=«kitte¦kitte¦ki t te¦kitte»] #きって
+らっぱ　[=«rappa¦rappa¦ra p pa¦rappa»] #らっぱ
+にっき　[=«nikki¦nikki¦ni k ki¦nikki»] #にっき
+せっけん　[=«sekken¦sekken¦se k ke n¦sekkenn»] #せっけん
+はっぱ　[=«happa¦happa¦ha p pa¦happa»] #はっぱ
+しっぽ　[=«sippo¦sippo¦si p po¦sippo»] #しっぽ
+ねっこ　[=«nekko¦nekko¦ne k ko¦nekko»] #ねっこ
+きっぷ　[=«kippu¦kippu¦ki p pu¦kippu»] #きっぷ
+ざっし　[=«zassi¦zassi¦za s si¦zassi»] #ざっし
+らっこ　[=«rakko¦rakko¦ra k ko¦rakko»] #らっこ
+かっぱ　[=«kappa¦kappa¦ka p pa¦kappa»] #かっぱ
+ほっぺ　[=«hoppe¦hoppe¦ho p pe¦hoppe»] #ほっぺ
+がっき　[=«gakki¦gakki¦ga k ki¦gakki»] #がっき
+こっか　[=«kokka¦kokka¦ko k ka¦kokka»] #こっか
+さっか　[=«sakka¦sakka¦sa k ka¦sakka»] #さっか
+いっぱい　[=«ippai¦ippai¦i p pa i¦ippai»] #いっぱい
+はっけん　[=«hakken¦hakken¦ha k ke n¦hakkenn»] #はっけん
+びっくり　[=«bikkuri¦bikkuri¦bi k ku ri¦bikkuri»] #びっくり
+まっか　[=«makka¦makka¦ma k ka¦makka»] #まっか
+まっしろ　[=«massiro¦massiro¦ma s si ro¦massiro»] #まっしろ
+まっくら　[=«makkura¦makkura¦ma k ku ra¦makkura»] #まっくら
+けっこん　[=«kekkon¦kekkon¦ke k ko n¦kekkonn»] #けっこん
+いっしょ　[=«issyo¦issyo¦i s syo¦issyo»] #いっしょ
+みっか　[=«mikka¦mikka¦mi k ka¦mikka»] #みっか
 == はねる 音 | 正しい ほうを ○で かこみましょう。 | 4 | cols=2
-てんいん　{*«ten'in¦ten in¦te n i n»|«tenin¦tenin¦te ni n»} #てんいん
-ほんや　{*«hon'ya¦hon ya¦ho n ya»|«honya¦honya¦ho nya»} #ほんや
-きんえん　{*«kin'en¦kin en¦ki n e n»|«kinen¦kinen¦ki ne n»} #きんえん
-げんいん　{*«gen'in¦gen in¦ge n i n»|«genin¦genin¦ge ni n»} #げんいん
-まんいん　{*«man'in¦man in¦ma n i n»|«manin¦manin¦ma ni n»} #まんいん
-こんや　{*«kon'ya¦kon ya¦ko n ya»|«konya¦konya¦ko nya»} #こんや
-ぜんいん　{*«zen'in¦zen in¦ze n i n»|«zenin¦zenin¦ze ni n»} #ぜんいん
-しんゆう　{*«sin'yû¦sin yu-¦si n yu u»|«sin'yu¦sin yu¦si n yu»} #しんゆう
-きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi»|«kin'yobi¦kin yobi¦ki n yo bi»} #きんようび
-ほんだな　{*«hondana¦hondana¦ho n da na»|«hon'dana¦hon dana¦ho nu da na»} #ほんだな
-ぶんか　{*«bunka¦bunka¦bu n ka»|«bun'ka¦bun ka¦bu nu ka»} #ぶんか
-せんせい　{*«sensei¦sensei¦se n se i»|«sen'sei¦sen sei¦se nu se i»} #せんせい
-たんぽぽ　{*«tanpopo¦tanpopo¦ta n po po»|«tan'popo¦tan popo¦ta nu po po»} #たんぽぽ
-さんぽ　{*«sanpo¦sanpo¦sa n po»|«san'po¦san po¦sa nu po»} #さんぽ
-えんそく　{*«ensoku¦ensoku¦e n so ku»|«en'soku¦en soku¦e nu so ku»} #えんそく
-おんがく　{*«ongaku¦ongaku¦o n ga ku»|«on'gaku¦on gaku¦o nu ga ku»} #おんがく
+てんいん　{*«ten'in¦ten in¦te n i n¦tenninn»|«tenin¦tenin¦te ni n¦teninn»} #てんいん
+ほんや　{*«hon'ya¦hon ya¦ho n ya¦honnya»|«honya¦honya¦ho nya¦honya»} #ほんや
+きんえん　{*«kin'en¦kin en¦ki n e n¦kinnenn»|«kinen¦kinen¦ki ne n¦kinenn»} #きんえん
+げんいん　{*«gen'in¦gen in¦ge n i n¦genninn»|«genin¦genin¦ge ni n¦geninn»} #げんいん
+まんいん　{*«man'in¦man in¦ma n i n¦manninn»|«manin¦manin¦ma ni n¦maninn»} #まんいん
+こんや　{*«kon'ya¦kon ya¦ko n ya¦konnya»|«konya¦konya¦ko nya¦konya»} #こんや
+ぜんいん　{*«zen'in¦zen in¦ze n i n¦zenninn»|«zenin¦zenin¦ze ni n¦zeninn»} #ぜんいん
+しんゆう　{*«sin'yû¦sin yu-¦si n yu u¦sinnyuu»|«sin'yu¦sin yu¦si n yu¦sinnyu»} #しんゆう
+きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi¦kinnyoubi»|«kin'yobi¦kin yobi¦ki n yo bi¦kinnyobi»} #きんようび
+ほんだな　{*«hondana¦hondana¦ho n da na¦hondana»|«hon'dana¦hon dana¦ho nu da na¦honudana»} #ほんだな
+ぶんか　{*«bunka¦bunka¦bu n ka¦bunka»|«bun'ka¦bun ka¦bu nu ka¦bunuka»} #ぶんか
+せんせい　{*«sensei¦sensei¦se n se i¦sensei»|«sen'sei¦sen sei¦se nu se i¦senusei»} #せんせい
+たんぽぽ　{*«tanpopo¦tanpopo¦ta n po po¦tanpopo»|«tan'popo¦tan popo¦ta nu po po¦tanupopo»} #たんぽぽ
+さんぽ　{*«sanpo¦sanpo¦sa n po¦sanpo»|«san'po¦san po¦sa nu po¦sanupo»} #さんぽ
+えんそく　{*«ensoku¦ensoku¦e n so ku¦ensoku»|«en'soku¦en soku¦e nu so ku¦enusoku»} #えんそく
+おんがく　{*«ongaku¦ongaku¦o n ga ku¦ongaku»|«on'gaku¦on gaku¦o nu ga ku¦onugaku»} #おんがく
 
 @ romaji10 | 3 | ローマ字⑩ 大文字の 使い方 | 人の 名前や 地名は、はじめの 字を 大文字で 書く。
 == 大文字で 書き始める もの | 正しい ほうを ○で かこみましょう。 | 4
-(地名)なごや　{*«Nagoya¦Nagoya¦Na go ya»|«nagoya¦nagoya¦na go ya»} #なごや
-(地名)きょうと　{*«Kyôto¦Kyo-to¦Kyo u to»|«kyôto¦kyo-to¦kyo u to»} #きょうと
-(地名)おおさか　{*«Ôsaka¦O-saka¦O o sa ka»|«ôsaka¦o-saka¦o o sa ka»} #おおさか
-(地名)さっぽろ　{*«Sapporo¦Sapporo¦Sa p po ro»|«sapporo¦sapporo¦sa p po ro»} #さっぽろ
-(地名)せんだい　{*«Sendai¦Sendai¦Se n da i»|«sendai¦sendai¦se n da i»} #せんだい
-(地名)よこはま　{*«Yokohama¦Yokohama¦Yo ko ha ma»|«yokohama¦yokohama¦yo ko ha ma»} #よこはま
-(地名)なら　{*«Nara¦Nara¦Na ra»|«nara¦nara¦na ra»} #なら
-(地名)こうべ　{*«Kôbe¦Ko-be¦Ko u be»|«kôbe¦ko-be¦ko u be»} #こうべ
-(地名)くまもと　{*«Kumamoto¦Kumamoto¦Ku ma mo to»|«kumamoto¦kumamoto¦ku ma mo to»} #くまもと
-(地名)ながさき　{*«Nagasaki¦Nagasaki¦Na ga sa ki»|«nagasaki¦nagasaki¦na ga sa ki»} #ながさき
-(地名)おきなわ　{*«Okinawa¦Okinawa¦O ki na wa»|«okinawa¦okinawa¦o ki na wa»} #おきなわ
-(地名)かながわ　{*«Kanagawa¦Kanagawa¦Ka na ga wa»|«kanagawa¦kanagawa¦ka na ga wa»} #かながわ
-(地名)おかやま　{*«Okayama¦Okayama¦O ka ya ma»|«okayama¦okayama¦o ka ya ma»} #おかやま
-(地名)やまがた　{*«Yamagata¦Yamagata¦Ya ma ga ta»|«yamagata¦yamagata¦ya ma ga ta»} #やまがた
-(地名)あきた　{*«Akita¦Akita¦A ki ta»|«akita¦akita¦a ki ta»} #あきた
-(地名)あおもり　{*«Aomori¦Aomori¦A o mo ri»|«aomori¦aomori¦a o mo ri»} #あおもり
-(地名)いわて　{*«Iwate¦Iwate¦I wa te»|«iwate¦iwate¦i wa te»} #いわて
-(地名)みやぎ　{*«Miyagi¦Miyagi¦Mi ya gi»|«miyagi¦miyagi¦mi ya gi»} #みやぎ
-(地名)かがわ　{*«Kagawa¦Kagawa¦Ka ga wa»|«kagawa¦kagawa¦ka ga wa»} #かがわ
-(地名)えひめ　{*«Ehime¦Ehime¦E hi me»|«ehime¦ehime¦e hi me»} #えひめ
-(地名)さが　{*«Saga¦Saga¦Sa ga»|«saga¦saga¦sa ga»} #さが
-(地名)みやざき　{*«Miyazaki¦Miyazaki¦Mi ya za ki»|«miyazaki¦miyazaki¦mi ya za ki»} #みやざき
-(地名)とっとり　{*«Tottori¦Tottori¦To t to ri»|«tottori¦tottori¦to t to ri»} #とっとり
-(地名)とやま　{*«Toyama¦Toyama¦To ya ma»|«toyama¦toyama¦to ya ma»} #とやま
-(地名)ながの　{*«Nagano¦Nagano¦Na ga no»|«nagano¦nagano¦na ga no»} #ながの
-(地名)さいたま　{*«Saitama¦Saitama¦Sa i ta ma»|«saitama¦saitama¦sa i ta ma»} #さいたま
-(地名)いばらき　{*«Ibaraki¦Ibaraki¦I ba ra ki»|«ibaraki¦ibaraki¦i ba ra ki»} #いばらき
-(地名)ぐんま　{*«Gunma¦Gunma¦Gu n ma»|«gunma¦gunma¦gu n ma»} #ぐんま
-(地名)みえ　{*«Mie¦Mie¦Mi e»|«mie¦mie¦mi e»} #みえ
-(地名)わかやま　{*«Wakayama¦Wakayama¦Wa ka ya ma»|«wakayama¦wakayama¦wa ka ya ma»} #わかやま
-(地名)ひょうご　{*«Hyôgo¦Hyo-go¦Hyo u go»|«hyôgo¦hyo-go¦hyo u go»} #ひょうご
-(人の 名前)かとう れん　{*«Katô Ren¦Kato- Ren¦Ka to u　Re n»|«katô ren¦kato- ren¦ka to u　re n»} #かとうれん
-(人の 名前)さかもと ひな　{*«Sakamoto Hina¦Sakamoto Hina¦Sa ka mo to　Hi na»|«sakamoto hina¦sakamoto hina¦sa ka mo to　hi na»} #さかもとひな
-(人の 名前)なかむら なな　{*«Nakamura Nana¦Nakamura Nana¦Na ka mu ra　Na na»|«nakamura nana¦nakamura nana¦na ka mu ra　na na»} #なかむらなな
-(人の 名前)たむら ゆうと　{*«Tamura Yûto¦Tamura Yu-to¦Ta mu ra　Yu u to»|«tamura yûto¦tamura yu-to¦ta mu ra　yu u to»} #たむらゆうと
-(人の 名前)さかもと みお　{*«Sakamoto Mio¦Sakamoto Mio¦Sa ka mo to　Mi o»|«sakamoto mio¦sakamoto mio¦sa ka mo to　mi o»} #さかもとみお
-(人の 名前)くどう れん　{*«Kudô Ren¦Kudo- Ren¦Ku do u　Re n»|«kudô ren¦kudo- ren¦ku do u　re n»} #くどうれん
-(人の 名前)おの たろう　{*«Ono Tarô¦Ono Taro-¦O no　Ta ro u»|«ono tarô¦ono taro-¦o no　ta ro u»} #おのたろう
-(人の 名前)かねこ はると　{*«Kaneko Haruto¦Kaneko Haruto¦Ka ne ko　Ha ru to»|«kaneko haruto¦kaneko haruto¦ka ne ko　ha ru to»} #かねこはると
-(人の 名前)なかやま さくら　{*«Nakayama Sakura¦Nakayama Sakura¦Na ka ya ma　Sa ku ra»|«nakayama sakura¦nakayama sakura¦na ka ya ma　sa ku ra»} #なかやまさくら
-(人の 名前)おかもと ゆな　{*«Okamoto Yuna¦Okamoto Yuna¦O ka mo to　Yu na»|«okamoto yuna¦okamoto yuna¦o ka mo to　yu na»} #おかもとゆな
-(人の 名前)ささき ひな　{*«Sasaki Hina¦Sasaki Hina¦Sa sa ki　Hi na»|«sasaki hina¦sasaki hina¦sa sa ki　hi na»} #ささきひな
-(人の 名前)おの みなと　{*«Ono Minato¦Ono Minato¦O no　Mi na to»|«ono minato¦ono minato¦o no　mi na to»} #おのみなと
-(ふつうの ことば)いぬ　{*«inu¦inu¦i nu»|«Inu¦Inu¦I nu»} #いぬ
-(ふつうの ことば)さくら　{*«sakura¦sakura¦sa ku ra»|«Sakura¦Sakura¦Sa ku ra»} #さくら
-(ふつうの ことば)やま　{*«yama¦yama¦ya ma»|«Yama¦Yama¦Ya ma»} #やま
-(ふつうの ことば)ねこ　{*«neko¦neko¦ne ko»|«Neko¦Neko¦Ne ko»} #ねこ
-(ふつうの ことば)うみ　{*«umi¦umi¦u mi»|«Umi¦Umi¦U mi»} #うみ
-(ふつうの ことば)はな　{*«hana¦hana¦ha na»|«Hana¦Hana¦Ha na»} #はな
-(ふつうの ことば)ほん　{*«hon¦hon¦ho n»|«Hon¦Hon¦Ho n»} #ほん
-(ふつうの ことば)そら　{*«sora¦sora¦so ra»|«Sora¦Sora¦So ra»} #そら
+(地名)なごや　{*«Nagoya¦Nagoya¦Na go ya¦Nagoya»|«nagoya¦nagoya¦na go ya¦nagoya»} #なごや
+(地名)きょうと　{*«Kyôto¦Kyo-to¦Kyo u to¦Kyouto»|«kyôto¦kyo-to¦kyo u to¦kyouto»} #きょうと
+(地名)おおさか　{*«Ôsaka¦O-saka¦O o sa ka¦Oosaka»|«ôsaka¦o-saka¦o o sa ka¦oosaka»} #おおさか
+(地名)さっぽろ　{*«Sapporo¦Sapporo¦Sa p po ro¦Sapporo»|«sapporo¦sapporo¦sa p po ro¦sapporo»} #さっぽろ
+(地名)せんだい　{*«Sendai¦Sendai¦Se n da i¦Sendai»|«sendai¦sendai¦se n da i¦sendai»} #せんだい
+(地名)よこはま　{*«Yokohama¦Yokohama¦Yo ko ha ma¦Yokohama»|«yokohama¦yokohama¦yo ko ha ma¦yokohama»} #よこはま
+(地名)なら　{*«Nara¦Nara¦Na ra¦Nara»|«nara¦nara¦na ra¦nara»} #なら
+(地名)こうべ　{*«Kôbe¦Ko-be¦Ko u be¦Koube»|«kôbe¦ko-be¦ko u be¦koube»} #こうべ
+(地名)くまもと　{*«Kumamoto¦Kumamoto¦Ku ma mo to¦Kumamoto»|«kumamoto¦kumamoto¦ku ma mo to¦kumamoto»} #くまもと
+(地名)ながさき　{*«Nagasaki¦Nagasaki¦Na ga sa ki¦Nagasaki»|«nagasaki¦nagasaki¦na ga sa ki¦nagasaki»} #ながさき
+(地名)おきなわ　{*«Okinawa¦Okinawa¦O ki na wa¦Okinawa»|«okinawa¦okinawa¦o ki na wa¦okinawa»} #おきなわ
+(地名)かながわ　{*«Kanagawa¦Kanagawa¦Ka na ga wa¦Kanagawa»|«kanagawa¦kanagawa¦ka na ga wa¦kanagawa»} #かながわ
+(地名)おかやま　{*«Okayama¦Okayama¦O ka ya ma¦Okayama»|«okayama¦okayama¦o ka ya ma¦okayama»} #おかやま
+(地名)やまがた　{*«Yamagata¦Yamagata¦Ya ma ga ta¦Yamagata»|«yamagata¦yamagata¦ya ma ga ta¦yamagata»} #やまがた
+(地名)あきた　{*«Akita¦Akita¦A ki ta¦Akita»|«akita¦akita¦a ki ta¦akita»} #あきた
+(地名)あおもり　{*«Aomori¦Aomori¦A o mo ri¦Aomori»|«aomori¦aomori¦a o mo ri¦aomori»} #あおもり
+(地名)いわて　{*«Iwate¦Iwate¦I wa te¦Iwate»|«iwate¦iwate¦i wa te¦iwate»} #いわて
+(地名)みやぎ　{*«Miyagi¦Miyagi¦Mi ya gi¦Miyagi»|«miyagi¦miyagi¦mi ya gi¦miyagi»} #みやぎ
+(地名)かがわ　{*«Kagawa¦Kagawa¦Ka ga wa¦Kagawa»|«kagawa¦kagawa¦ka ga wa¦kagawa»} #かがわ
+(地名)えひめ　{*«Ehime¦Ehime¦E hi me¦Ehime»|«ehime¦ehime¦e hi me¦ehime»} #えひめ
+(地名)さが　{*«Saga¦Saga¦Sa ga¦Saga»|«saga¦saga¦sa ga¦saga»} #さが
+(地名)みやざき　{*«Miyazaki¦Miyazaki¦Mi ya za ki¦Miyazaki»|«miyazaki¦miyazaki¦mi ya za ki¦miyazaki»} #みやざき
+(地名)とっとり　{*«Tottori¦Tottori¦To t to ri¦Tottori»|«tottori¦tottori¦to t to ri¦tottori»} #とっとり
+(地名)とやま　{*«Toyama¦Toyama¦To ya ma¦Toyama»|«toyama¦toyama¦to ya ma¦toyama»} #とやま
+(地名)ながの　{*«Nagano¦Nagano¦Na ga no¦Nagano»|«nagano¦nagano¦na ga no¦nagano»} #ながの
+(地名)さいたま　{*«Saitama¦Saitama¦Sa i ta ma¦Saitama»|«saitama¦saitama¦sa i ta ma¦saitama»} #さいたま
+(地名)いばらき　{*«Ibaraki¦Ibaraki¦I ba ra ki¦Ibaraki»|«ibaraki¦ibaraki¦i ba ra ki¦ibaraki»} #いばらき
+(地名)ぐんま　{*«Gunma¦Gunma¦Gu n ma¦Gunma»|«gunma¦gunma¦gu n ma¦gunma»} #ぐんま
+(地名)みえ　{*«Mie¦Mie¦Mi e¦Mie»|«mie¦mie¦mi e¦mie»} #みえ
+(地名)わかやま　{*«Wakayama¦Wakayama¦Wa ka ya ma¦Wakayama»|«wakayama¦wakayama¦wa ka ya ma¦wakayama»} #わかやま
+(地名)ひょうご　{*«Hyôgo¦Hyo-go¦Hyo u go¦Hyougo»|«hyôgo¦hyo-go¦hyo u go¦hyougo»} #ひょうご
+(人の 名前)かねこ そうた　{*«Kaneko Sôta¦Kaneko So-ta¦Ka ne ko　So u ta¦Kaneko Souta»|«kaneko sôta¦kaneko so-ta¦ka ne ko　so u ta¦kaneko souta»} #かねこそうた
+(人の 名前)かとう ゆい　{*«Katô Yui¦Kato- Yui¦Ka to u　Yu i¦Katou Yui»|«katô yui¦kato- yui¦ka to u　yu i¦katou yui»} #かとうゆい
+(人の 名前)みうら さくら　{*«Miura Sakura¦Miura Sakura¦Mi u ra　Sa ku ra¦Miura Sakura»|«miura sakura¦miura sakura¦mi u ra　sa ku ra¦miura sakura»} #みうらさくら
+(人の 名前)くどう りん　{*«Kudô Rin¦Kudo- Rin¦Ku do u　Ri n¦Kudou Rinn»|«kudô rin¦kudo- rin¦ku do u　ri n¦kudou rinn»} #くどうりん
+(人の 名前)いとう りく　{*«Itô Riku¦Ito- Riku¦I to u　Ri ku¦Itou Riku»|«itô riku¦ito- riku¦i to u　ri ku¦itou riku»} #いとうりく
+(人の 名前)きむら だいき　{*«Kimura Daiki¦Kimura Daiki¦Ki mu ra　Da i ki¦Kimura Daiki»|«kimura daiki¦kimura daiki¦ki mu ra　da i ki¦kimura daiki»} #きむらだいき
+(人の 名前)むらかみ れん　{*«Murakami Ren¦Murakami Ren¦Mu ra ka mi　Re n¦Murakami Renn»|«murakami ren¦murakami ren¦mu ra ka mi　re n¦murakami renn»} #むらかみれん
+(人の 名前)やまだ だいき　{*«Yamada Daiki¦Yamada Daiki¦Ya ma da　Da i ki¦Yamada Daiki»|«yamada daiki¦yamada daiki¦ya ma da　da i ki¦yamada daiki»} #やまだだいき
+(人の 名前)むらかみ ゆな　{*«Murakami Yuna¦Murakami Yuna¦Mu ra ka mi　Yu na¦Murakami Yuna»|«murakami yuna¦murakami yuna¦mu ra ka mi　yu na¦murakami yuna»} #むらかみゆな
+(人の 名前)やまもと みお　{*«Yamamoto Mio¦Yamamoto Mio¦Ya ma mo to　Mi o¦Yamamoto Mio»|«yamamoto mio¦yamamoto mio¦ya ma mo to　mi o¦yamamoto mio»} #やまもとみお
+(人の 名前)さかい ひな　{*«Sakai Hina¦Sakai Hina¦Sa ka i　Hi na¦Sakai Hina»|«sakai hina¦sakai hina¦sa ka i　hi na¦sakai hina»} #さかいひな
+(人の 名前)さかもと れん　{*«Sakamoto Ren¦Sakamoto Ren¦Sa ka mo to　Re n¦Sakamoto Renn»|«sakamoto ren¦sakamoto ren¦sa ka mo to　re n¦sakamoto renn»} #さかもとれん
+(ふつうの ことば)いぬ　{*«inu¦inu¦i nu¦inu»|«Inu¦Inu¦I nu¦Inu»} #いぬ
+(ふつうの ことば)さくら　{*«sakura¦sakura¦sa ku ra¦sakura»|«Sakura¦Sakura¦Sa ku ra¦Sakura»} #さくら
+(ふつうの ことば)やま　{*«yama¦yama¦ya ma¦yama»|«Yama¦Yama¦Ya ma¦Yama»} #やま
+(ふつうの ことば)ねこ　{*«neko¦neko¦ne ko¦neko»|«Neko¦Neko¦Ne ko¦Neko»} #ねこ
+(ふつうの ことば)うみ　{*«umi¦umi¦u mi¦umi»|«Umi¦Umi¦U mi¦Umi»} #うみ
+(ふつうの ことば)はな　{*«hana¦hana¦ha na¦hana»|«Hana¦Hana¦Ha na¦Hana»} #はな
+(ふつうの ことば)ほん　{*«hon¦hon¦ho n¦honn»|«Hon¦Hon¦Ho n¦Honn»} #ほん
+(ふつうの ことば)そら　{*«sora¦sora¦so ra¦sora»|«Sora¦Sora¦So ra¦Sora»} #そら
 == 地名や 人の 名前を 書く | 地名や 人の 名前を ローマ字で 書きましょう。 | 3
-(地名)なごや　[=«Nagoya¦Nagoya¦Na go ya»] #なごや
-(地名)きょうと　[=«Kyôto¦Kyo-to¦Kyo u to»] #きょうと
-(地名)おおさか　[=«Ôsaka¦O-saka¦O o sa ka»] #おおさか
-(地名)さっぽろ　[=«Sapporo¦Sapporo¦Sa p po ro»] #さっぽろ
-(地名)せんだい　[=«Sendai¦Sendai¦Se n da i»] #せんだい
-(地名)よこはま　[=«Yokohama¦Yokohama¦Yo ko ha ma»] #よこはま
-(地名)なら　[=«Nara¦Nara¦Na ra»] #なら
-(地名)こうべ　[=«Kôbe¦Ko-be¦Ko u be»] #こうべ
-(地名)くまもと　[=«Kumamoto¦Kumamoto¦Ku ma mo to»] #くまもと
-(地名)ながさき　[=«Nagasaki¦Nagasaki¦Na ga sa ki»] #ながさき
-(地名)おきなわ　[=«Okinawa¦Okinawa¦O ki na wa»] #おきなわ
-(地名)かながわ　[=«Kanagawa¦Kanagawa¦Ka na ga wa»] #かながわ
-(地名)おかやま　[=«Okayama¦Okayama¦O ka ya ma»] #おかやま
-(地名)やまがた　[=«Yamagata¦Yamagata¦Ya ma ga ta»] #やまがた
-(地名)あきた　[=«Akita¦Akita¦A ki ta»] #あきた
-(地名)あおもり　[=«Aomori¦Aomori¦A o mo ri»] #あおもり
-(地名)いわて　[=«Iwate¦Iwate¦I wa te»] #いわて
-(地名)みやぎ　[=«Miyagi¦Miyagi¦Mi ya gi»] #みやぎ
-(地名)かがわ　[=«Kagawa¦Kagawa¦Ka ga wa»] #かがわ
-(地名)えひめ　[=«Ehime¦Ehime¦E hi me»] #えひめ
-(地名)さが　[=«Saga¦Saga¦Sa ga»] #さが
-(地名)みやざき　[=«Miyazaki¦Miyazaki¦Mi ya za ki»] #みやざき
-(地名)とっとり　[=«Tottori¦Tottori¦To t to ri»] #とっとり
-(地名)とやま　[=«Toyama¦Toyama¦To ya ma»] #とやま
-(地名)ながの　[=«Nagano¦Nagano¦Na ga no»] #ながの
-(地名)さいたま　[=«Saitama¦Saitama¦Sa i ta ma»] #さいたま
-(地名)いばらき　[=«Ibaraki¦Ibaraki¦I ba ra ki»] #いばらき
-(地名)ぐんま　[=«Gunma¦Gunma¦Gu n ma»] #ぐんま
-(地名)みえ　[=«Mie¦Mie¦Mi e»] #みえ
-(地名)わかやま　[=«Wakayama¦Wakayama¦Wa ka ya ma»] #わかやま
-(地名)ひょうご　[=«Hyôgo¦Hyo-go¦Hyo u go»] #ひょうご
-(人の 名前)かとう れん　[=«Katô Ren¦Kato- Ren¦Ka to u　Re n»] #かとうれん
-(人の 名前)さかもと ひな　[=«Sakamoto Hina¦Sakamoto Hina¦Sa ka mo to　Hi na»] #さかもとひな
-(人の 名前)なかむら なな　[=«Nakamura Nana¦Nakamura Nana¦Na ka mu ra　Na na»] #なかむらなな
-(人の 名前)たむら ゆうと　[=«Tamura Yûto¦Tamura Yu-to¦Ta mu ra　Yu u to»] #たむらゆうと
-(人の 名前)さかもと みお　[=«Sakamoto Mio¦Sakamoto Mio¦Sa ka mo to　Mi o»] #さかもとみお
-(人の 名前)くどう れん　[=«Kudô Ren¦Kudo- Ren¦Ku do u　Re n»] #くどうれん
-(人の 名前)おの たろう　[=«Ono Tarô¦Ono Taro-¦O no　Ta ro u»] #おのたろう
-(人の 名前)かねこ はると　[=«Kaneko Haruto¦Kaneko Haruto¦Ka ne ko　Ha ru to»] #かねこはると
-(人の 名前)なかやま さくら　[=«Nakayama Sakura¦Nakayama Sakura¦Na ka ya ma　Sa ku ra»] #なかやまさくら
-(人の 名前)おかもと ゆな　[=«Okamoto Yuna¦Okamoto Yuna¦O ka mo to　Yu na»] #おかもとゆな
-(人の 名前)ささき ひな　[=«Sasaki Hina¦Sasaki Hina¦Sa sa ki　Hi na»] #ささきひな
-(人の 名前)おの みなと　[=«Ono Minato¦Ono Minato¦O no　Mi na to»] #おのみなと
-(人の 名前)くどう ゆうと　[=«Kudô Yûto¦Kudo- Yu-to¦Ku do u　Yu u to»] #くどうゆうと
-(人の 名前)むらかみ めい　[=«Murakami Mei¦Murakami Mei¦Mu ra ka mi　Me i»] #むらかみめい
-(人の 名前)やまだ はなこ　[=«Yamada Hanako¦Yamada Hanako¦Ya ma da　Ha na ko»] #やまだはなこ
-(人の 名前)すずき かいと　[=«Suzuki Kaito¦Suzuki Kaito¦Su zu ki　Ka i to»] #すずきかいと
-(人の 名前)なかの ゆな　[=«Nakano Yuna¦Nakano Yuna¦Na ka no　Yu na»] #なかのゆな
-(人の 名前)なかがわ あおい　[=«Nakagawa Aoi¦Nakagawa Aoi¦Na ka ga wa　A o i»] #なかがわあおい
-(人の 名前)いとう たろう　[=«Itô Tarô¦Ito- Taro-¦I to u　Ta ro u»] #いとうたろう
-(人の 名前)かとう だいき　[=«Katô Daiki¦Kato- Daiki¦Ka to u　Da i ki»] #かとうだいき
-(人の 名前)わたなべ ゆい　[=«Watanabe Yui¦Watanabe Yui¦Wa ta na be　Yu i»] #わたなべゆい
-(人の 名前)なかの れん　[=«Nakano Ren¦Nakano Ren¦Na ka no　Re n»] #なかのれん
-(人の 名前)さかい ゆな　[=«Sakai Yuna¦Sakai Yuna¦Sa ka i　Yu na»] #さかいゆな
-(人の 名前)たなか みなと　[=«Tanaka Minato¦Tanaka Minato¦Ta na ka　Mi na to»] #たなかみなと
-(人の 名前)こんどう ひな　[=«Kondô Hina¦Kondo- Hina¦Ko n do u　Hi na»] #こんどうひな
-(人の 名前)はせがわ だいき　[=«Hasegawa Daiki¦Hasegawa Daiki¦Ha se ga wa　Da i ki»] #はせがわだいき
-(人の 名前)はせがわ はなこ　[=«Hasegawa Hanako¦Hasegawa Hanako¦Ha se ga wa　Ha na ko»] #はせがわはなこ
-(人の 名前)もりた なな　[=«Morita Nana¦Morita Nana¦Mo ri ta　Na na»] #もりたなな
-(人の 名前)もりた りく　[=«Morita Riku¦Morita Riku¦Mo ri ta　Ri ku»] #もりたりく
-(人の 名前)なかがわ さくら　[=«Nakagawa Sakura¦Nakagawa Sakura¦Na ka ga wa　Sa ku ra»] #なかがわさくら
-(人の 名前)やまだ ゆな　[=«Yamada Yuna¦Yamada Yuna¦Ya ma da　Yu na»] #やまだゆな
-(人の 名前)むらかみ たろう　[=«Murakami Tarô¦Murakami Taro-¦Mu ra ka mi　Ta ro u»] #むらかみたろう
-(人の 名前)なかの たろう　[=«Nakano Tarô¦Nakano Taro-¦Na ka no　Ta ro u»] #なかのたろう
-(人の 名前)あべ みお　[=«Abe Mio¦Abe Mio¦A be　Mi o»] #あべみお
-(人の 名前)もり そうた　[=«Mori Sôta¦Mori So-ta¦Mo ri　So u ta»] #もりそうた
-(人の 名前)はせがわ そうた　[=«Hasegawa Sôta¦Hasegawa So-ta¦Ha se ga wa　So u ta»] #はせがわそうた
-(人の 名前)さかもと ゆな　[=«Sakamoto Yuna¦Sakamoto Yuna¦Sa ka mo to　Yu na»] #さかもとゆな
-(人の 名前)まえだ かいと　[=«Maeda Kaito¦Maeda Kaito¦Ma e da　Ka i to»] #まえだかいと
-(人の 名前)こんどう はなこ　[=«Kondô Hanako¦Kondo- Hanako¦Ko n do u　Ha na ko»] #こんどうはなこ
-(人の 名前)かとう はなこ　[=«Katô Hanako¦Kato- Hanako¦Ka to u　Ha na ko»] #かとうはなこ
+(地名)なごや　[=«Nagoya¦Nagoya¦Na go ya¦Nagoya»] #なごや
+(地名)きょうと　[=«Kyôto¦Kyo-to¦Kyo u to¦Kyouto»] #きょうと
+(地名)おおさか　[=«Ôsaka¦O-saka¦O o sa ka¦Oosaka»] #おおさか
+(地名)さっぽろ　[=«Sapporo¦Sapporo¦Sa p po ro¦Sapporo»] #さっぽろ
+(地名)せんだい　[=«Sendai¦Sendai¦Se n da i¦Sendai»] #せんだい
+(地名)よこはま　[=«Yokohama¦Yokohama¦Yo ko ha ma¦Yokohama»] #よこはま
+(地名)なら　[=«Nara¦Nara¦Na ra¦Nara»] #なら
+(地名)こうべ　[=«Kôbe¦Ko-be¦Ko u be¦Koube»] #こうべ
+(地名)くまもと　[=«Kumamoto¦Kumamoto¦Ku ma mo to¦Kumamoto»] #くまもと
+(地名)ながさき　[=«Nagasaki¦Nagasaki¦Na ga sa ki¦Nagasaki»] #ながさき
+(地名)おきなわ　[=«Okinawa¦Okinawa¦O ki na wa¦Okinawa»] #おきなわ
+(地名)かながわ　[=«Kanagawa¦Kanagawa¦Ka na ga wa¦Kanagawa»] #かながわ
+(地名)おかやま　[=«Okayama¦Okayama¦O ka ya ma¦Okayama»] #おかやま
+(地名)やまがた　[=«Yamagata¦Yamagata¦Ya ma ga ta¦Yamagata»] #やまがた
+(地名)あきた　[=«Akita¦Akita¦A ki ta¦Akita»] #あきた
+(地名)あおもり　[=«Aomori¦Aomori¦A o mo ri¦Aomori»] #あおもり
+(地名)いわて　[=«Iwate¦Iwate¦I wa te¦Iwate»] #いわて
+(地名)みやぎ　[=«Miyagi¦Miyagi¦Mi ya gi¦Miyagi»] #みやぎ
+(地名)かがわ　[=«Kagawa¦Kagawa¦Ka ga wa¦Kagawa»] #かがわ
+(地名)えひめ　[=«Ehime¦Ehime¦E hi me¦Ehime»] #えひめ
+(地名)さが　[=«Saga¦Saga¦Sa ga¦Saga»] #さが
+(地名)みやざき　[=«Miyazaki¦Miyazaki¦Mi ya za ki¦Miyazaki»] #みやざき
+(地名)とっとり　[=«Tottori¦Tottori¦To t to ri¦Tottori»] #とっとり
+(地名)とやま　[=«Toyama¦Toyama¦To ya ma¦Toyama»] #とやま
+(地名)ながの　[=«Nagano¦Nagano¦Na ga no¦Nagano»] #ながの
+(地名)さいたま　[=«Saitama¦Saitama¦Sa i ta ma¦Saitama»] #さいたま
+(地名)いばらき　[=«Ibaraki¦Ibaraki¦I ba ra ki¦Ibaraki»] #いばらき
+(地名)ぐんま　[=«Gunma¦Gunma¦Gu n ma¦Gunma»] #ぐんま
+(地名)みえ　[=«Mie¦Mie¦Mi e¦Mie»] #みえ
+(地名)わかやま　[=«Wakayama¦Wakayama¦Wa ka ya ma¦Wakayama»] #わかやま
+(地名)ひょうご　[=«Hyôgo¦Hyo-go¦Hyo u go¦Hyougo»] #ひょうご
+(人の 名前)かねこ そうた　[=«Kaneko Sôta¦Kaneko So-ta¦Ka ne ko　So u ta¦Kaneko Souta»] #かねこそうた
+(人の 名前)かとう ゆい　[=«Katô Yui¦Kato- Yui¦Ka to u　Yu i¦Katou Yui»] #かとうゆい
+(人の 名前)みうら さくら　[=«Miura Sakura¦Miura Sakura¦Mi u ra　Sa ku ra¦Miura Sakura»] #みうらさくら
+(人の 名前)くどう りん　[=«Kudô Rin¦Kudo- Rin¦Ku do u　Ri n¦Kudou Rinn»] #くどうりん
+(人の 名前)いとう りく　[=«Itô Riku¦Ito- Riku¦I to u　Ri ku¦Itou Riku»] #いとうりく
+(人の 名前)きむら だいき　[=«Kimura Daiki¦Kimura Daiki¦Ki mu ra　Da i ki¦Kimura Daiki»] #きむらだいき
+(人の 名前)むらかみ れん　[=«Murakami Ren¦Murakami Ren¦Mu ra ka mi　Re n¦Murakami Renn»] #むらかみれん
+(人の 名前)やまだ だいき　[=«Yamada Daiki¦Yamada Daiki¦Ya ma da　Da i ki¦Yamada Daiki»] #やまだだいき
+(人の 名前)むらかみ ゆな　[=«Murakami Yuna¦Murakami Yuna¦Mu ra ka mi　Yu na¦Murakami Yuna»] #むらかみゆな
+(人の 名前)やまもと みお　[=«Yamamoto Mio¦Yamamoto Mio¦Ya ma mo to　Mi o¦Yamamoto Mio»] #やまもとみお
+(人の 名前)さかい ひな　[=«Sakai Hina¦Sakai Hina¦Sa ka i　Hi na¦Sakai Hina»] #さかいひな
+(人の 名前)さかもと れん　[=«Sakamoto Ren¦Sakamoto Ren¦Sa ka mo to　Re n¦Sakamoto Renn»] #さかもとれん
+(人の 名前)わだ めい　[=«Wada Mei¦Wada Mei¦Wa da　Me i¦Wada Mei»] #わだめい
+(人の 名前)なかやま みなと　[=«Nakayama Minato¦Nakayama Minato¦Na ka ya ma　Mi na to¦Nakayama Minato»] #なかやまみなと
+(人の 名前)おおた はなこ　[=«Ôta Hanako¦O-ta Hanako¦O o ta　Ha na ko¦Oota Hanako»] #おおたはなこ
+(人の 名前)おかもと はなこ　[=«Okamoto Hanako¦Okamoto Hanako¦O ka mo to　Ha na ko¦Okamoto Hanako»] #おかもとはなこ
+(人の 名前)おかもと はると　[=«Okamoto Haruto¦Okamoto Haruto¦O ka mo to　Ha ru to¦Okamoto Haruto»] #おかもとはると
+(人の 名前)みやもと なな　[=«Miyamoto Nana¦Miyamoto Nana¦Mi ya mo to　Na na¦Miyamoto Nana»] #みやもとなな
+(人の 名前)なかやま ゆうと　[=«Nakayama Yûto¦Nakayama Yu-to¦Na ka ya ma　Yu u to¦Nakayama Yuuto»] #なかやまゆうと
+(人の 名前)ささき はなこ　[=«Sasaki Hanako¦Sasaki Hanako¦Sa sa ki　Ha na ko¦Sasaki Hanako»] #ささきはなこ
+(人の 名前)まえだ みなと　[=«Maeda Minato¦Maeda Minato¦Ma e da　Mi na to¦Maeda Minato»] #まえだみなと
+(人の 名前)あおき なな　[=«Aoki Nana¦Aoki Nana¦A o ki　Na na¦Aoki Nana»] #あおきなな
+(人の 名前)うえだ みなと　[=«Ueda Minato¦Ueda Minato¦U e da　Mi na to¦Ueda Minato»] #うえだみなと
+(人の 名前)いけだ れん　[=«Ikeda Ren¦Ikeda Ren¦I ke da　Re n¦Ikeda Renn»] #いけだれん
+(人の 名前)なかがわ けんた　[=«Nakagawa Kenta¦Nakagawa Kenta¦Na ka ga wa　Ke n ta¦Nakagawa Kenta»] #なかがわけんた
+(人の 名前)なかがわ みお　[=«Nakagawa Mio¦Nakagawa Mio¦Na ka ga wa　Mi o¦Nakagawa Mio»] #なかがわみお
+(人の 名前)なかむら そうた　[=«Nakamura Sôta¦Nakamura So-ta¦Na ka mu ra　So u ta¦Nakamura Souta»] #なかむらそうた
+(人の 名前)わだ ゆい　[=«Wada Yui¦Wada Yui¦Wa da　Yu i¦Wada Yui»] #わだゆい
+(人の 名前)みやもと はると　[=«Miyamoto Haruto¦Miyamoto Haruto¦Mi ya mo to　Ha ru to¦Miyamoto Haruto»] #みやもとはると
+(人の 名前)むらかみ そうた　[=«Murakami Sôta¦Murakami So-ta¦Mu ra ka mi　So u ta¦Murakami Souta»] #むらかみそうた
+(人の 名前)ささき りん　[=«Sasaki Rin¦Sasaki Rin¦Sa sa ki　Ri n¦Sasaki Rinn»] #ささきりん
+(人の 名前)たなか みなと　[=«Tanaka Minato¦Tanaka Minato¦Ta na ka　Mi na to¦Tanaka Minato»] #たなかみなと
+(人の 名前)ささき あおい　[=«Sasaki Aoi¦Sasaki Aoi¦Sa sa ki　A o i¦Sasaki Aoi»] #ささきあおい
+(人の 名前)おかだ みお　[=«Okada Mio¦Okada Mio¦O ka da　Mi o¦Okada Mio»] #おかだみお
+(人の 名前)おおた れん　[=«Ôta Ren¦O-ta Ren¦O o ta　Re n¦Oota Renn»] #おおたれん
+(人の 名前)もり そうた　[=«Mori Sôta¦Mori So-ta¦Mo ri　So u ta¦Mori Souta»] #もりそうた
+(人の 名前)いけだ かいと　[=«Ikeda Kaito¦Ikeda Kaito¦I ke da　Ka i to¦Ikeda Kaito»] #いけだかいと
+(人の 名前)おかだ そうた　[=«Okada Sôta¦Okada So-ta¦O ka da　So u ta¦Okada Souta»] #おかだそうた
+(人の 名前)やまだ なな　[=«Yamada Nana¦Yamada Nana¦Ya ma da　Na na¦Yamada Nana»] #やまだなな
+(人の 名前)はらだ りく　[=«Harada Riku¦Harada Riku¦Ha ra da　Ri ku¦Harada Riku»] #はらだりく
 
 @ romaji11 | 3 | ローマ字⑪ ヘボン式 | 駅や 看板で 見る 書き方。し→shi、ち→chi、つ→tsu、ふ→fu、じ→ji。
 == ヘボン式を なぞる | うすい 字を なぞりましょう。 | 2 | seq
@@ -2156,898 +2156,898 @@ po　{*ぽ|ぶ|ぐ}
 じゅ　{*ju|zyu} #じゅ
 じょ　{*jo|zyo} #じょ
 == ヘボン式で 書く | ヘボン式で 書きましょう。 | 4 | cols=2
-なつ　[=«natsu¦natsu¦na tsu»] #なつ
-きつね　[=«kitsune¦kitsune¦ki tsu ne»] #きつね
-くつ　[=«kutsu¦kutsu¦ku tsu»] #くつ
-あし　[=«ashi¦ashi¦a shi»] #あし
-うし　[=«ushi¦ushi¦u shi»] #うし
-くち　[=«kuchi¦kuchi¦ku chi»] #くち
-こし　[=«koshi¦koshi¦ko shi»] #こし
-しか　[=«shika¦shika¦shi ka»] #しか
-すし　[=«sushi¦sushi¦su shi»] #すし
-つくえ　[=«tsukue¦tsukue¦tsu ku e»] #つくえ
-つの　[=«tsuno¦tsuno¦tsu no»] #つの
-つな　[=«tsuna¦tsuna¦tsu na»] #つな
-なし　[=«nashi¦nashi¦na shi»] #なし
-おかし　[=«okashi¦okashi¦o ka shi»] #おかし
-こたつ　[=«kotatsu¦kotatsu¦ko ta tsu»] #こたつ
-うち　[=«uchi¦uchi¦u chi»] #うち
-にし　[=«nishi¦nishi¦ni shi»] #にし
-つき　[=«tsuki¦tsuki¦tsu ki»] #つき
-てつ　[=«tetsu¦tetsu¦te tsu»] #てつ
-とし　[=«toshi¦toshi¦to shi»] #とし
-おもち　[=«omochi¦omochi¦o mo chi»] #おもち
-くじら　[=«kujira¦kujira¦ku ji ra»] #くじら
-けむし　[=«kemushi¦kemushi¦ke mu shi»] #けむし
-しろ　[=«shiro¦shiro¦shi ro»] #しろ
-ちず　[=«chizu¦chizu¦chi zu»] #ちず
-つばめ　[=«tsubame¦tsubame¦tsu ba me»] #つばめ
-ふね　[=«fune¦fune¦fu ne»] #ふね
-ほし　[=«hoshi¦hoshi¦ho shi»] #ほし
-むし　[=«mushi¦mushi¦mu shi»] #むし
-ふえ　[=«fue¦fue¦fu e»] #ふえ
-しま　[=«shima¦shima¦shi ma»] #しま
-はし　[=«hashi¦hashi¦ha shi»] #はし
-はち　[=«hachi¦hachi¦ha chi»] #はち
-ふく　[=«fuku¦fuku¦fu ku»] #ふく
-むかし　[=«mukashi¦mukashi¦mu ka shi»] #むかし
-もち　[=«mochi¦mochi¦mo chi»] #もち
-れきし　[=«rekishi¦rekishi¦re ki shi»] #れきし
-さいふ　[=«saifu¦saifu¦sa i fu»] #さいふ
-にんじん　[=«ninjin¦ninjin¦ni n ji n»] #にんじん
-おふろ　[=«ofuro¦ofuro¦o fu ro»] #おふろ
-えんぴつ　[=«enpitsu¦enpitsu¦e n pi tsu»] #えんぴつ
-でぐち　[=«deguchi¦deguchi¦de gu chi»] #でぐち
-きゃべつ　[=«kyabetsu¦kyabetsu¦kya be tsu»] #きゃべつ
-しゃしん　[=«shashin¦shashin¦sha shi n»] #しゃしん
-ちゃわん　[=«chawan¦chawan¦cha wa n»] #ちゃわん
-じゃんけん　[=«janken¦janken¦ja n ke n»] #じゃんけん
-じゅんばん　[=«junban¦junban¦ju n ba n»] #じゅんばん
-おもちゃ　[=«omocha¦omocha¦o mo cha»] #おもちゃ
-いしゃ　[=«isha¦isha¦i sha»] #いしゃ
-でんしゃ　[=«densha¦densha¦de n sha»] #でんしゃ
-にんじゃ　[=«ninja¦ninja¦ni n ja»] #にんじゃ
-しょくじ　[=«shokuji¦shokuji¦sho ku ji»] #しょくじ
-おちゃ　[=«ocha¦ocha¦o cha»] #おちゃ
-じゃがいも　[=«jagaimo¦jagaimo¦ja ga i mo»] #じゃがいも
-さんしょ　[=«sansho¦sansho¦sa n sho»] #さんしょ
-しゅみ　[=«shumi¦shumi¦shu mi»] #しゅみ
-しっぽ　[=«shippo¦shippo¦shi p po»] #しっぽ
-ざっし　[=«zasshi¦zasshi¦za s shi»] #ざっし
-しゃもじ　[=«shamoji¦shamoji¦sha mo ji»] #しゃもじ
-ちゃいろ　[=«chairo¦chairo¦cha i ro»] #ちゃいろ
-じゃり　[=«jari¦jari¦ja ri»] #じゃり
-ちょきん　[=«chokin¦chokin¦cho ki n»] #ちょきん
-しゃこ　[=«shako¦shako¦sha ko»] #しゃこ
-しゅるい　[=«shurui¦shurui¦shu ru i»] #しゅるい
-おしゃれ　[=«oshare¦oshare¦o sha re»] #おしゃれ
-かしゅ　[=«kashu¦kashu¦ka shu»] #かしゅ
-しゃち　[=«shachi¦shachi¦sha chi»] #しゃち
-じゃま　[=«jama¦jama¦ja ma»] #じゃま
-きんじょ　[=«kinjo¦kinjo¦ki n jo»] #きんじょ
-かいしゃ　[=«kaisha¦kaisha¦ka i sha»] #かいしゃ
-いっしょ　[=«issho¦issho¦i s sho»] #いっしょ
-(地名)ちば　[=«Chiba¦Chiba¦Chi ba»] #ちば
-(地名)つくば　[=«Tsukuba¦Tsukuba¦Tsu ku ba»] #つくば
-(地名)しが　[=«Shiga¦Shiga¦Shi ga»] #しが
-(地名)ふくおか　[=«Fukuoka¦Fukuoka¦Fu ku o ka»] #ふくおか
-(地名)ぎふ　[=«Gifu¦Gifu¦Gi fu»] #ぎふ
-(地名)しまね　[=«Shimane¦Shimane¦Shi ma ne»] #しまね
-(地名)とちぎ　[=«Tochigi¦Tochigi¦To chi gi»] #とちぎ
-(地名)しぶや　[=«Shibuya¦Shibuya¦Shi bu ya»] #しぶや
-(地名)ふじさん　[=«Fujisan¦Fujisan¦Fu ji sa n»] #ふじさん
+なつ　[=«natsu¦natsu¦na tsu¦natsu»] #なつ
+きつね　[=«kitsune¦kitsune¦ki tsu ne¦kitsune»] #きつね
+くつ　[=«kutsu¦kutsu¦ku tsu¦kutsu»] #くつ
+あし　[=«ashi¦ashi¦a shi¦ashi»] #あし
+うし　[=«ushi¦ushi¦u shi¦ushi»] #うし
+くち　[=«kuchi¦kuchi¦ku chi¦kuchi»] #くち
+こし　[=«koshi¦koshi¦ko shi¦koshi»] #こし
+しか　[=«shika¦shika¦shi ka¦shika»] #しか
+すし　[=«sushi¦sushi¦su shi¦sushi»] #すし
+つくえ　[=«tsukue¦tsukue¦tsu ku e¦tsukue»] #つくえ
+つの　[=«tsuno¦tsuno¦tsu no¦tsuno»] #つの
+つな　[=«tsuna¦tsuna¦tsu na¦tsuna»] #つな
+なし　[=«nashi¦nashi¦na shi¦nashi»] #なし
+おかし　[=«okashi¦okashi¦o ka shi¦okashi»] #おかし
+こたつ　[=«kotatsu¦kotatsu¦ko ta tsu¦kotatsu»] #こたつ
+うち　[=«uchi¦uchi¦u chi¦uchi»] #うち
+にし　[=«nishi¦nishi¦ni shi¦nishi»] #にし
+つき　[=«tsuki¦tsuki¦tsu ki¦tsuki»] #つき
+てつ　[=«tetsu¦tetsu¦te tsu¦tetsu»] #てつ
+とし　[=«toshi¦toshi¦to shi¦toshi»] #とし
+おもち　[=«omochi¦omochi¦o mo chi¦omochi»] #おもち
+くじら　[=«kujira¦kujira¦ku ji ra¦kujira»] #くじら
+けむし　[=«kemushi¦kemushi¦ke mu shi¦kemushi»] #けむし
+しろ　[=«shiro¦shiro¦shi ro¦shiro»] #しろ
+ちず　[=«chizu¦chizu¦chi zu¦chizu»] #ちず
+つばめ　[=«tsubame¦tsubame¦tsu ba me¦tsubame»] #つばめ
+ふね　[=«fune¦fune¦fu ne¦fune»] #ふね
+ほし　[=«hoshi¦hoshi¦ho shi¦hoshi»] #ほし
+むし　[=«mushi¦mushi¦mu shi¦mushi»] #むし
+ふえ　[=«fue¦fue¦fu e¦fue»] #ふえ
+しま　[=«shima¦shima¦shi ma¦shima»] #しま
+はし　[=«hashi¦hashi¦ha shi¦hashi»] #はし
+はち　[=«hachi¦hachi¦ha chi¦hachi»] #はち
+ふく　[=«fuku¦fuku¦fu ku¦fuku»] #ふく
+むかし　[=«mukashi¦mukashi¦mu ka shi¦mukashi»] #むかし
+もち　[=«mochi¦mochi¦mo chi¦mochi»] #もち
+れきし　[=«rekishi¦rekishi¦re ki shi¦rekishi»] #れきし
+さいふ　[=«saifu¦saifu¦sa i fu¦saifu»] #さいふ
+にんじん　[=«ninjin¦ninjin¦ni n ji n¦ninjinn»] #にんじん
+おふろ　[=«ofuro¦ofuro¦o fu ro¦ofuro»] #おふろ
+えんぴつ　[=«enpitsu¦enpitsu¦e n pi tsu¦enpitsu»] #えんぴつ
+でぐち　[=«deguchi¦deguchi¦de gu chi¦deguchi»] #でぐち
+きゃべつ　[=«kyabetsu¦kyabetsu¦kya be tsu¦kyabetsu»] #きゃべつ
+しゃしん　[=«shashin¦shashin¦sha shi n¦shashinn»] #しゃしん
+ちゃわん　[=«chawan¦chawan¦cha wa n¦chawann»] #ちゃわん
+じゃんけん　[=«janken¦janken¦ja n ke n¦jankenn»] #じゃんけん
+じゅんばん　[=«junban¦junban¦ju n ba n¦junbann»] #じゅんばん
+おもちゃ　[=«omocha¦omocha¦o mo cha¦omocha»] #おもちゃ
+いしゃ　[=«isha¦isha¦i sha¦isha»] #いしゃ
+でんしゃ　[=«densha¦densha¦de n sha¦densha»] #でんしゃ
+にんじゃ　[=«ninja¦ninja¦ni n ja¦ninja»] #にんじゃ
+しょくじ　[=«shokuji¦shokuji¦sho ku ji¦shokuji»] #しょくじ
+おちゃ　[=«ocha¦ocha¦o cha¦ocha»] #おちゃ
+じゃがいも　[=«jagaimo¦jagaimo¦ja ga i mo¦jagaimo»] #じゃがいも
+さんしょ　[=«sansho¦sansho¦sa n sho¦sansho»] #さんしょ
+しゅみ　[=«shumi¦shumi¦shu mi¦shumi»] #しゅみ
+しっぽ　[=«shippo¦shippo¦shi p po¦shippo»] #しっぽ
+ざっし　[=«zasshi¦zasshi¦za s shi¦zasshi»] #ざっし
+しゃもじ　[=«shamoji¦shamoji¦sha mo ji¦shamoji»] #しゃもじ
+ちゃいろ　[=«chairo¦chairo¦cha i ro¦chairo»] #ちゃいろ
+じゃり　[=«jari¦jari¦ja ri¦jari»] #じゃり
+ちょきん　[=«chokin¦chokin¦cho ki n¦chokinn»] #ちょきん
+しゃこ　[=«shako¦shako¦sha ko¦shako»] #しゃこ
+しゅるい　[=«shurui¦shurui¦shu ru i¦shurui»] #しゅるい
+おしゃれ　[=«oshare¦oshare¦o sha re¦oshare»] #おしゃれ
+かしゅ　[=«kashu¦kashu¦ka shu¦kashu»] #かしゅ
+しゃち　[=«shachi¦shachi¦sha chi¦shachi»] #しゃち
+じゃま　[=«jama¦jama¦ja ma¦jama»] #じゃま
+きんじょ　[=«kinjo¦kinjo¦ki n jo¦kinjo»] #きんじょ
+かいしゃ　[=«kaisha¦kaisha¦ka i sha¦kaisha»] #かいしゃ
+いっしょ　[=«issho¦issho¦i s sho¦issho»] #いっしょ
+(地名)ちば　[=«Chiba¦Chiba¦Chi ba¦Chiba»] #ちば
+(地名)つくば　[=«Tsukuba¦Tsukuba¦Tsu ku ba¦Tsukuba»] #つくば
+(地名)しが　[=«Shiga¦Shiga¦Shi ga¦Shiga»] #しが
+(地名)ふくおか　[=«Fukuoka¦Fukuoka¦Fu ku o ka¦Fukuoka»] #ふくおか
+(地名)ぎふ　[=«Gifu¦Gifu¦Gi fu¦Gifu»] #ぎふ
+(地名)しまね　[=«Shimane¦Shimane¦Shi ma ne¦Shimane»] #しまね
+(地名)とちぎ　[=«Tochigi¦Tochigi¦To chi gi¦Tochigi»] #とちぎ
+(地名)しぶや　[=«Shibuya¦Shibuya¦Shi bu ya¦Shibuya»] #しぶや
+(地名)ふじさん　[=«Fujisan¦Fujisan¦Fu ji sa n¦Fujisann»] #ふじさん
 == ｜訓令式《くんれいしき》を ヘボン式に | ｜訓令式《くんれいしき》の つづりを ヘボン式に 直しましょう。 | 2 | cols=2
-«natu¦natu¦na tu»　→　[=«natsu¦natsu¦na tsu»] #なつ
-«kitune¦kitune¦ki tu ne»　→　[=«kitsune¦kitsune¦ki tsu ne»] #きつね
-«kutu¦kutu¦ku tu»　→　[=«kutsu¦kutsu¦ku tsu»] #くつ
-«asi¦asi¦a si»　→　[=«ashi¦ashi¦a shi»] #あし
-«usi¦usi¦u si»　→　[=«ushi¦ushi¦u shi»] #うし
-«kuti¦kuti¦ku ti»　→　[=«kuchi¦kuchi¦ku chi»] #くち
-«kosi¦kosi¦ko si»　→　[=«koshi¦koshi¦ko shi»] #こし
-«sika¦sika¦si ka»　→　[=«shika¦shika¦shi ka»] #しか
-«susi¦susi¦su si»　→　[=«sushi¦sushi¦su shi»] #すし
-«tukue¦tukue¦tu ku e»　→　[=«tsukue¦tsukue¦tsu ku e»] #つくえ
-«tuno¦tuno¦tu no»　→　[=«tsuno¦tsuno¦tsu no»] #つの
-«tuna¦tuna¦tu na»　→　[=«tsuna¦tsuna¦tsu na»] #つな
-«nasi¦nasi¦na si»　→　[=«nashi¦nashi¦na shi»] #なし
-«okasi¦okasi¦o ka si»　→　[=«okashi¦okashi¦o ka shi»] #おかし
-«kotatu¦kotatu¦ko ta tu»　→　[=«kotatsu¦kotatsu¦ko ta tsu»] #こたつ
-«uti¦uti¦u ti»　→　[=«uchi¦uchi¦u chi»] #うち
-«nisi¦nisi¦ni si»　→　[=«nishi¦nishi¦ni shi»] #にし
-«tuki¦tuki¦tu ki»　→　[=«tsuki¦tsuki¦tsu ki»] #つき
-«tetu¦tetu¦te tu»　→　[=«tetsu¦tetsu¦te tsu»] #てつ
-«tosi¦tosi¦to si»　→　[=«toshi¦toshi¦to shi»] #とし
-«omoti¦omoti¦o mo ti»　→　[=«omochi¦omochi¦o mo chi»] #おもち
-«kuzira¦kuzira¦ku zi ra»　→　[=«kujira¦kujira¦ku ji ra»] #くじら
-«kemusi¦kemusi¦ke mu si»　→　[=«kemushi¦kemushi¦ke mu shi»] #けむし
-«siro¦siro¦si ro»　→　[=«shiro¦shiro¦shi ro»] #しろ
-«tizu¦tizu¦ti zu»　→　[=«chizu¦chizu¦chi zu»] #ちず
-«tubame¦tubame¦tu ba me»　→　[=«tsubame¦tsubame¦tsu ba me»] #つばめ
-«hune¦hune¦hu ne»　→　[=«fune¦fune¦fu ne»] #ふね
-«hosi¦hosi¦ho si»　→　[=«hoshi¦hoshi¦ho shi»] #ほし
-«musi¦musi¦mu si»　→　[=«mushi¦mushi¦mu shi»] #むし
-«hue¦hue¦hu e»　→　[=«fue¦fue¦fu e»] #ふえ
-«sima¦sima¦si ma»　→　[=«shima¦shima¦shi ma»] #しま
-«hasi¦hasi¦ha si»　→　[=«hashi¦hashi¦ha shi»] #はし
-«hati¦hati¦ha ti»　→　[=«hachi¦hachi¦ha chi»] #はち
-«huku¦huku¦hu ku»　→　[=«fuku¦fuku¦fu ku»] #ふく
-«mukasi¦mukasi¦mu ka si»　→　[=«mukashi¦mukashi¦mu ka shi»] #むかし
-«moti¦moti¦mo ti»　→　[=«mochi¦mochi¦mo chi»] #もち
-«rekisi¦rekisi¦re ki si»　→　[=«rekishi¦rekishi¦re ki shi»] #れきし
-«saihu¦saihu¦sa i hu»　→　[=«saifu¦saifu¦sa i fu»] #さいふ
-«ninzin¦ninzin¦ni n zi n»　→　[=«ninjin¦ninjin¦ni n ji n»] #にんじん
-«ohuro¦ohuro¦o hu ro»　→　[=«ofuro¦ofuro¦o fu ro»] #おふろ
-«enpitu¦enpitu¦e n pi tu»　→　[=«enpitsu¦enpitsu¦e n pi tsu»] #えんぴつ
-«deguti¦deguti¦de gu ti»　→　[=«deguchi¦deguchi¦de gu chi»] #でぐち
-«kyabetu¦kyabetu¦kya be tu»　→　[=«kyabetsu¦kyabetsu¦kya be tsu»] #きゃべつ
-«syasin¦syasin¦sya si n»　→　[=«shashin¦shashin¦sha shi n»] #しゃしん
-«tyawan¦tyawan¦tya wa n»　→　[=«chawan¦chawan¦cha wa n»] #ちゃわん
-«zyanken¦zyanken¦zya n ke n»　→　[=«janken¦janken¦ja n ke n»] #じゃんけん
-«zyunban¦zyunban¦zyu n ba n»　→　[=«junban¦junban¦ju n ba n»] #じゅんばん
-«omotya¦omotya¦o mo tya»　→　[=«omocha¦omocha¦o mo cha»] #おもちゃ
-«isya¦isya¦i sya»　→　[=«isha¦isha¦i sha»] #いしゃ
-«densya¦densya¦de n sya»　→　[=«densha¦densha¦de n sha»] #でんしゃ
-«ninzya¦ninzya¦ni n zya»　→　[=«ninja¦ninja¦ni n ja»] #にんじゃ
-«syokuzi¦syokuzi¦syo ku zi»　→　[=«shokuji¦shokuji¦sho ku ji»] #しょくじ
-«otya¦otya¦o tya»　→　[=«ocha¦ocha¦o cha»] #おちゃ
-«zyagaimo¦zyagaimo¦zya ga i mo»　→　[=«jagaimo¦jagaimo¦ja ga i mo»] #じゃがいも
-«sansyo¦sansyo¦sa n syo»　→　[=«sansho¦sansho¦sa n sho»] #さんしょ
-«syumi¦syumi¦syu mi»　→　[=«shumi¦shumi¦shu mi»] #しゅみ
-«sippo¦sippo¦si p po»　→　[=«shippo¦shippo¦shi p po»] #しっぽ
-«zassi¦zassi¦za s si»　→　[=«zasshi¦zasshi¦za s shi»] #ざっし
-«syamozi¦syamozi¦sya mo zi»　→　[=«shamoji¦shamoji¦sha mo ji»] #しゃもじ
-«tyairo¦tyairo¦tya i ro»　→　[=«chairo¦chairo¦cha i ro»] #ちゃいろ
-«zyari¦zyari¦zya ri»　→　[=«jari¦jari¦ja ri»] #じゃり
-«tyokin¦tyokin¦tyo ki n»　→　[=«chokin¦chokin¦cho ki n»] #ちょきん
-«syako¦syako¦sya ko»　→　[=«shako¦shako¦sha ko»] #しゃこ
-«syurui¦syurui¦syu ru i»　→　[=«shurui¦shurui¦shu ru i»] #しゅるい
-«osyare¦osyare¦o sya re»　→　[=«oshare¦oshare¦o sha re»] #おしゃれ
-«kasyu¦kasyu¦ka syu»　→　[=«kashu¦kashu¦ka shu»] #かしゅ
-«syati¦syati¦sya ti»　→　[=«shachi¦shachi¦sha chi»] #しゃち
-«zyama¦zyama¦zya ma»　→　[=«jama¦jama¦ja ma»] #じゃま
-«kinzyo¦kinzyo¦ki n zyo»　→　[=«kinjo¦kinjo¦ki n jo»] #きんじょ
-«kaisya¦kaisya¦ka i sya»　→　[=«kaisha¦kaisha¦ka i sha»] #かいしゃ
-«issyo¦issyo¦i s syo»　→　[=«issho¦issho¦i s sho»] #いっしょ
+«natu¦natu¦na tu¦natu»　→　[=«natsu¦natsu¦na tsu¦natsu»] #なつ
+«kitune¦kitune¦ki tu ne¦kitune»　→　[=«kitsune¦kitsune¦ki tsu ne¦kitsune»] #きつね
+«kutu¦kutu¦ku tu¦kutu»　→　[=«kutsu¦kutsu¦ku tsu¦kutsu»] #くつ
+«asi¦asi¦a si¦asi»　→　[=«ashi¦ashi¦a shi¦ashi»] #あし
+«usi¦usi¦u si¦usi»　→　[=«ushi¦ushi¦u shi¦ushi»] #うし
+«kuti¦kuti¦ku ti¦kuti»　→　[=«kuchi¦kuchi¦ku chi¦kuchi»] #くち
+«kosi¦kosi¦ko si¦kosi»　→　[=«koshi¦koshi¦ko shi¦koshi»] #こし
+«sika¦sika¦si ka¦sika»　→　[=«shika¦shika¦shi ka¦shika»] #しか
+«susi¦susi¦su si¦susi»　→　[=«sushi¦sushi¦su shi¦sushi»] #すし
+«tukue¦tukue¦tu ku e¦tukue»　→　[=«tsukue¦tsukue¦tsu ku e¦tsukue»] #つくえ
+«tuno¦tuno¦tu no¦tuno»　→　[=«tsuno¦tsuno¦tsu no¦tsuno»] #つの
+«tuna¦tuna¦tu na¦tuna»　→　[=«tsuna¦tsuna¦tsu na¦tsuna»] #つな
+«nasi¦nasi¦na si¦nasi»　→　[=«nashi¦nashi¦na shi¦nashi»] #なし
+«okasi¦okasi¦o ka si¦okasi»　→　[=«okashi¦okashi¦o ka shi¦okashi»] #おかし
+«kotatu¦kotatu¦ko ta tu¦kotatu»　→　[=«kotatsu¦kotatsu¦ko ta tsu¦kotatsu»] #こたつ
+«uti¦uti¦u ti¦uti»　→　[=«uchi¦uchi¦u chi¦uchi»] #うち
+«nisi¦nisi¦ni si¦nisi»　→　[=«nishi¦nishi¦ni shi¦nishi»] #にし
+«tuki¦tuki¦tu ki¦tuki»　→　[=«tsuki¦tsuki¦tsu ki¦tsuki»] #つき
+«tetu¦tetu¦te tu¦tetu»　→　[=«tetsu¦tetsu¦te tsu¦tetsu»] #てつ
+«tosi¦tosi¦to si¦tosi»　→　[=«toshi¦toshi¦to shi¦toshi»] #とし
+«omoti¦omoti¦o mo ti¦omoti»　→　[=«omochi¦omochi¦o mo chi¦omochi»] #おもち
+«kuzira¦kuzira¦ku zi ra¦kuzira»　→　[=«kujira¦kujira¦ku ji ra¦kujira»] #くじら
+«kemusi¦kemusi¦ke mu si¦kemusi»　→　[=«kemushi¦kemushi¦ke mu shi¦kemushi»] #けむし
+«siro¦siro¦si ro¦siro»　→　[=«shiro¦shiro¦shi ro¦shiro»] #しろ
+«tizu¦tizu¦ti zu¦tizu»　→　[=«chizu¦chizu¦chi zu¦chizu»] #ちず
+«tubame¦tubame¦tu ba me¦tubame»　→　[=«tsubame¦tsubame¦tsu ba me¦tsubame»] #つばめ
+«hune¦hune¦hu ne¦hune»　→　[=«fune¦fune¦fu ne¦fune»] #ふね
+«hosi¦hosi¦ho si¦hosi»　→　[=«hoshi¦hoshi¦ho shi¦hoshi»] #ほし
+«musi¦musi¦mu si¦musi»　→　[=«mushi¦mushi¦mu shi¦mushi»] #むし
+«hue¦hue¦hu e¦hue»　→　[=«fue¦fue¦fu e¦fue»] #ふえ
+«sima¦sima¦si ma¦sima»　→　[=«shima¦shima¦shi ma¦shima»] #しま
+«hasi¦hasi¦ha si¦hasi»　→　[=«hashi¦hashi¦ha shi¦hashi»] #はし
+«hati¦hati¦ha ti¦hati»　→　[=«hachi¦hachi¦ha chi¦hachi»] #はち
+«huku¦huku¦hu ku¦huku»　→　[=«fuku¦fuku¦fu ku¦fuku»] #ふく
+«mukasi¦mukasi¦mu ka si¦mukasi»　→　[=«mukashi¦mukashi¦mu ka shi¦mukashi»] #むかし
+«moti¦moti¦mo ti¦moti»　→　[=«mochi¦mochi¦mo chi¦mochi»] #もち
+«rekisi¦rekisi¦re ki si¦rekisi»　→　[=«rekishi¦rekishi¦re ki shi¦rekishi»] #れきし
+«saihu¦saihu¦sa i hu¦saihu»　→　[=«saifu¦saifu¦sa i fu¦saifu»] #さいふ
+«ninzin¦ninzin¦ni n zi n¦ninzinn»　→　[=«ninjin¦ninjin¦ni n ji n¦ninjinn»] #にんじん
+«ohuro¦ohuro¦o hu ro¦ohuro»　→　[=«ofuro¦ofuro¦o fu ro¦ofuro»] #おふろ
+«enpitu¦enpitu¦e n pi tu¦enpitu»　→　[=«enpitsu¦enpitsu¦e n pi tsu¦enpitsu»] #えんぴつ
+«deguti¦deguti¦de gu ti¦deguti»　→　[=«deguchi¦deguchi¦de gu chi¦deguchi»] #でぐち
+«kyabetu¦kyabetu¦kya be tu¦kyabetu»　→　[=«kyabetsu¦kyabetsu¦kya be tsu¦kyabetsu»] #きゃべつ
+«syasin¦syasin¦sya si n¦syasinn»　→　[=«shashin¦shashin¦sha shi n¦shashinn»] #しゃしん
+«tyawan¦tyawan¦tya wa n¦tyawann»　→　[=«chawan¦chawan¦cha wa n¦chawann»] #ちゃわん
+«zyanken¦zyanken¦zya n ke n¦zyankenn»　→　[=«janken¦janken¦ja n ke n¦jankenn»] #じゃんけん
+«zyunban¦zyunban¦zyu n ba n¦zyunbann»　→　[=«junban¦junban¦ju n ba n¦junbann»] #じゅんばん
+«omotya¦omotya¦o mo tya¦omotya»　→　[=«omocha¦omocha¦o mo cha¦omocha»] #おもちゃ
+«isya¦isya¦i sya¦isya»　→　[=«isha¦isha¦i sha¦isha»] #いしゃ
+«densya¦densya¦de n sya¦densya»　→　[=«densha¦densha¦de n sha¦densha»] #でんしゃ
+«ninzya¦ninzya¦ni n zya¦ninzya»　→　[=«ninja¦ninja¦ni n ja¦ninja»] #にんじゃ
+«syokuzi¦syokuzi¦syo ku zi¦syokuzi»　→　[=«shokuji¦shokuji¦sho ku ji¦shokuji»] #しょくじ
+«otya¦otya¦o tya¦otya»　→　[=«ocha¦ocha¦o cha¦ocha»] #おちゃ
+«zyagaimo¦zyagaimo¦zya ga i mo¦zyagaimo»　→　[=«jagaimo¦jagaimo¦ja ga i mo¦jagaimo»] #じゃがいも
+«sansyo¦sansyo¦sa n syo¦sansyo»　→　[=«sansho¦sansho¦sa n sho¦sansho»] #さんしょ
+«syumi¦syumi¦syu mi¦syumi»　→　[=«shumi¦shumi¦shu mi¦shumi»] #しゅみ
+«sippo¦sippo¦si p po¦sippo»　→　[=«shippo¦shippo¦shi p po¦shippo»] #しっぽ
+«zassi¦zassi¦za s si¦zassi»　→　[=«zasshi¦zasshi¦za s shi¦zasshi»] #ざっし
+«syamozi¦syamozi¦sya mo zi¦syamozi»　→　[=«shamoji¦shamoji¦sha mo ji¦shamoji»] #しゃもじ
+«tyairo¦tyairo¦tya i ro¦tyairo»　→　[=«chairo¦chairo¦cha i ro¦chairo»] #ちゃいろ
+«zyari¦zyari¦zya ri¦zyari»　→　[=«jari¦jari¦ja ri¦jari»] #じゃり
+«tyokin¦tyokin¦tyo ki n¦tyokinn»　→　[=«chokin¦chokin¦cho ki n¦chokinn»] #ちょきん
+«syako¦syako¦sya ko¦syako»　→　[=«shako¦shako¦sha ko¦shako»] #しゃこ
+«syurui¦syurui¦syu ru i¦syurui»　→　[=«shurui¦shurui¦shu ru i¦shurui»] #しゅるい
+«osyare¦osyare¦o sya re¦osyare»　→　[=«oshare¦oshare¦o sha re¦oshare»] #おしゃれ
+«kasyu¦kasyu¦ka syu¦kasyu»　→　[=«kashu¦kashu¦ka shu¦kashu»] #かしゅ
+«syati¦syati¦sya ti¦syati»　→　[=«shachi¦shachi¦sha chi¦shachi»] #しゃち
+«zyama¦zyama¦zya ma¦zyama»　→　[=«jama¦jama¦ja ma¦jama»] #じゃま
+«kinzyo¦kinzyo¦ki n zyo¦kinzyo»　→　[=«kinjo¦kinjo¦ki n jo¦kinjo»] #きんじょ
+«kaisya¦kaisya¦ka i sya¦kaisya»　→　[=«kaisha¦kaisha¦ka i sha¦kaisha»] #かいしゃ
+«issyo¦issyo¦i s syo¦issyo»　→　[=«issho¦issho¦i s sho¦issho»] #いっしょ
 
 @ romaji12 | 3 | ローマ字⑫ 読む・書く(まとめ) | これまでの ローマ字を ぜんぶ つかって、ことばを 読んだり 書いたり する。
 == ローマ字を 読む | ローマ字で 書いた ことばを ひらがなで 書きましょう。 | 6 | cols=2
-«ai¦ai¦a i»　[あい] #あい
-«ao¦ao¦a o»　[あお] #あお
-«ie¦ie¦i e»　[いえ] #いえ
-«ue¦ue¦u e»　[うえ] #うえ
-«oi¦oi¦o i»　[おい] #おい
-«ei¦ei¦e i»　[えい] #えい
-«aoi¦aoi¦a o i»　[あおい] #あおい
-«kasa¦kasa¦ka sa»　[かさ] #かさ
-«ike¦ike¦i ke»　[いけ] #いけ
-«asa¦asa¦a sa»　[あさ] #あさ
-«suika¦suika¦su i ka»　[すいか] #すいか
-«tako¦tako¦ta ko»　[たこ] #たこ
-«natu¦natu¦na tu»　[なつ] #なつ
-«neko¦neko¦ne ko»　[ねこ] #ねこ
-«inu¦inu¦i nu»　[いぬ] #いぬ
-«kitune¦kitune¦ki tu ne»　[きつね] #きつね
-«sakana¦sakana¦sa ka na»　[さかな] #さかな
-«kutu¦kutu¦ku tu»　[くつ] #くつ
-«asi¦asi¦a si»　[あし] #あし
-«nasu¦nasu¦na su»　[なす] #なす
-«tane¦tane¦ta ne»　[たね] #たね
-«soto¦soto¦so to»　[そと] #そと
-«kaki¦kaki¦ka ki»　[かき] #かき
-«kao¦kao¦ka o»　[かお] #かお
-«seki¦seki¦se ki»　[せき] #せき
-«aki¦aki¦a ki»　[あき] #あき
-«ika¦ika¦i ka»　[いか] #いか
-«usi¦usi¦u si»　[うし] #うし
-«oni¦oni¦o ni»　[おに] #おに
-«kani¦kani¦ka ni»　[かに] #かに
-«kuti¦kuti¦ku ti»　[くち] #くち
-«kosi¦kosi¦ko si»　[こし] #こし
-«sake¦sake¦sa ke»　[さけ] #さけ
-«sika¦sika¦si ka»　[しか] #しか
-«susi¦susi¦su si»　[すし] #すし
-«senaka¦senaka¦se na ka»　[せなか] #せなか
-«taki¦taki¦ta ki»　[たき] #たき
-«take¦take¦ta ke»　[たけ] #たけ
-«tukue¦tukue¦tu ku e»　[つくえ] #つくえ
-«tuno¦tuno¦tu no»　[つの] #つの
-«tuna¦tuna¦tu na»　[つな] #つな
-«naka¦naka¦na ka»　[なか] #なか
-«nasi¦nasi¦na si»　[なし] #なし
-«niku¦niku¦ni ku»　[にく] #にく
-«nuno¦nuno¦nu no»　[ぬの] #ぬの
-«noki¦noki¦no ki»　[のき] #のき
-«okasi¦okasi¦o ka si»　[おかし] #おかし
-«onaka¦onaka¦o na ka»　[おなか] #おなか
-«katana¦katana¦ka ta na»　[かたな] #かたな
-«kinoko¦kinoko¦ki no ko»　[きのこ] #きのこ
-«kusa¦kusa¦ku sa»　[くさ] #くさ
-«kotatu¦kotatu¦ko ta tu»　[こたつ] #こたつ
-«eki¦eki¦e ki»　[えき] #えき
-«isu¦isu¦i su»　[いす] #いす
-«uti¦uti¦u ti»　[うち] #うち
-«oke¦oke¦o ke»　[おけ] #おけ
-«kiku¦kiku¦ki ku»　[きく] #きく
-«kuki¦kuki¦ku ki»　[くき] #くき
-«koi¦koi¦ko i»　[こい] #こい
-«suna¦suna¦su na»　[すな] #すな
-«taiko¦taiko¦ta i ko»　[たいこ] #たいこ
-«tokei¦tokei¦to ke i»　[とけい] #とけい
-«nisi¦nisi¦ni si»　[にし] #にし
-«ito¦ito¦i to»　[いと] #いと
-«uta¦uta¦u ta»　[うた] #うた
-«okaki¦okaki¦o ka ki»　[おかき] #おかき
-«sekai¦sekai¦se ka i»　[せかい] #せかい
-«soko¦soko¦so ko»　[そこ] #そこ
-«tuki¦tuki¦tu ki»　[つき] #つき
-«tetu¦tetu¦te tu»　[てつ] #てつ
-«tosi¦tosi¦to si»　[とし] #とし
-«nakama¦nakama¦na ka ma»　[なかま] #なかま
-«atama¦atama¦a ta ma»　[あたま] #あたま
-«usagi¦usagi¦u sa gi»　[うさぎ] #うさぎ
-«enogu¦enogu¦e no gu»　[えのぐ] #えのぐ
-«omoti¦omoti¦o mo ti»　[おもち] #おもち
-«kaeru¦kaeru¦ka e ru»　[かえる] #かえる
-«kirin¦kirin¦ki ri n»　[きりん] #きりん
-«kuzira¦kuzira¦ku zi ra»　[くじら] #くじら
-«kemusi¦kemusi¦ke mu si»　[けむし] #けむし
-«koinu¦koinu¦ko i nu»　[こいぬ] #こいぬ
-«sakura¦sakura¦sa ku ra»　[さくら] #さくら
-«siro¦siro¦si ro»　[しろ] #しろ
-«sumire¦sumire¦su mi re»　[すみれ] #すみれ
-«semi¦semi¦se mi»　[せみ] #せみ
-«sora¦sora¦so ra»　[そら] #そら
-«tanuki¦tanuki¦ta nu ki»　[たぬき] #たぬき
-«tizu¦tizu¦ti zu»　[ちず] #ちず
-«tubame¦tubame¦tu ba me»　[つばめ] #つばめ
-«tegami¦tegami¦te ga mi»　[てがみ] #てがみ
-«tori¦tori¦to ri»　[とり] #とり
-«nabe¦nabe¦na be»　[なべ] #なべ
-«niwatori¦niwatori¦ni wa to ri»　[にわとり] #にわとり
-«nuigurumi¦nuigurumi¦nu i gu ru mi»　[ぬいぐるみ] #ぬいぐるみ
-«nezumi¦nezumi¦ne zu mi»　[ねずみ] #ねずみ
-«nori¦nori¦no ri»　[のり] #のり
-«hasami¦hasami¦ha sa mi»　[はさみ] #はさみ
-«hiyoko¦hiyoko¦hi yo ko»　[ひよこ] #ひよこ
-«hune¦hune¦hu ne»　[ふね] #ふね
-«hebi¦hebi¦he bi»　[へび] #へび
-«hosi¦hosi¦ho si»　[ほし] #ほし
-«mame¦mame¦ma me»　[まめ] #まめ
-«mikan¦mikan¦mi ka n»　[みかん] #みかん
-«musi¦musi¦mu si»　[むし] #むし
-«megane¦megane¦me ga ne»　[めがね] #めがね
-«momo¦momo¦mo mo»　[もも] #もも
-«yama¦yama¦ya ma»　[やま] #やま
-«yuki¦yuki¦yu ki»　[ゆき] #ゆき
-«yoru¦yoru¦yo ru»　[よる] #よる
-«rakuda¦rakuda¦ra ku da»　[らくだ] #らくだ
-«risu¦risu¦ri su»　[りす] #りす
-«wani¦wani¦wa ni»　[わに] #わに
-«hana¦hana¦ha na»　[はな] #はな
-«himo¦himo¦hi mo»　[ひも] #ひも
-«hue¦hue¦hu e»　[ふえ] #ふえ
-«heya¦heya¦he ya»　[へや] #へや
-«hon¦hon¦ho n»　[ほん] #ほん
-«mado¦mado¦ma do»　[まど] #まど
-«mimi¦mimi¦mi mi»　[みみ] #みみ
-«mune¦mune¦mu ne»　[むね] #むね
-«medaka¦medaka¦me da ka»　[めだか] #めだか
-«mori¦mori¦mo ri»　[もり] #もり
-«yane¦yane¦ya ne»　[やね] #やね
-«yubi¦yubi¦yu bi»　[ゆび] #ゆび
-«yoko¦yoko¦yo ko»　[よこ] #よこ
-«ringo¦ringo¦ri n go»　[りんご] #りんご
-«roba¦roba¦ro ba»　[ろば] #ろば
-«wanage¦wanage¦wa na ge»　[わなげ] #わなげ
-«ame¦ame¦a me»　[あめ] #あめ
-«umi¦umi¦u mi»　[うみ] #うみ
-«ehon¦ehon¦e ho n»　[えほん] #えほん
-«kame¦kame¦ka me»　[かめ] #かめ
-«kuma¦kuma¦ku ma»　[くま] #くま
-«kumo¦kumo¦ku mo»　[くも] #くも
-«kuri¦kuri¦ku ri»　[くり] #くり
-«koma¦koma¦ko ma»　[こま] #こま
-«saru¦saru¦sa ru»　[さる] #さる
-«sima¦sima¦si ma»　[しま] #しま
-«hasi¦hasi¦ha si»　[はし] #はし
-«hati¦hati¦ha ti»　[はち] #はち
-«hito¦hito¦hi to»　[ひと] #ひと
-«huku¦huku¦hu ku»　[ふく] #ふく
-«heso¦heso¦he so»　[へそ] #へそ
-«hotaru¦hotaru¦ho ta ru»　[ほたる] #ほたる
-«makura¦makura¦ma ku ra»　[まくら] #まくら
-«miso¦miso¦mi so»　[みそ] #みそ
-«mukasi¦mukasi¦mu ka si»　[むかし] #むかし
-«moti¦moti¦mo ti»　[もち] #もち
-«yasai¦yasai¦ya sa i»　[やさい] #やさい
-«yume¦yume¦yu me»　[ゆめ] #ゆめ
-«rika¦rika¦ri ka»　[りか] #りか
-«rekisi¦rekisi¦re ki si»　[れきし] #れきし
-«wata¦wata¦wa ta»　[わた] #わた
-«karasu¦karasu¦ka ra su»　[からす] #からす
-«inosisi¦inosisi¦i no si si»　[いのしし] #いのしし
-«hanabi¦hanabi¦ha na bi»　[はなび] #はなび
-«hotate¦hotate¦ho ta te»　[ほたて] #ほたて
-«minato¦minato¦mi na to»　[みなと] #みなと
-«saihu¦saihu¦sa i hu»　[さいふ] #さいふ
-«tamanegi¦tamanegi¦ta ma ne gi»　[たまねぎ] #たまねぎ
-«ninzin¦ninzin¦ni n zi n»　[にんじん] #にんじん
-«renkon¦renkon¦re n ko n»　[れんこん] #れんこん
-«karate¦karate¦ka ra te»　[からて] #からて
-«temari¦temari¦te ma ri»　[てまり] #てまり
-«ami¦ami¦a mi»　[あみ] #あみ
-«ine¦ine¦i ne»　[いね] #いね
-«ohuro¦ohuro¦o hu ro»　[おふろ] #おふろ
-«kami¦kami¦ka mi»　[かみ] #かみ
-«kuwa¦kuwa¦ku wa»　[くわ] #くわ
-«sara¦sara¦sa ra»　[さら] #さら
-«gakkô¦gakko-¦ga k ko u»　[がっこう] #がっこう
-«geta¦geta¦ge ta»　[げた] #げた
-«goma¦goma¦go ma»　[ごま] #ごま
-«zaru¦zaru¦za ru»　[ざる] #ざる
-«zitensya¦zitensya¦zi te n sya»　[じてんしゃ] #じてんしゃ
-«zukan¦zukan¦zu ka n»　[ずかん] #ずかん
-«zenmai¦zenmai¦ze n ma i»　[ぜんまい] #ぜんまい
-«zô¦zo-¦zo u»　[ぞう] #ぞう
-«dango¦dango¦da n go»　[だんご] #だんご
-«denwa¦denwa¦de n wa»　[でんわ] #でんわ
-«donguri¦donguri¦do n gu ri»　[どんぐり] #どんぐり
-«batta¦batta¦ba t ta»　[ばった] #ばった
-«bin¦bin¦bi n»　[びん] #びん
-«buta¦buta¦bu ta»　[ぶた] #ぶた
-«bentô¦bento-¦be n to u»　[べんとう] #べんとう
-«bôsi¦bo-si¦bo u si»　[ぼうし] #ぼうし
-«pengin¦pengin¦pe n gi n»　[ぺんぎん] #ぺんぎん
-«kagi¦kagi¦ka gi»　[かぎ] #かぎ
-«hiza¦hiza¦hi za»　[ひざ] #ひざ
-«kaze¦kaze¦ka ze»　[かぜ] #かぜ
-«gohan¦gohan¦go ha n»　[ごはん] #ごはん
-«kaba¦kaba¦ka ba»　[かば] #かば
-«enpitu¦enpitu¦e n pi tu»　[えんぴつ] #えんぴつ
-«tenpura¦tenpura¦te n pu ra»　[てんぷら] #てんぷら
-«ude¦ude¦u de»　[うで] #うで
-«odeko¦odeko¦o de ko»　[おでこ] #おでこ
-«kagami¦kagami¦ka ga mi»　[かがみ] #かがみ
-«budô¦budo-¦bu do u»　[ぶどう] #ぶどう
-«donburi¦donburi¦do n bu ri»　[どんぶり] #どんぶり
-«kaban¦kaban¦ka ba n»　[かばん] #かばん
-«kaidan¦kaidan¦ka i da n»　[かいだん] #かいだん
-«gake¦gake¦ga ke»　[がけ] #がけ
-«ginnan¦ginnan¦gi n na n»　[ぎんなん] #ぎんなん
-«suzume¦suzume¦su zu me»　[すずめ] #すずめ
-«zubon¦zubon¦zu bo n»　[ずぼん] #ずぼん
-«daruma¦daruma¦da ru ma»　[だるま] #だるま
-«deguti¦deguti¦de gu ti»　[でぐち] #でぐち
-«dôgu¦do-gu¦do u gu»　[どうぐ] #どうぐ
-«nagagutu¦nagagutu¦na ga gu tu»　[ながぐつ] #ながぐつ
-«mikazuki¦mikazuki¦mi ka zu ki»　[みかづき] #みかづき
-«kyabetu¦kyabetu¦kya be tu»　[きゃべつ] #きゃべつ
-«kyûri¦kyu-ri¦kyu u ri»　[きゅうり] #きゅうり
-«kyôryû¦kyo-ryu-¦kyo u ryu u»　[きょうりゅう] #きょうりゅう
-«syasin¦syasin¦sya si n»　[しゃしん] #しゃしん
-«syukudai¦syukudai¦syu ku da i»　[しゅくだい] #しゅくだい
-«tyawan¦tyawan¦tya wa n»　[ちゃわん] #ちゃわん
-«tyôtyo¦tyo-tyo¦tyo u tyo»　[ちょうちょ] #ちょうちょ
-«hyaku¦hyaku¦hya ku»　[ひゃく] #ひゃく
-«ryû¦ryu-¦ryu u»　[りゅう] #りゅう
-«ryokan¦ryokan¦ryo ka n»　[りょかん] #りょかん
-«gyûnyû¦gyu-nyu-¦gyu u nyu u»　[ぎゅうにゅう] #ぎゅうにゅう
-«zyanken¦zyanken¦zya n ke n»　[じゃんけん] #じゃんけん
-«zyunban¦zyunban¦zyu n ba n»　[じゅんばん] #じゅんばん
-«zyôro¦zyo-ro¦zyo u ro»　[じょうろ] #じょうろ
-«byôin¦byo-in¦byo u i n»　[びょういん] #びょういん
-«kingyo¦kingyo¦ki n gyo»　[きんぎょ] #きんぎょ
-«omotya¦omotya¦o mo tya»　[おもちゃ] #おもちゃ
-«isya¦isya¦i sya»　[いしゃ] #いしゃ
-«densya¦densya¦de n sya»　[でんしゃ] #でんしゃ
-«ninzya¦ninzya¦ni n zya»　[にんじゃ] #にんじゃ
-«kyori¦kyori¦kyo ri»　[きょり] #きょり
-«tyûsya¦tyu-sya¦tyu u sya»　[ちゅうしゃ] #ちゅうしゃ
-«syokuzi¦syokuzi¦syo ku zi»　[しょくじ] #しょくじ
-«otya¦otya¦o tya»　[おちゃ] #おちゃ
-«zyagaimo¦zyagaimo¦zya ga i mo»　[じゃがいも] #じゃがいも
-«kyaku¦kyaku¦kya ku»　[きゃく] #きゃく
-«sansyo¦sansyo¦sa n syo»　[さんしょ] #さんしょ
-«syumi¦syumi¦syu mi»　[しゅみ] #しゅみ
-«ryôri¦ryo-ri¦ryo u ri»　[りょうり] #りょうり
-«hyô¦hyo-¦hyo u»　[ひょう] #ひょう
-«ten'in¦ten in¦te n i n»　[てんいん] #てんいん
-«hon'ya¦hon ya¦ho n ya»　[ほんや] #ほんや
-«kin'en¦kin en¦ki n e n»　[きんえん] #きんえん
-«gen'in¦gen in¦ge n i n»　[げんいん] #げんいん
-«man'in¦man in¦ma n i n»　[まんいん] #まんいん
-«kon'ya¦kon ya¦ko n ya»　[こんや] #こんや
-«zen'in¦zen in¦ze n i n»　[ぜんいん] #ぜんいん
-«sin'yû¦sin yu-¦si n yu u»　[しんゆう] #しんゆう
-«kin'yôbi¦kin yo-bi¦ki n yo u bi»　[きんようび] #きんようび
-«okâsan¦oka-san¦o ka a sa n»　[おかあさん] #おかあさん
-«otôsan¦oto-san¦o to u sa n»　[おとうさん] #おとうさん
-«onîsan¦oni-san¦o ni i sa n»　[おにいさん] #おにいさん
-«onêsan¦one-san¦o ne e sa n»　[おねえさん] #おねえさん
-«kôri¦ko-ri¦ko o ri»　[こおり] #こおり
-«kûki¦ku-ki¦ku u ki»　[くうき] #くうき
-«hikôki¦hiko-ki¦hi ko u ki»　[ひこうき] #ひこうき
-«yûki¦yu-ki¦yu u ki»　[ゆうき] #ゆうき
-«kinô¦kino-¦ki no u»　[きのう] #きのう
-«hôki¦ho-ki¦ho u ki»　[ほうき] #ほうき
-«tôhu¦to-hu¦to u hu»　[とうふ] #とうふ
-«hûsen¦hu-sen¦hu u se n»　[ふうせん] #ふうせん
-«sûzi¦su-zi¦su u zi»　[すうじ] #すうじ
-«kôen¦ko-en¦ko u e n»　[こうえん] #こうえん
-«ôkami¦o-kami¦o o ka mi»　[おおかみ] #おおかみ
-«tôri¦to-ri¦to o ri»　[とおり] #とおり
-«ôsama¦o-sama¦o u sa ma»　[おうさま] #おうさま
-«rôka¦ro-ka¦ro u ka»　[ろうか] #ろうか
-«dôbutu¦do-butu¦do u bu tu»　[どうぶつ] #どうぶつ
-«yôhuku¦yo-huku¦yo u hu ku»　[ようふく] #ようふく
-«hôtai¦ho-tai¦ho u ta i»　[ほうたい] #ほうたい
-«yûgata¦yu-gata¦yu u ga ta»　[ゆうがた] #ゆうがた
-«kitte¦kitte¦ki t te»　[きって] #きって
-«rappa¦rappa¦ra p pa»　[らっぱ] #らっぱ
-«nikki¦nikki¦ni k ki»　[にっき] #にっき
-«sekken¦sekken¦se k ke n»　[せっけん] #せっけん
-«happa¦happa¦ha p pa»　[はっぱ] #はっぱ
-«sippo¦sippo¦si p po»　[しっぽ] #しっぽ
-«nekko¦nekko¦ne k ko»　[ねっこ] #ねっこ
-«kippu¦kippu¦ki p pu»　[きっぷ] #きっぷ
-«zassi¦zassi¦za s si»　[ざっし] #ざっし
-«rakko¦rakko¦ra k ko»　[らっこ] #らっこ
-«kappa¦kappa¦ka p pa»　[かっぱ] #かっぱ
-«hoppe¦hoppe¦ho p pe»　[ほっぺ] #ほっぺ
-«gakki¦gakki¦ga k ki»　[がっき] #がっき
-«syamozi¦syamozi¦sya mo zi»　[しゃもじ] #しゃもじ
-«tyairo¦tyairo¦tya i ro»　[ちゃいろ] #ちゃいろ
-«zyari¦zyari¦zya ri»　[じゃり] #じゃり
-«kyonen¦kyonen¦kyo ne n»　[きょねん] #きょねん
-«tyokin¦tyokin¦tyo ki n»　[ちょきん] #ちょきん
-«syako¦syako¦sya ko»　[しゃこ] #しゃこ
-«syurui¦syurui¦syu ru i»　[しゅるい] #しゅるい
-«ningyo¦ningyo¦ni n gyo»　[にんぎょ] #にんぎょ
-«osyare¦osyare¦o sya re»　[おしゃれ] #おしゃれ
-«kasyu¦kasyu¦ka syu»　[かしゅ] #かしゅ
-«gyaku¦gyaku¦gya ku»　[ぎゃく] #ぎゃく
-«syati¦syati¦sya ti»　[しゃち] #しゃち
-«zyama¦zyama¦zya ma»　[じゃま] #じゃま
-«syamisen¦syamisen¦sya mi se n»　[しゃみせん] #しゃみせん
-«kinzyo¦kinzyo¦ki n zyo»　[きんじょ] #きんじょ
-«kaisya¦kaisya¦ka i sya»　[かいしゃ] #かいしゃ
-«hyakuen¦hyakuen¦hya ku e n»　[ひゃくえん] #ひゃくえん
-«gyôza¦gyo-za¦gyo u za»　[ぎょうざ] #ぎょうざ
-«denkyû¦denkyu-¦de n kyu u»　[でんきゅう] #でんきゅう
-«syôyu¦syo-yu¦syo u yu»　[しょうゆ] #しょうゆ
-«hokkyoku¦hokkyoku¦ho k kyo ku»　[ほっきょく] #ほっきょく
-«kissaten¦kissaten¦ki s sa te n»　[きっさてん] #きっさてん
-«kokka¦kokka¦ko k ka»　[こっか] #こっか
-«sakka¦sakka¦sa k ka»　[さっか] #さっか
-«ippai¦ippai¦i p pa i»　[いっぱい] #いっぱい
-«syuppatu¦syuppatu¦syu p pa tu»　[しゅっぱつ] #しゅっぱつ
-«hakken¦hakken¦ha k ke n»　[はっけん] #はっけん
-«bikkuri¦bikkuri¦bi k ku ri»　[びっくり] #びっくり
-«makka¦makka¦ma k ka»　[まっか] #まっか
-«massiro¦massiro¦ma s si ro»　[まっしろ] #まっしろ
-«makkura¦makkura¦ma k ku ra»　[まっくら] #まっくら
-«kekkon¦kekkon¦ke k ko n»　[けっこん] #けっこん
-«rakkasei¦rakkasei¦ra k ka se i»　[らっかせい] #らっかせい
-«issyo¦issyo¦i s syo»　[いっしょ] #いっしょ
-«mikka¦mikka¦mi k ka»　[みっか] #みっか
+«ai¦ai¦a i¦ai»　[あい] #あい
+«ao¦ao¦a o¦ao»　[あお] #あお
+«ie¦ie¦i e¦ie»　[いえ] #いえ
+«ue¦ue¦u e¦ue»　[うえ] #うえ
+«oi¦oi¦o i¦oi»　[おい] #おい
+«ei¦ei¦e i¦ei»　[えい] #えい
+«aoi¦aoi¦a o i¦aoi»　[あおい] #あおい
+«kasa¦kasa¦ka sa¦kasa»　[かさ] #かさ
+«ike¦ike¦i ke¦ike»　[いけ] #いけ
+«asa¦asa¦a sa¦asa»　[あさ] #あさ
+«suika¦suika¦su i ka¦suika»　[すいか] #すいか
+«tako¦tako¦ta ko¦tako»　[たこ] #たこ
+«natu¦natu¦na tu¦natu»　[なつ] #なつ
+«neko¦neko¦ne ko¦neko»　[ねこ] #ねこ
+«inu¦inu¦i nu¦inu»　[いぬ] #いぬ
+«kitune¦kitune¦ki tu ne¦kitune»　[きつね] #きつね
+«sakana¦sakana¦sa ka na¦sakana»　[さかな] #さかな
+«kutu¦kutu¦ku tu¦kutu»　[くつ] #くつ
+«asi¦asi¦a si¦asi»　[あし] #あし
+«nasu¦nasu¦na su¦nasu»　[なす] #なす
+«tane¦tane¦ta ne¦tane»　[たね] #たね
+«soto¦soto¦so to¦soto»　[そと] #そと
+«kaki¦kaki¦ka ki¦kaki»　[かき] #かき
+«kao¦kao¦ka o¦kao»　[かお] #かお
+«seki¦seki¦se ki¦seki»　[せき] #せき
+«aki¦aki¦a ki¦aki»　[あき] #あき
+«ika¦ika¦i ka¦ika»　[いか] #いか
+«usi¦usi¦u si¦usi»　[うし] #うし
+«oni¦oni¦o ni¦oni»　[おに] #おに
+«kani¦kani¦ka ni¦kani»　[かに] #かに
+«kuti¦kuti¦ku ti¦kuti»　[くち] #くち
+«kosi¦kosi¦ko si¦kosi»　[こし] #こし
+«sake¦sake¦sa ke¦sake»　[さけ] #さけ
+«sika¦sika¦si ka¦sika»　[しか] #しか
+«susi¦susi¦su si¦susi»　[すし] #すし
+«senaka¦senaka¦se na ka¦senaka»　[せなか] #せなか
+«taki¦taki¦ta ki¦taki»　[たき] #たき
+«take¦take¦ta ke¦take»　[たけ] #たけ
+«tukue¦tukue¦tu ku e¦tukue»　[つくえ] #つくえ
+«tuno¦tuno¦tu no¦tuno»　[つの] #つの
+«tuna¦tuna¦tu na¦tuna»　[つな] #つな
+«naka¦naka¦na ka¦naka»　[なか] #なか
+«nasi¦nasi¦na si¦nasi»　[なし] #なし
+«niku¦niku¦ni ku¦niku»　[にく] #にく
+«nuno¦nuno¦nu no¦nuno»　[ぬの] #ぬの
+«noki¦noki¦no ki¦noki»　[のき] #のき
+«okasi¦okasi¦o ka si¦okasi»　[おかし] #おかし
+«onaka¦onaka¦o na ka¦onaka»　[おなか] #おなか
+«katana¦katana¦ka ta na¦katana»　[かたな] #かたな
+«kinoko¦kinoko¦ki no ko¦kinoko»　[きのこ] #きのこ
+«kusa¦kusa¦ku sa¦kusa»　[くさ] #くさ
+«kotatu¦kotatu¦ko ta tu¦kotatu»　[こたつ] #こたつ
+«eki¦eki¦e ki¦eki»　[えき] #えき
+«isu¦isu¦i su¦isu»　[いす] #いす
+«uti¦uti¦u ti¦uti»　[うち] #うち
+«oke¦oke¦o ke¦oke»　[おけ] #おけ
+«kiku¦kiku¦ki ku¦kiku»　[きく] #きく
+«kuki¦kuki¦ku ki¦kuki»　[くき] #くき
+«koi¦koi¦ko i¦koi»　[こい] #こい
+«suna¦suna¦su na¦suna»　[すな] #すな
+«taiko¦taiko¦ta i ko¦taiko»　[たいこ] #たいこ
+«tokei¦tokei¦to ke i¦tokei»　[とけい] #とけい
+«nisi¦nisi¦ni si¦nisi»　[にし] #にし
+«ito¦ito¦i to¦ito»　[いと] #いと
+«uta¦uta¦u ta¦uta»　[うた] #うた
+«okaki¦okaki¦o ka ki¦okaki»　[おかき] #おかき
+«sekai¦sekai¦se ka i¦sekai»　[せかい] #せかい
+«soko¦soko¦so ko¦soko»　[そこ] #そこ
+«tuki¦tuki¦tu ki¦tuki»　[つき] #つき
+«tetu¦tetu¦te tu¦tetu»　[てつ] #てつ
+«tosi¦tosi¦to si¦tosi»　[とし] #とし
+«nakama¦nakama¦na ka ma¦nakama»　[なかま] #なかま
+«atama¦atama¦a ta ma¦atama»　[あたま] #あたま
+«usagi¦usagi¦u sa gi¦usagi»　[うさぎ] #うさぎ
+«enogu¦enogu¦e no gu¦enogu»　[えのぐ] #えのぐ
+«omoti¦omoti¦o mo ti¦omoti»　[おもち] #おもち
+«kaeru¦kaeru¦ka e ru¦kaeru»　[かえる] #かえる
+«kirin¦kirin¦ki ri n¦kirinn»　[きりん] #きりん
+«kuzira¦kuzira¦ku zi ra¦kuzira»　[くじら] #くじら
+«kemusi¦kemusi¦ke mu si¦kemusi»　[けむし] #けむし
+«koinu¦koinu¦ko i nu¦koinu»　[こいぬ] #こいぬ
+«sakura¦sakura¦sa ku ra¦sakura»　[さくら] #さくら
+«siro¦siro¦si ro¦siro»　[しろ] #しろ
+«sumire¦sumire¦su mi re¦sumire»　[すみれ] #すみれ
+«semi¦semi¦se mi¦semi»　[せみ] #せみ
+«sora¦sora¦so ra¦sora»　[そら] #そら
+«tanuki¦tanuki¦ta nu ki¦tanuki»　[たぬき] #たぬき
+«tizu¦tizu¦ti zu¦tizu»　[ちず] #ちず
+«tubame¦tubame¦tu ba me¦tubame»　[つばめ] #つばめ
+«tegami¦tegami¦te ga mi¦tegami»　[てがみ] #てがみ
+«tori¦tori¦to ri¦tori»　[とり] #とり
+«nabe¦nabe¦na be¦nabe»　[なべ] #なべ
+«niwatori¦niwatori¦ni wa to ri¦niwatori»　[にわとり] #にわとり
+«nuigurumi¦nuigurumi¦nu i gu ru mi¦nuigurumi»　[ぬいぐるみ] #ぬいぐるみ
+«nezumi¦nezumi¦ne zu mi¦nezumi»　[ねずみ] #ねずみ
+«nori¦nori¦no ri¦nori»　[のり] #のり
+«hasami¦hasami¦ha sa mi¦hasami»　[はさみ] #はさみ
+«hiyoko¦hiyoko¦hi yo ko¦hiyoko»　[ひよこ] #ひよこ
+«hune¦hune¦hu ne¦hune»　[ふね] #ふね
+«hebi¦hebi¦he bi¦hebi»　[へび] #へび
+«hosi¦hosi¦ho si¦hosi»　[ほし] #ほし
+«mame¦mame¦ma me¦mame»　[まめ] #まめ
+«mikan¦mikan¦mi ka n¦mikann»　[みかん] #みかん
+«musi¦musi¦mu si¦musi»　[むし] #むし
+«megane¦megane¦me ga ne¦megane»　[めがね] #めがね
+«momo¦momo¦mo mo¦momo»　[もも] #もも
+«yama¦yama¦ya ma¦yama»　[やま] #やま
+«yuki¦yuki¦yu ki¦yuki»　[ゆき] #ゆき
+«yoru¦yoru¦yo ru¦yoru»　[よる] #よる
+«rakuda¦rakuda¦ra ku da¦rakuda»　[らくだ] #らくだ
+«risu¦risu¦ri su¦risu»　[りす] #りす
+«wani¦wani¦wa ni¦wani»　[わに] #わに
+«hana¦hana¦ha na¦hana»　[はな] #はな
+«himo¦himo¦hi mo¦himo»　[ひも] #ひも
+«hue¦hue¦hu e¦hue»　[ふえ] #ふえ
+«heya¦heya¦he ya¦heya»　[へや] #へや
+«hon¦hon¦ho n¦honn»　[ほん] #ほん
+«mado¦mado¦ma do¦mado»　[まど] #まど
+«mimi¦mimi¦mi mi¦mimi»　[みみ] #みみ
+«mune¦mune¦mu ne¦mune»　[むね] #むね
+«medaka¦medaka¦me da ka¦medaka»　[めだか] #めだか
+«mori¦mori¦mo ri¦mori»　[もり] #もり
+«yane¦yane¦ya ne¦yane»　[やね] #やね
+«yubi¦yubi¦yu bi¦yubi»　[ゆび] #ゆび
+«yoko¦yoko¦yo ko¦yoko»　[よこ] #よこ
+«ringo¦ringo¦ri n go¦ringo»　[りんご] #りんご
+«roba¦roba¦ro ba¦roba»　[ろば] #ろば
+«wanage¦wanage¦wa na ge¦wanage»　[わなげ] #わなげ
+«ame¦ame¦a me¦ame»　[あめ] #あめ
+«umi¦umi¦u mi¦umi»　[うみ] #うみ
+«ehon¦ehon¦e ho n¦ehonn»　[えほん] #えほん
+«kame¦kame¦ka me¦kame»　[かめ] #かめ
+«kuma¦kuma¦ku ma¦kuma»　[くま] #くま
+«kumo¦kumo¦ku mo¦kumo»　[くも] #くも
+«kuri¦kuri¦ku ri¦kuri»　[くり] #くり
+«koma¦koma¦ko ma¦koma»　[こま] #こま
+«saru¦saru¦sa ru¦saru»　[さる] #さる
+«sima¦sima¦si ma¦sima»　[しま] #しま
+«hasi¦hasi¦ha si¦hasi»　[はし] #はし
+«hati¦hati¦ha ti¦hati»　[はち] #はち
+«hito¦hito¦hi to¦hito»　[ひと] #ひと
+«huku¦huku¦hu ku¦huku»　[ふく] #ふく
+«heso¦heso¦he so¦heso»　[へそ] #へそ
+«hotaru¦hotaru¦ho ta ru¦hotaru»　[ほたる] #ほたる
+«makura¦makura¦ma ku ra¦makura»　[まくら] #まくら
+«miso¦miso¦mi so¦miso»　[みそ] #みそ
+«mukasi¦mukasi¦mu ka si¦mukasi»　[むかし] #むかし
+«moti¦moti¦mo ti¦moti»　[もち] #もち
+«yasai¦yasai¦ya sa i¦yasai»　[やさい] #やさい
+«yume¦yume¦yu me¦yume»　[ゆめ] #ゆめ
+«rika¦rika¦ri ka¦rika»　[りか] #りか
+«rekisi¦rekisi¦re ki si¦rekisi»　[れきし] #れきし
+«wata¦wata¦wa ta¦wata»　[わた] #わた
+«karasu¦karasu¦ka ra su¦karasu»　[からす] #からす
+«inosisi¦inosisi¦i no si si¦inosisi»　[いのしし] #いのしし
+«hanabi¦hanabi¦ha na bi¦hanabi»　[はなび] #はなび
+«hotate¦hotate¦ho ta te¦hotate»　[ほたて] #ほたて
+«minato¦minato¦mi na to¦minato»　[みなと] #みなと
+«saihu¦saihu¦sa i hu¦saihu»　[さいふ] #さいふ
+«tamanegi¦tamanegi¦ta ma ne gi¦tamanegi»　[たまねぎ] #たまねぎ
+«ninzin¦ninzin¦ni n zi n¦ninzinn»　[にんじん] #にんじん
+«renkon¦renkon¦re n ko n¦renkonn»　[れんこん] #れんこん
+«karate¦karate¦ka ra te¦karate»　[からて] #からて
+«temari¦temari¦te ma ri¦temari»　[てまり] #てまり
+«ami¦ami¦a mi¦ami»　[あみ] #あみ
+«ine¦ine¦i ne¦ine»　[いね] #いね
+«ohuro¦ohuro¦o hu ro¦ohuro»　[おふろ] #おふろ
+«kami¦kami¦ka mi¦kami»　[かみ] #かみ
+«kuwa¦kuwa¦ku wa¦kuwa»　[くわ] #くわ
+«sara¦sara¦sa ra¦sara»　[さら] #さら
+«gakkô¦gakko-¦ga k ko u¦gakkou»　[がっこう] #がっこう
+«geta¦geta¦ge ta¦geta»　[げた] #げた
+«goma¦goma¦go ma¦goma»　[ごま] #ごま
+«zaru¦zaru¦za ru¦zaru»　[ざる] #ざる
+«zitensya¦zitensya¦zi te n sya¦zitensya»　[じてんしゃ] #じてんしゃ
+«zukan¦zukan¦zu ka n¦zukann»　[ずかん] #ずかん
+«zenmai¦zenmai¦ze n ma i¦zenmai»　[ぜんまい] #ぜんまい
+«zô¦zo-¦zo u¦zou»　[ぞう] #ぞう
+«dango¦dango¦da n go¦dango»　[だんご] #だんご
+«denwa¦denwa¦de n wa¦denwa»　[でんわ] #でんわ
+«donguri¦donguri¦do n gu ri¦donguri»　[どんぐり] #どんぐり
+«batta¦batta¦ba t ta¦batta»　[ばった] #ばった
+«bin¦bin¦bi n¦binn»　[びん] #びん
+«buta¦buta¦bu ta¦buta»　[ぶた] #ぶた
+«bentô¦bento-¦be n to u¦bentou»　[べんとう] #べんとう
+«bôsi¦bo-si¦bo u si¦bousi»　[ぼうし] #ぼうし
+«pengin¦pengin¦pe n gi n¦penginn»　[ぺんぎん] #ぺんぎん
+«kagi¦kagi¦ka gi¦kagi»　[かぎ] #かぎ
+«hiza¦hiza¦hi za¦hiza»　[ひざ] #ひざ
+«kaze¦kaze¦ka ze¦kaze»　[かぜ] #かぜ
+«gohan¦gohan¦go ha n¦gohann»　[ごはん] #ごはん
+«kaba¦kaba¦ka ba¦kaba»　[かば] #かば
+«enpitu¦enpitu¦e n pi tu¦enpitu»　[えんぴつ] #えんぴつ
+«tenpura¦tenpura¦te n pu ra¦tenpura»　[てんぷら] #てんぷら
+«ude¦ude¦u de¦ude»　[うで] #うで
+«odeko¦odeko¦o de ko¦odeko»　[おでこ] #おでこ
+«kagami¦kagami¦ka ga mi¦kagami»　[かがみ] #かがみ
+«budô¦budo-¦bu do u¦budou»　[ぶどう] #ぶどう
+«donburi¦donburi¦do n bu ri¦donburi»　[どんぶり] #どんぶり
+«kaban¦kaban¦ka ba n¦kabann»　[かばん] #かばん
+«kaidan¦kaidan¦ka i da n¦kaidann»　[かいだん] #かいだん
+«gake¦gake¦ga ke¦gake»　[がけ] #がけ
+«ginnan¦ginnan¦gi n na n¦ginnnann»　[ぎんなん] #ぎんなん
+«suzume¦suzume¦su zu me¦suzume»　[すずめ] #すずめ
+«zubon¦zubon¦zu bo n¦zubonn»　[ずぼん] #ずぼん
+«daruma¦daruma¦da ru ma¦daruma»　[だるま] #だるま
+«deguti¦deguti¦de gu ti¦deguti»　[でぐち] #でぐち
+«dôgu¦do-gu¦do u gu¦dougu»　[どうぐ] #どうぐ
+«nagagutu¦nagagutu¦na ga gu tu¦nagagutu»　[ながぐつ] #ながぐつ
+«mikazuki¦mikazuki¦mi ka zu ki¦mikaduki»　[みかづき] #みかづき
+«kyabetu¦kyabetu¦kya be tu¦kyabetu»　[きゃべつ] #きゃべつ
+«kyûri¦kyu-ri¦kyu u ri¦kyuuri»　[きゅうり] #きゅうり
+«kyôryû¦kyo-ryu-¦kyo u ryu u¦kyouryuu»　[きょうりゅう] #きょうりゅう
+«syasin¦syasin¦sya si n¦syasinn»　[しゃしん] #しゃしん
+«syukudai¦syukudai¦syu ku da i¦syukudai»　[しゅくだい] #しゅくだい
+«tyawan¦tyawan¦tya wa n¦tyawann»　[ちゃわん] #ちゃわん
+«tyôtyo¦tyo-tyo¦tyo u tyo¦tyoutyo»　[ちょうちょ] #ちょうちょ
+«hyaku¦hyaku¦hya ku¦hyaku»　[ひゃく] #ひゃく
+«ryû¦ryu-¦ryu u¦ryuu»　[りゅう] #りゅう
+«ryokan¦ryokan¦ryo ka n¦ryokann»　[りょかん] #りょかん
+«gyûnyû¦gyu-nyu-¦gyu u nyu u¦gyuunyuu»　[ぎゅうにゅう] #ぎゅうにゅう
+«zyanken¦zyanken¦zya n ke n¦zyankenn»　[じゃんけん] #じゃんけん
+«zyunban¦zyunban¦zyu n ba n¦zyunbann»　[じゅんばん] #じゅんばん
+«zyôro¦zyo-ro¦zyo u ro¦zyouro»　[じょうろ] #じょうろ
+«byôin¦byo-in¦byo u i n¦byouinn»　[びょういん] #びょういん
+«kingyo¦kingyo¦ki n gyo¦kingyo»　[きんぎょ] #きんぎょ
+«omotya¦omotya¦o mo tya¦omotya»　[おもちゃ] #おもちゃ
+«isya¦isya¦i sya¦isya»　[いしゃ] #いしゃ
+«densya¦densya¦de n sya¦densya»　[でんしゃ] #でんしゃ
+«ninzya¦ninzya¦ni n zya¦ninzya»　[にんじゃ] #にんじゃ
+«kyori¦kyori¦kyo ri¦kyori»　[きょり] #きょり
+«tyûsya¦tyu-sya¦tyu u sya¦tyuusya»　[ちゅうしゃ] #ちゅうしゃ
+«syokuzi¦syokuzi¦syo ku zi¦syokuzi»　[しょくじ] #しょくじ
+«otya¦otya¦o tya¦otya»　[おちゃ] #おちゃ
+«zyagaimo¦zyagaimo¦zya ga i mo¦zyagaimo»　[じゃがいも] #じゃがいも
+«kyaku¦kyaku¦kya ku¦kyaku»　[きゃく] #きゃく
+«sansyo¦sansyo¦sa n syo¦sansyo»　[さんしょ] #さんしょ
+«syumi¦syumi¦syu mi¦syumi»　[しゅみ] #しゅみ
+«ryôri¦ryo-ri¦ryo u ri¦ryouri»　[りょうり] #りょうり
+«hyô¦hyo-¦hyo u¦hyou»　[ひょう] #ひょう
+«ten'in¦ten in¦te n i n¦tenninn»　[てんいん] #てんいん
+«hon'ya¦hon ya¦ho n ya¦honnya»　[ほんや] #ほんや
+«kin'en¦kin en¦ki n e n¦kinnenn»　[きんえん] #きんえん
+«gen'in¦gen in¦ge n i n¦genninn»　[げんいん] #げんいん
+«man'in¦man in¦ma n i n¦manninn»　[まんいん] #まんいん
+«kon'ya¦kon ya¦ko n ya¦konnya»　[こんや] #こんや
+«zen'in¦zen in¦ze n i n¦zenninn»　[ぜんいん] #ぜんいん
+«sin'yû¦sin yu-¦si n yu u¦sinnyuu»　[しんゆう] #しんゆう
+«kin'yôbi¦kin yo-bi¦ki n yo u bi¦kinnyoubi»　[きんようび] #きんようび
+«okâsan¦oka-san¦o ka a sa n¦okaasann»　[おかあさん] #おかあさん
+«otôsan¦oto-san¦o to u sa n¦otousann»　[おとうさん] #おとうさん
+«onîsan¦oni-san¦o ni i sa n¦oniisann»　[おにいさん] #おにいさん
+«onêsan¦one-san¦o ne e sa n¦oneesann»　[おねえさん] #おねえさん
+«kôri¦ko-ri¦ko o ri¦koori»　[こおり] #こおり
+«kûki¦ku-ki¦ku u ki¦kuuki»　[くうき] #くうき
+«hikôki¦hiko-ki¦hi ko u ki¦hikouki»　[ひこうき] #ひこうき
+«yûki¦yu-ki¦yu u ki¦yuuki»　[ゆうき] #ゆうき
+«kinô¦kino-¦ki no u¦kinou»　[きのう] #きのう
+«hôki¦ho-ki¦ho u ki¦houki»　[ほうき] #ほうき
+«tôhu¦to-hu¦to u hu¦touhu»　[とうふ] #とうふ
+«hûsen¦hu-sen¦hu u se n¦huusenn»　[ふうせん] #ふうせん
+«sûzi¦su-zi¦su u zi¦suuzi»　[すうじ] #すうじ
+«kôen¦ko-en¦ko u e n¦kouenn»　[こうえん] #こうえん
+«ôkami¦o-kami¦o o ka mi¦ookami»　[おおかみ] #おおかみ
+«tôri¦to-ri¦to o ri¦toori»　[とおり] #とおり
+«ôsama¦o-sama¦o u sa ma¦ousama»　[おうさま] #おうさま
+«rôka¦ro-ka¦ro u ka¦rouka»　[ろうか] #ろうか
+«dôbutu¦do-butu¦do u bu tu¦doubutu»　[どうぶつ] #どうぶつ
+«yôhuku¦yo-huku¦yo u hu ku¦youhuku»　[ようふく] #ようふく
+«hôtai¦ho-tai¦ho u ta i¦houtai»　[ほうたい] #ほうたい
+«yûgata¦yu-gata¦yu u ga ta¦yuugata»　[ゆうがた] #ゆうがた
+«kitte¦kitte¦ki t te¦kitte»　[きって] #きって
+«rappa¦rappa¦ra p pa¦rappa»　[らっぱ] #らっぱ
+«nikki¦nikki¦ni k ki¦nikki»　[にっき] #にっき
+«sekken¦sekken¦se k ke n¦sekkenn»　[せっけん] #せっけん
+«happa¦happa¦ha p pa¦happa»　[はっぱ] #はっぱ
+«sippo¦sippo¦si p po¦sippo»　[しっぽ] #しっぽ
+«nekko¦nekko¦ne k ko¦nekko»　[ねっこ] #ねっこ
+«kippu¦kippu¦ki p pu¦kippu»　[きっぷ] #きっぷ
+«zassi¦zassi¦za s si¦zassi»　[ざっし] #ざっし
+«rakko¦rakko¦ra k ko¦rakko»　[らっこ] #らっこ
+«kappa¦kappa¦ka p pa¦kappa»　[かっぱ] #かっぱ
+«hoppe¦hoppe¦ho p pe¦hoppe»　[ほっぺ] #ほっぺ
+«gakki¦gakki¦ga k ki¦gakki»　[がっき] #がっき
+«syamozi¦syamozi¦sya mo zi¦syamozi»　[しゃもじ] #しゃもじ
+«tyairo¦tyairo¦tya i ro¦tyairo»　[ちゃいろ] #ちゃいろ
+«zyari¦zyari¦zya ri¦zyari»　[じゃり] #じゃり
+«kyonen¦kyonen¦kyo ne n¦kyonenn»　[きょねん] #きょねん
+«tyokin¦tyokin¦tyo ki n¦tyokinn»　[ちょきん] #ちょきん
+«syako¦syako¦sya ko¦syako»　[しゃこ] #しゃこ
+«syurui¦syurui¦syu ru i¦syurui»　[しゅるい] #しゅるい
+«ningyo¦ningyo¦ni n gyo¦ningyo»　[にんぎょ] #にんぎょ
+«osyare¦osyare¦o sya re¦osyare»　[おしゃれ] #おしゃれ
+«kasyu¦kasyu¦ka syu¦kasyu»　[かしゅ] #かしゅ
+«gyaku¦gyaku¦gya ku¦gyaku»　[ぎゃく] #ぎゃく
+«syati¦syati¦sya ti¦syati»　[しゃち] #しゃち
+«zyama¦zyama¦zya ma¦zyama»　[じゃま] #じゃま
+«syamisen¦syamisen¦sya mi se n¦syamisenn»　[しゃみせん] #しゃみせん
+«kinzyo¦kinzyo¦ki n zyo¦kinzyo»　[きんじょ] #きんじょ
+«kaisya¦kaisya¦ka i sya¦kaisya»　[かいしゃ] #かいしゃ
+«hyakuen¦hyakuen¦hya ku e n¦hyakuenn»　[ひゃくえん] #ひゃくえん
+«gyôza¦gyo-za¦gyo u za¦gyouza»　[ぎょうざ] #ぎょうざ
+«denkyû¦denkyu-¦de n kyu u¦denkyuu»　[でんきゅう] #でんきゅう
+«syôyu¦syo-yu¦syo u yu¦syouyu»　[しょうゆ] #しょうゆ
+«hokkyoku¦hokkyoku¦ho k kyo ku¦hokkyoku»　[ほっきょく] #ほっきょく
+«kissaten¦kissaten¦ki s sa te n¦kissatenn»　[きっさてん] #きっさてん
+«kokka¦kokka¦ko k ka¦kokka»　[こっか] #こっか
+«sakka¦sakka¦sa k ka¦sakka»　[さっか] #さっか
+«ippai¦ippai¦i p pa i¦ippai»　[いっぱい] #いっぱい
+«syuppatu¦syuppatu¦syu p pa tu¦syuppatu»　[しゅっぱつ] #しゅっぱつ
+«hakken¦hakken¦ha k ke n¦hakkenn»　[はっけん] #はっけん
+«bikkuri¦bikkuri¦bi k ku ri¦bikkuri»　[びっくり] #びっくり
+«makka¦makka¦ma k ka¦makka»　[まっか] #まっか
+«massiro¦massiro¦ma s si ro¦massiro»　[まっしろ] #まっしろ
+«makkura¦makkura¦ma k ku ra¦makkura»　[まっくら] #まっくら
+«kekkon¦kekkon¦ke k ko n¦kekkonn»　[けっこん] #けっこん
+«rakkasei¦rakkasei¦ra k ka se i¦rakkasei»　[らっかせい] #らっかせい
+«issyo¦issyo¦i s syo¦issyo»　[いっしょ] #いっしょ
+«mikka¦mikka¦mi k ka¦mikka»　[みっか] #みっか
 == ローマ字で 書く | つぎの ことばを ローマ字で 書きましょう。 | 4 | cols=2
-あい　[=«ai¦ai¦a i»] #あい
-あお　[=«ao¦ao¦a o»] #あお
-いえ　[=«ie¦ie¦i e»] #いえ
-うえ　[=«ue¦ue¦u e»] #うえ
-おい　[=«oi¦oi¦o i»] #おい
-えい　[=«ei¦ei¦e i»] #えい
-あおい　[=«aoi¦aoi¦a o i»] #あおい
-かさ　[=«kasa¦kasa¦ka sa»] #かさ
-いけ　[=«ike¦ike¦i ke»] #いけ
-あさ　[=«asa¦asa¦a sa»] #あさ
-すいか　[=«suika¦suika¦su i ka»] #すいか
-たこ　[=«tako¦tako¦ta ko»] #たこ
-なつ　[=«natu¦natu¦na tu»] #なつ
-ねこ　[=«neko¦neko¦ne ko»] #ねこ
-いぬ　[=«inu¦inu¦i nu»] #いぬ
-きつね　[=«kitune¦kitune¦ki tu ne»] #きつね
-さかな　[=«sakana¦sakana¦sa ka na»] #さかな
-くつ　[=«kutu¦kutu¦ku tu»] #くつ
-あし　[=«asi¦asi¦a si»] #あし
-なす　[=«nasu¦nasu¦na su»] #なす
-たね　[=«tane¦tane¦ta ne»] #たね
-そと　[=«soto¦soto¦so to»] #そと
-かき　[=«kaki¦kaki¦ka ki»] #かき
-かお　[=«kao¦kao¦ka o»] #かお
-せき　[=«seki¦seki¦se ki»] #せき
-あき　[=«aki¦aki¦a ki»] #あき
-いか　[=«ika¦ika¦i ka»] #いか
-うし　[=«usi¦usi¦u si»] #うし
-おに　[=«oni¦oni¦o ni»] #おに
-かに　[=«kani¦kani¦ka ni»] #かに
-くち　[=«kuti¦kuti¦ku ti»] #くち
-こし　[=«kosi¦kosi¦ko si»] #こし
-さけ　[=«sake¦sake¦sa ke»] #さけ
-しか　[=«sika¦sika¦si ka»] #しか
-すし　[=«susi¦susi¦su si»] #すし
-せなか　[=«senaka¦senaka¦se na ka»] #せなか
-たき　[=«taki¦taki¦ta ki»] #たき
-たけ　[=«take¦take¦ta ke»] #たけ
-つくえ　[=«tukue¦tukue¦tu ku e»] #つくえ
-つの　[=«tuno¦tuno¦tu no»] #つの
-つな　[=«tuna¦tuna¦tu na»] #つな
-なか　[=«naka¦naka¦na ka»] #なか
-なし　[=«nasi¦nasi¦na si»] #なし
-にく　[=«niku¦niku¦ni ku»] #にく
-ぬの　[=«nuno¦nuno¦nu no»] #ぬの
-のき　[=«noki¦noki¦no ki»] #のき
-おかし　[=«okasi¦okasi¦o ka si»] #おかし
-おなか　[=«onaka¦onaka¦o na ka»] #おなか
-かたな　[=«katana¦katana¦ka ta na»] #かたな
-きのこ　[=«kinoko¦kinoko¦ki no ko»] #きのこ
-くさ　[=«kusa¦kusa¦ku sa»] #くさ
-こたつ　[=«kotatu¦kotatu¦ko ta tu»] #こたつ
-えき　[=«eki¦eki¦e ki»] #えき
-いす　[=«isu¦isu¦i su»] #いす
-うち　[=«uti¦uti¦u ti»] #うち
-おけ　[=«oke¦oke¦o ke»] #おけ
-きく　[=«kiku¦kiku¦ki ku»] #きく
-くき　[=«kuki¦kuki¦ku ki»] #くき
-こい　[=«koi¦koi¦ko i»] #こい
-すな　[=«suna¦suna¦su na»] #すな
-たいこ　[=«taiko¦taiko¦ta i ko»] #たいこ
-とけい　[=«tokei¦tokei¦to ke i»] #とけい
-にし　[=«nisi¦nisi¦ni si»] #にし
-いと　[=«ito¦ito¦i to»] #いと
-うた　[=«uta¦uta¦u ta»] #うた
-おかき　[=«okaki¦okaki¦o ka ki»] #おかき
-せかい　[=«sekai¦sekai¦se ka i»] #せかい
-そこ　[=«soko¦soko¦so ko»] #そこ
-つき　[=«tuki¦tuki¦tu ki»] #つき
-てつ　[=«tetu¦tetu¦te tu»] #てつ
-とし　[=«tosi¦tosi¦to si»] #とし
-なかま　[=«nakama¦nakama¦na ka ma»] #なかま
-あたま　[=«atama¦atama¦a ta ma»] #あたま
-うさぎ　[=«usagi¦usagi¦u sa gi»] #うさぎ
-えのぐ　[=«enogu¦enogu¦e no gu»] #えのぐ
-おもち　[=«omoti¦omoti¦o mo ti»] #おもち
-かえる　[=«kaeru¦kaeru¦ka e ru»] #かえる
-きりん　[=«kirin¦kirin¦ki ri n»] #きりん
-くじら　[=«kuzira¦kuzira¦ku zi ra»] #くじら
-けむし　[=«kemusi¦kemusi¦ke mu si»] #けむし
-こいぬ　[=«koinu¦koinu¦ko i nu»] #こいぬ
-さくら　[=«sakura¦sakura¦sa ku ra»] #さくら
-しろ　[=«siro¦siro¦si ro»] #しろ
-すみれ　[=«sumire¦sumire¦su mi re»] #すみれ
-せみ　[=«semi¦semi¦se mi»] #せみ
-そら　[=«sora¦sora¦so ra»] #そら
-たぬき　[=«tanuki¦tanuki¦ta nu ki»] #たぬき
-ちず　[=«tizu¦tizu¦ti zu»] #ちず
-つばめ　[=«tubame¦tubame¦tu ba me»] #つばめ
-てがみ　[=«tegami¦tegami¦te ga mi»] #てがみ
-とり　[=«tori¦tori¦to ri»] #とり
-なべ　[=«nabe¦nabe¦na be»] #なべ
-ねずみ　[=«nezumi¦nezumi¦ne zu mi»] #ねずみ
-のり　[=«nori¦nori¦no ri»] #のり
-はさみ　[=«hasami¦hasami¦ha sa mi»] #はさみ
-ひよこ　[=«hiyoko¦hiyoko¦hi yo ko»] #ひよこ
-ふね　[=«hune¦hune¦hu ne»] #ふね
-へび　[=«hebi¦hebi¦he bi»] #へび
-ほし　[=«hosi¦hosi¦ho si»] #ほし
-まめ　[=«mame¦mame¦ma me»] #まめ
-みかん　[=«mikan¦mikan¦mi ka n»] #みかん
-むし　[=«musi¦musi¦mu si»] #むし
-めがね　[=«megane¦megane¦me ga ne»] #めがね
-もも　[=«momo¦momo¦mo mo»] #もも
-やま　[=«yama¦yama¦ya ma»] #やま
-ゆき　[=«yuki¦yuki¦yu ki»] #ゆき
-よる　[=«yoru¦yoru¦yo ru»] #よる
-らくだ　[=«rakuda¦rakuda¦ra ku da»] #らくだ
-りす　[=«risu¦risu¦ri su»] #りす
-わに　[=«wani¦wani¦wa ni»] #わに
-はな　[=«hana¦hana¦ha na»] #はな
-ひも　[=«himo¦himo¦hi mo»] #ひも
-ふえ　[=«hue¦hue¦hu e»] #ふえ
-へや　[=«heya¦heya¦he ya»] #へや
-ほん　[=«hon¦hon¦ho n»] #ほん
-まど　[=«mado¦mado¦ma do»] #まど
-みみ　[=«mimi¦mimi¦mi mi»] #みみ
-むね　[=«mune¦mune¦mu ne»] #むね
-めだか　[=«medaka¦medaka¦me da ka»] #めだか
-もり　[=«mori¦mori¦mo ri»] #もり
-やね　[=«yane¦yane¦ya ne»] #やね
-ゆび　[=«yubi¦yubi¦yu bi»] #ゆび
-よこ　[=«yoko¦yoko¦yo ko»] #よこ
-りんご　[=«ringo¦ringo¦ri n go»] #りんご
-ろば　[=«roba¦roba¦ro ba»] #ろば
-わなげ　[=«wanage¦wanage¦wa na ge»] #わなげ
-あめ　[=«ame¦ame¦a me»] #あめ
-うみ　[=«umi¦umi¦u mi»] #うみ
-えほん　[=«ehon¦ehon¦e ho n»] #えほん
-かめ　[=«kame¦kame¦ka me»] #かめ
-くま　[=«kuma¦kuma¦ku ma»] #くま
-くも　[=«kumo¦kumo¦ku mo»] #くも
-くり　[=«kuri¦kuri¦ku ri»] #くり
-こま　[=«koma¦koma¦ko ma»] #こま
-さる　[=«saru¦saru¦sa ru»] #さる
-しま　[=«sima¦sima¦si ma»] #しま
-はし　[=«hasi¦hasi¦ha si»] #はし
-はち　[=«hati¦hati¦ha ti»] #はち
-ひと　[=«hito¦hito¦hi to»] #ひと
-ふく　[=«huku¦huku¦hu ku»] #ふく
-へそ　[=«heso¦heso¦he so»] #へそ
-ほたる　[=«hotaru¦hotaru¦ho ta ru»] #ほたる
-まくら　[=«makura¦makura¦ma ku ra»] #まくら
-みそ　[=«miso¦miso¦mi so»] #みそ
-むかし　[=«mukasi¦mukasi¦mu ka si»] #むかし
-もち　[=«moti¦moti¦mo ti»] #もち
-やさい　[=«yasai¦yasai¦ya sa i»] #やさい
-ゆめ　[=«yume¦yume¦yu me»] #ゆめ
-りか　[=«rika¦rika¦ri ka»] #りか
-れきし　[=«rekisi¦rekisi¦re ki si»] #れきし
-わた　[=«wata¦wata¦wa ta»] #わた
-からす　[=«karasu¦karasu¦ka ra su»] #からす
-いのしし　[=«inosisi¦inosisi¦i no si si»] #いのしし
-はなび　[=«hanabi¦hanabi¦ha na bi»] #はなび
-ほたて　[=«hotate¦hotate¦ho ta te»] #ほたて
-みなと　[=«minato¦minato¦mi na to»] #みなと
-さいふ　[=«saihu¦saihu¦sa i hu»] #さいふ
-にんじん　[=«ninzin¦ninzin¦ni n zi n»] #にんじん
-れんこん　[=«renkon¦renkon¦re n ko n»] #れんこん
-からて　[=«karate¦karate¦ka ra te»] #からて
-てまり　[=«temari¦temari¦te ma ri»] #てまり
-あみ　[=«ami¦ami¦a mi»] #あみ
-いね　[=«ine¦ine¦i ne»] #いね
-おふろ　[=«ohuro¦ohuro¦o hu ro»] #おふろ
-かみ　[=«kami¦kami¦ka mi»] #かみ
-くわ　[=«kuwa¦kuwa¦ku wa»] #くわ
-さら　[=«sara¦sara¦sa ra»] #さら
-がっこう　[=«gakkô¦gakko-¦ga k ko u»] #がっこう
-げた　[=«geta¦geta¦ge ta»] #げた
-ごま　[=«goma¦goma¦go ma»] #ごま
-ざる　[=«zaru¦zaru¦za ru»] #ざる
-ずかん　[=«zukan¦zukan¦zu ka n»] #ずかん
-ぜんまい　[=«zenmai¦zenmai¦ze n ma i»] #ぜんまい
-ぞう　[=«zô¦zo-¦zo u»] #ぞう
-だんご　[=«dango¦dango¦da n go»] #だんご
-でんわ　[=«denwa¦denwa¦de n wa»] #でんわ
-どんぐり　[=«donguri¦donguri¦do n gu ri»] #どんぐり
-ばった　[=«batta¦batta¦ba t ta»] #ばった
-びん　[=«bin¦bin¦bi n»] #びん
-ぶた　[=«buta¦buta¦bu ta»] #ぶた
-べんとう　[=«bentô¦bento-¦be n to u»] #べんとう
-ぼうし　[=«bôsi¦bo-si¦bo u si»] #ぼうし
-ぺんぎん　[=«pengin¦pengin¦pe n gi n»] #ぺんぎん
-かぎ　[=«kagi¦kagi¦ka gi»] #かぎ
-ひざ　[=«hiza¦hiza¦hi za»] #ひざ
-かぜ　[=«kaze¦kaze¦ka ze»] #かぜ
-ごはん　[=«gohan¦gohan¦go ha n»] #ごはん
-かば　[=«kaba¦kaba¦ka ba»] #かば
-えんぴつ　[=«enpitu¦enpitu¦e n pi tu»] #えんぴつ
-てんぷら　[=«tenpura¦tenpura¦te n pu ra»] #てんぷら
-うで　[=«ude¦ude¦u de»] #うで
-おでこ　[=«odeko¦odeko¦o de ko»] #おでこ
-かがみ　[=«kagami¦kagami¦ka ga mi»] #かがみ
-ぶどう　[=«budô¦budo-¦bu do u»] #ぶどう
-どんぶり　[=«donburi¦donburi¦do n bu ri»] #どんぶり
-かばん　[=«kaban¦kaban¦ka ba n»] #かばん
-かいだん　[=«kaidan¦kaidan¦ka i da n»] #かいだん
-がけ　[=«gake¦gake¦ga ke»] #がけ
-ぎんなん　[=«ginnan¦ginnan¦gi n na n»] #ぎんなん
-すずめ　[=«suzume¦suzume¦su zu me»] #すずめ
-ずぼん　[=«zubon¦zubon¦zu bo n»] #ずぼん
-だるま　[=«daruma¦daruma¦da ru ma»] #だるま
-でぐち　[=«deguti¦deguti¦de gu ti»] #でぐち
-どうぐ　[=«dôgu¦do-gu¦do u gu»] #どうぐ
-きゃべつ　[=«kyabetu¦kyabetu¦kya be tu»] #きゃべつ
-きゅうり　[=«kyûri¦kyu-ri¦kyu u ri»] #きゅうり
-しゃしん　[=«syasin¦syasin¦sya si n»] #しゃしん
-ちゃわん　[=«tyawan¦tyawan¦tya wa n»] #ちゃわん
-ちょうちょ　[=«tyôtyo¦tyo-tyo¦tyo u tyo»] #ちょうちょ
-ひゃく　[=«hyaku¦hyaku¦hya ku»] #ひゃく
-りゅう　[=«ryû¦ryu-¦ryu u»] #りゅう
-りょかん　[=«ryokan¦ryokan¦ryo ka n»] #りょかん
-じゃんけん　[=«zyanken¦zyanken¦zya n ke n»] #じゃんけん
-じゅんばん　[=«zyunban¦zyunban¦zyu n ba n»] #じゅんばん
-じょうろ　[=«zyôro¦zyo-ro¦zyo u ro»] #じょうろ
-びょういん　[=«byôin¦byo-in¦byo u i n»] #びょういん
-きんぎょ　[=«kingyo¦kingyo¦ki n gyo»] #きんぎょ
-おもちゃ　[=«omotya¦omotya¦o mo tya»] #おもちゃ
-いしゃ　[=«isya¦isya¦i sya»] #いしゃ
-でんしゃ　[=«densya¦densya¦de n sya»] #でんしゃ
-にんじゃ　[=«ninzya¦ninzya¦ni n zya»] #にんじゃ
-きょり　[=«kyori¦kyori¦kyo ri»] #きょり
-ちゅうしゃ　[=«tyûsya¦tyu-sya¦tyu u sya»] #ちゅうしゃ
-しょくじ　[=«syokuzi¦syokuzi¦syo ku zi»] #しょくじ
-おちゃ　[=«otya¦otya¦o tya»] #おちゃ
-きゃく　[=«kyaku¦kyaku¦kya ku»] #きゃく
-さんしょ　[=«sansyo¦sansyo¦sa n syo»] #さんしょ
-しゅみ　[=«syumi¦syumi¦syu mi»] #しゅみ
-りょうり　[=«ryôri¦ryo-ri¦ryo u ri»] #りょうり
-ひょう　[=«hyô¦hyo-¦hyo u»] #ひょう
-てんいん　[=«ten'in¦ten in¦te n i n»] #てんいん
-ほんや　[=«hon'ya¦hon ya¦ho n ya»] #ほんや
-きんえん　[=«kin'en¦kin en¦ki n e n»] #きんえん
-げんいん　[=«gen'in¦gen in¦ge n i n»] #げんいん
-まんいん　[=«man'in¦man in¦ma n i n»] #まんいん
-こんや　[=«kon'ya¦kon ya¦ko n ya»] #こんや
-ぜんいん　[=«zen'in¦zen in¦ze n i n»] #ぜんいん
-しんゆう　[=«sin'yû¦sin yu-¦si n yu u»] #しんゆう
-こおり　[=«kôri¦ko-ri¦ko o ri»] #こおり
-くうき　[=«kûki¦ku-ki¦ku u ki»] #くうき
-ひこうき　[=«hikôki¦hiko-ki¦hi ko u ki»] #ひこうき
-ゆうき　[=«yûki¦yu-ki¦yu u ki»] #ゆうき
-きのう　[=«kinô¦kino-¦ki no u»] #きのう
-ほうき　[=«hôki¦ho-ki¦ho u ki»] #ほうき
-とうふ　[=«tôhu¦to-hu¦to u hu»] #とうふ
-ふうせん　[=«hûsen¦hu-sen¦hu u se n»] #ふうせん
-すうじ　[=«sûzi¦su-zi¦su u zi»] #すうじ
-こうえん　[=«kôen¦ko-en¦ko u e n»] #こうえん
-おおかみ　[=«ôkami¦o-kami¦o o ka mi»] #おおかみ
-とおり　[=«tôri¦to-ri¦to o ri»] #とおり
-おうさま　[=«ôsama¦o-sama¦o u sa ma»] #おうさま
-ろうか　[=«rôka¦ro-ka¦ro u ka»] #ろうか
-どうぶつ　[=«dôbutu¦do-butu¦do u bu tu»] #どうぶつ
-ようふく　[=«yôhuku¦yo-huku¦yo u hu ku»] #ようふく
-ほうたい　[=«hôtai¦ho-tai¦ho u ta i»] #ほうたい
-ゆうがた　[=«yûgata¦yu-gata¦yu u ga ta»] #ゆうがた
-きって　[=«kitte¦kitte¦ki t te»] #きって
-らっぱ　[=«rappa¦rappa¦ra p pa»] #らっぱ
-にっき　[=«nikki¦nikki¦ni k ki»] #にっき
-せっけん　[=«sekken¦sekken¦se k ke n»] #せっけん
-はっぱ　[=«happa¦happa¦ha p pa»] #はっぱ
-しっぽ　[=«sippo¦sippo¦si p po»] #しっぽ
-ねっこ　[=«nekko¦nekko¦ne k ko»] #ねっこ
-きっぷ　[=«kippu¦kippu¦ki p pu»] #きっぷ
-ざっし　[=«zassi¦zassi¦za s si»] #ざっし
-らっこ　[=«rakko¦rakko¦ra k ko»] #らっこ
-かっぱ　[=«kappa¦kappa¦ka p pa»] #かっぱ
-ほっぺ　[=«hoppe¦hoppe¦ho p pe»] #ほっぺ
-がっき　[=«gakki¦gakki¦ga k ki»] #がっき
-しゃもじ　[=«syamozi¦syamozi¦sya mo zi»] #しゃもじ
-ちゃいろ　[=«tyairo¦tyairo¦tya i ro»] #ちゃいろ
-じゃり　[=«zyari¦zyari¦zya ri»] #じゃり
-きょねん　[=«kyonen¦kyonen¦kyo ne n»] #きょねん
-ちょきん　[=«tyokin¦tyokin¦tyo ki n»] #ちょきん
-しゃこ　[=«syako¦syako¦sya ko»] #しゃこ
-しゅるい　[=«syurui¦syurui¦syu ru i»] #しゅるい
-にんぎょ　[=«ningyo¦ningyo¦ni n gyo»] #にんぎょ
-おしゃれ　[=«osyare¦osyare¦o sya re»] #おしゃれ
-かしゅ　[=«kasyu¦kasyu¦ka syu»] #かしゅ
-ぎゃく　[=«gyaku¦gyaku¦gya ku»] #ぎゃく
-しゃち　[=«syati¦syati¦sya ti»] #しゃち
-じゃま　[=«zyama¦zyama¦zya ma»] #じゃま
-きんじょ　[=«kinzyo¦kinzyo¦ki n zyo»] #きんじょ
-かいしゃ　[=«kaisya¦kaisya¦ka i sya»] #かいしゃ
-ひゃくえん　[=«hyakuen¦hyakuen¦hya ku e n»] #ひゃくえん
-ぎょうざ　[=«gyôza¦gyo-za¦gyo u za»] #ぎょうざ
-でんきゅう　[=«denkyû¦denkyu-¦de n kyu u»] #でんきゅう
-しょうゆ　[=«syôyu¦syo-yu¦syo u yu»] #しょうゆ
-こっか　[=«kokka¦kokka¦ko k ka»] #こっか
-さっか　[=«sakka¦sakka¦sa k ka»] #さっか
-いっぱい　[=«ippai¦ippai¦i p pa i»] #いっぱい
-はっけん　[=«hakken¦hakken¦ha k ke n»] #はっけん
-びっくり　[=«bikkuri¦bikkuri¦bi k ku ri»] #びっくり
-まっか　[=«makka¦makka¦ma k ka»] #まっか
-まっしろ　[=«massiro¦massiro¦ma s si ro»] #まっしろ
-まっくら　[=«makkura¦makkura¦ma k ku ra»] #まっくら
-けっこん　[=«kekkon¦kekkon¦ke k ko n»] #けっこん
-いっしょ　[=«issyo¦issyo¦i s syo»] #いっしょ
-みっか　[=«mikka¦mikka¦mi k ka»] #みっか
+あい　[=«ai¦ai¦a i¦ai»] #あい
+あお　[=«ao¦ao¦a o¦ao»] #あお
+いえ　[=«ie¦ie¦i e¦ie»] #いえ
+うえ　[=«ue¦ue¦u e¦ue»] #うえ
+おい　[=«oi¦oi¦o i¦oi»] #おい
+えい　[=«ei¦ei¦e i¦ei»] #えい
+あおい　[=«aoi¦aoi¦a o i¦aoi»] #あおい
+かさ　[=«kasa¦kasa¦ka sa¦kasa»] #かさ
+いけ　[=«ike¦ike¦i ke¦ike»] #いけ
+あさ　[=«asa¦asa¦a sa¦asa»] #あさ
+すいか　[=«suika¦suika¦su i ka¦suika»] #すいか
+たこ　[=«tako¦tako¦ta ko¦tako»] #たこ
+なつ　[=«natu¦natu¦na tu¦natu»] #なつ
+ねこ　[=«neko¦neko¦ne ko¦neko»] #ねこ
+いぬ　[=«inu¦inu¦i nu¦inu»] #いぬ
+きつね　[=«kitune¦kitune¦ki tu ne¦kitune»] #きつね
+さかな　[=«sakana¦sakana¦sa ka na¦sakana»] #さかな
+くつ　[=«kutu¦kutu¦ku tu¦kutu»] #くつ
+あし　[=«asi¦asi¦a si¦asi»] #あし
+なす　[=«nasu¦nasu¦na su¦nasu»] #なす
+たね　[=«tane¦tane¦ta ne¦tane»] #たね
+そと　[=«soto¦soto¦so to¦soto»] #そと
+かき　[=«kaki¦kaki¦ka ki¦kaki»] #かき
+かお　[=«kao¦kao¦ka o¦kao»] #かお
+せき　[=«seki¦seki¦se ki¦seki»] #せき
+あき　[=«aki¦aki¦a ki¦aki»] #あき
+いか　[=«ika¦ika¦i ka¦ika»] #いか
+うし　[=«usi¦usi¦u si¦usi»] #うし
+おに　[=«oni¦oni¦o ni¦oni»] #おに
+かに　[=«kani¦kani¦ka ni¦kani»] #かに
+くち　[=«kuti¦kuti¦ku ti¦kuti»] #くち
+こし　[=«kosi¦kosi¦ko si¦kosi»] #こし
+さけ　[=«sake¦sake¦sa ke¦sake»] #さけ
+しか　[=«sika¦sika¦si ka¦sika»] #しか
+すし　[=«susi¦susi¦su si¦susi»] #すし
+せなか　[=«senaka¦senaka¦se na ka¦senaka»] #せなか
+たき　[=«taki¦taki¦ta ki¦taki»] #たき
+たけ　[=«take¦take¦ta ke¦take»] #たけ
+つくえ　[=«tukue¦tukue¦tu ku e¦tukue»] #つくえ
+つの　[=«tuno¦tuno¦tu no¦tuno»] #つの
+つな　[=«tuna¦tuna¦tu na¦tuna»] #つな
+なか　[=«naka¦naka¦na ka¦naka»] #なか
+なし　[=«nasi¦nasi¦na si¦nasi»] #なし
+にく　[=«niku¦niku¦ni ku¦niku»] #にく
+ぬの　[=«nuno¦nuno¦nu no¦nuno»] #ぬの
+のき　[=«noki¦noki¦no ki¦noki»] #のき
+おかし　[=«okasi¦okasi¦o ka si¦okasi»] #おかし
+おなか　[=«onaka¦onaka¦o na ka¦onaka»] #おなか
+かたな　[=«katana¦katana¦ka ta na¦katana»] #かたな
+きのこ　[=«kinoko¦kinoko¦ki no ko¦kinoko»] #きのこ
+くさ　[=«kusa¦kusa¦ku sa¦kusa»] #くさ
+こたつ　[=«kotatu¦kotatu¦ko ta tu¦kotatu»] #こたつ
+えき　[=«eki¦eki¦e ki¦eki»] #えき
+いす　[=«isu¦isu¦i su¦isu»] #いす
+うち　[=«uti¦uti¦u ti¦uti»] #うち
+おけ　[=«oke¦oke¦o ke¦oke»] #おけ
+きく　[=«kiku¦kiku¦ki ku¦kiku»] #きく
+くき　[=«kuki¦kuki¦ku ki¦kuki»] #くき
+こい　[=«koi¦koi¦ko i¦koi»] #こい
+すな　[=«suna¦suna¦su na¦suna»] #すな
+たいこ　[=«taiko¦taiko¦ta i ko¦taiko»] #たいこ
+とけい　[=«tokei¦tokei¦to ke i¦tokei»] #とけい
+にし　[=«nisi¦nisi¦ni si¦nisi»] #にし
+いと　[=«ito¦ito¦i to¦ito»] #いと
+うた　[=«uta¦uta¦u ta¦uta»] #うた
+おかき　[=«okaki¦okaki¦o ka ki¦okaki»] #おかき
+せかい　[=«sekai¦sekai¦se ka i¦sekai»] #せかい
+そこ　[=«soko¦soko¦so ko¦soko»] #そこ
+つき　[=«tuki¦tuki¦tu ki¦tuki»] #つき
+てつ　[=«tetu¦tetu¦te tu¦tetu»] #てつ
+とし　[=«tosi¦tosi¦to si¦tosi»] #とし
+なかま　[=«nakama¦nakama¦na ka ma¦nakama»] #なかま
+あたま　[=«atama¦atama¦a ta ma¦atama»] #あたま
+うさぎ　[=«usagi¦usagi¦u sa gi¦usagi»] #うさぎ
+えのぐ　[=«enogu¦enogu¦e no gu¦enogu»] #えのぐ
+おもち　[=«omoti¦omoti¦o mo ti¦omoti»] #おもち
+かえる　[=«kaeru¦kaeru¦ka e ru¦kaeru»] #かえる
+きりん　[=«kirin¦kirin¦ki ri n¦kirinn»] #きりん
+くじら　[=«kuzira¦kuzira¦ku zi ra¦kuzira»] #くじら
+けむし　[=«kemusi¦kemusi¦ke mu si¦kemusi»] #けむし
+こいぬ　[=«koinu¦koinu¦ko i nu¦koinu»] #こいぬ
+さくら　[=«sakura¦sakura¦sa ku ra¦sakura»] #さくら
+しろ　[=«siro¦siro¦si ro¦siro»] #しろ
+すみれ　[=«sumire¦sumire¦su mi re¦sumire»] #すみれ
+せみ　[=«semi¦semi¦se mi¦semi»] #せみ
+そら　[=«sora¦sora¦so ra¦sora»] #そら
+たぬき　[=«tanuki¦tanuki¦ta nu ki¦tanuki»] #たぬき
+ちず　[=«tizu¦tizu¦ti zu¦tizu»] #ちず
+つばめ　[=«tubame¦tubame¦tu ba me¦tubame»] #つばめ
+てがみ　[=«tegami¦tegami¦te ga mi¦tegami»] #てがみ
+とり　[=«tori¦tori¦to ri¦tori»] #とり
+なべ　[=«nabe¦nabe¦na be¦nabe»] #なべ
+ねずみ　[=«nezumi¦nezumi¦ne zu mi¦nezumi»] #ねずみ
+のり　[=«nori¦nori¦no ri¦nori»] #のり
+はさみ　[=«hasami¦hasami¦ha sa mi¦hasami»] #はさみ
+ひよこ　[=«hiyoko¦hiyoko¦hi yo ko¦hiyoko»] #ひよこ
+ふね　[=«hune¦hune¦hu ne¦hune»] #ふね
+へび　[=«hebi¦hebi¦he bi¦hebi»] #へび
+ほし　[=«hosi¦hosi¦ho si¦hosi»] #ほし
+まめ　[=«mame¦mame¦ma me¦mame»] #まめ
+みかん　[=«mikan¦mikan¦mi ka n¦mikann»] #みかん
+むし　[=«musi¦musi¦mu si¦musi»] #むし
+めがね　[=«megane¦megane¦me ga ne¦megane»] #めがね
+もも　[=«momo¦momo¦mo mo¦momo»] #もも
+やま　[=«yama¦yama¦ya ma¦yama»] #やま
+ゆき　[=«yuki¦yuki¦yu ki¦yuki»] #ゆき
+よる　[=«yoru¦yoru¦yo ru¦yoru»] #よる
+らくだ　[=«rakuda¦rakuda¦ra ku da¦rakuda»] #らくだ
+りす　[=«risu¦risu¦ri su¦risu»] #りす
+わに　[=«wani¦wani¦wa ni¦wani»] #わに
+はな　[=«hana¦hana¦ha na¦hana»] #はな
+ひも　[=«himo¦himo¦hi mo¦himo»] #ひも
+ふえ　[=«hue¦hue¦hu e¦hue»] #ふえ
+へや　[=«heya¦heya¦he ya¦heya»] #へや
+ほん　[=«hon¦hon¦ho n¦honn»] #ほん
+まど　[=«mado¦mado¦ma do¦mado»] #まど
+みみ　[=«mimi¦mimi¦mi mi¦mimi»] #みみ
+むね　[=«mune¦mune¦mu ne¦mune»] #むね
+めだか　[=«medaka¦medaka¦me da ka¦medaka»] #めだか
+もり　[=«mori¦mori¦mo ri¦mori»] #もり
+やね　[=«yane¦yane¦ya ne¦yane»] #やね
+ゆび　[=«yubi¦yubi¦yu bi¦yubi»] #ゆび
+よこ　[=«yoko¦yoko¦yo ko¦yoko»] #よこ
+りんご　[=«ringo¦ringo¦ri n go¦ringo»] #りんご
+ろば　[=«roba¦roba¦ro ba¦roba»] #ろば
+わなげ　[=«wanage¦wanage¦wa na ge¦wanage»] #わなげ
+あめ　[=«ame¦ame¦a me¦ame»] #あめ
+うみ　[=«umi¦umi¦u mi¦umi»] #うみ
+えほん　[=«ehon¦ehon¦e ho n¦ehonn»] #えほん
+かめ　[=«kame¦kame¦ka me¦kame»] #かめ
+くま　[=«kuma¦kuma¦ku ma¦kuma»] #くま
+くも　[=«kumo¦kumo¦ku mo¦kumo»] #くも
+くり　[=«kuri¦kuri¦ku ri¦kuri»] #くり
+こま　[=«koma¦koma¦ko ma¦koma»] #こま
+さる　[=«saru¦saru¦sa ru¦saru»] #さる
+しま　[=«sima¦sima¦si ma¦sima»] #しま
+はし　[=«hasi¦hasi¦ha si¦hasi»] #はし
+はち　[=«hati¦hati¦ha ti¦hati»] #はち
+ひと　[=«hito¦hito¦hi to¦hito»] #ひと
+ふく　[=«huku¦huku¦hu ku¦huku»] #ふく
+へそ　[=«heso¦heso¦he so¦heso»] #へそ
+ほたる　[=«hotaru¦hotaru¦ho ta ru¦hotaru»] #ほたる
+まくら　[=«makura¦makura¦ma ku ra¦makura»] #まくら
+みそ　[=«miso¦miso¦mi so¦miso»] #みそ
+むかし　[=«mukasi¦mukasi¦mu ka si¦mukasi»] #むかし
+もち　[=«moti¦moti¦mo ti¦moti»] #もち
+やさい　[=«yasai¦yasai¦ya sa i¦yasai»] #やさい
+ゆめ　[=«yume¦yume¦yu me¦yume»] #ゆめ
+りか　[=«rika¦rika¦ri ka¦rika»] #りか
+れきし　[=«rekisi¦rekisi¦re ki si¦rekisi»] #れきし
+わた　[=«wata¦wata¦wa ta¦wata»] #わた
+からす　[=«karasu¦karasu¦ka ra su¦karasu»] #からす
+いのしし　[=«inosisi¦inosisi¦i no si si¦inosisi»] #いのしし
+はなび　[=«hanabi¦hanabi¦ha na bi¦hanabi»] #はなび
+ほたて　[=«hotate¦hotate¦ho ta te¦hotate»] #ほたて
+みなと　[=«minato¦minato¦mi na to¦minato»] #みなと
+さいふ　[=«saihu¦saihu¦sa i hu¦saihu»] #さいふ
+にんじん　[=«ninzin¦ninzin¦ni n zi n¦ninzinn»] #にんじん
+れんこん　[=«renkon¦renkon¦re n ko n¦renkonn»] #れんこん
+からて　[=«karate¦karate¦ka ra te¦karate»] #からて
+てまり　[=«temari¦temari¦te ma ri¦temari»] #てまり
+あみ　[=«ami¦ami¦a mi¦ami»] #あみ
+いね　[=«ine¦ine¦i ne¦ine»] #いね
+おふろ　[=«ohuro¦ohuro¦o hu ro¦ohuro»] #おふろ
+かみ　[=«kami¦kami¦ka mi¦kami»] #かみ
+くわ　[=«kuwa¦kuwa¦ku wa¦kuwa»] #くわ
+さら　[=«sara¦sara¦sa ra¦sara»] #さら
+がっこう　[=«gakkô¦gakko-¦ga k ko u¦gakkou»] #がっこう
+げた　[=«geta¦geta¦ge ta¦geta»] #げた
+ごま　[=«goma¦goma¦go ma¦goma»] #ごま
+ざる　[=«zaru¦zaru¦za ru¦zaru»] #ざる
+ずかん　[=«zukan¦zukan¦zu ka n¦zukann»] #ずかん
+ぜんまい　[=«zenmai¦zenmai¦ze n ma i¦zenmai»] #ぜんまい
+ぞう　[=«zô¦zo-¦zo u¦zou»] #ぞう
+だんご　[=«dango¦dango¦da n go¦dango»] #だんご
+でんわ　[=«denwa¦denwa¦de n wa¦denwa»] #でんわ
+どんぐり　[=«donguri¦donguri¦do n gu ri¦donguri»] #どんぐり
+ばった　[=«batta¦batta¦ba t ta¦batta»] #ばった
+びん　[=«bin¦bin¦bi n¦binn»] #びん
+ぶた　[=«buta¦buta¦bu ta¦buta»] #ぶた
+べんとう　[=«bentô¦bento-¦be n to u¦bentou»] #べんとう
+ぼうし　[=«bôsi¦bo-si¦bo u si¦bousi»] #ぼうし
+ぺんぎん　[=«pengin¦pengin¦pe n gi n¦penginn»] #ぺんぎん
+かぎ　[=«kagi¦kagi¦ka gi¦kagi»] #かぎ
+ひざ　[=«hiza¦hiza¦hi za¦hiza»] #ひざ
+かぜ　[=«kaze¦kaze¦ka ze¦kaze»] #かぜ
+ごはん　[=«gohan¦gohan¦go ha n¦gohann»] #ごはん
+かば　[=«kaba¦kaba¦ka ba¦kaba»] #かば
+えんぴつ　[=«enpitu¦enpitu¦e n pi tu¦enpitu»] #えんぴつ
+てんぷら　[=«tenpura¦tenpura¦te n pu ra¦tenpura»] #てんぷら
+うで　[=«ude¦ude¦u de¦ude»] #うで
+おでこ　[=«odeko¦odeko¦o de ko¦odeko»] #おでこ
+かがみ　[=«kagami¦kagami¦ka ga mi¦kagami»] #かがみ
+ぶどう　[=«budô¦budo-¦bu do u¦budou»] #ぶどう
+どんぶり　[=«donburi¦donburi¦do n bu ri¦donburi»] #どんぶり
+かばん　[=«kaban¦kaban¦ka ba n¦kabann»] #かばん
+かいだん　[=«kaidan¦kaidan¦ka i da n¦kaidann»] #かいだん
+がけ　[=«gake¦gake¦ga ke¦gake»] #がけ
+ぎんなん　[=«ginnan¦ginnan¦gi n na n¦ginnnann»] #ぎんなん
+すずめ　[=«suzume¦suzume¦su zu me¦suzume»] #すずめ
+ずぼん　[=«zubon¦zubon¦zu bo n¦zubonn»] #ずぼん
+だるま　[=«daruma¦daruma¦da ru ma¦daruma»] #だるま
+でぐち　[=«deguti¦deguti¦de gu ti¦deguti»] #でぐち
+どうぐ　[=«dôgu¦do-gu¦do u gu¦dougu»] #どうぐ
+きゃべつ　[=«kyabetu¦kyabetu¦kya be tu¦kyabetu»] #きゃべつ
+きゅうり　[=«kyûri¦kyu-ri¦kyu u ri¦kyuuri»] #きゅうり
+しゃしん　[=«syasin¦syasin¦sya si n¦syasinn»] #しゃしん
+ちゃわん　[=«tyawan¦tyawan¦tya wa n¦tyawann»] #ちゃわん
+ちょうちょ　[=«tyôtyo¦tyo-tyo¦tyo u tyo¦tyoutyo»] #ちょうちょ
+ひゃく　[=«hyaku¦hyaku¦hya ku¦hyaku»] #ひゃく
+りゅう　[=«ryû¦ryu-¦ryu u¦ryuu»] #りゅう
+りょかん　[=«ryokan¦ryokan¦ryo ka n¦ryokann»] #りょかん
+じゃんけん　[=«zyanken¦zyanken¦zya n ke n¦zyankenn»] #じゃんけん
+じゅんばん　[=«zyunban¦zyunban¦zyu n ba n¦zyunbann»] #じゅんばん
+じょうろ　[=«zyôro¦zyo-ro¦zyo u ro¦zyouro»] #じょうろ
+びょういん　[=«byôin¦byo-in¦byo u i n¦byouinn»] #びょういん
+きんぎょ　[=«kingyo¦kingyo¦ki n gyo¦kingyo»] #きんぎょ
+おもちゃ　[=«omotya¦omotya¦o mo tya¦omotya»] #おもちゃ
+いしゃ　[=«isya¦isya¦i sya¦isya»] #いしゃ
+でんしゃ　[=«densya¦densya¦de n sya¦densya»] #でんしゃ
+にんじゃ　[=«ninzya¦ninzya¦ni n zya¦ninzya»] #にんじゃ
+きょり　[=«kyori¦kyori¦kyo ri¦kyori»] #きょり
+ちゅうしゃ　[=«tyûsya¦tyu-sya¦tyu u sya¦tyuusya»] #ちゅうしゃ
+しょくじ　[=«syokuzi¦syokuzi¦syo ku zi¦syokuzi»] #しょくじ
+おちゃ　[=«otya¦otya¦o tya¦otya»] #おちゃ
+きゃく　[=«kyaku¦kyaku¦kya ku¦kyaku»] #きゃく
+さんしょ　[=«sansyo¦sansyo¦sa n syo¦sansyo»] #さんしょ
+しゅみ　[=«syumi¦syumi¦syu mi¦syumi»] #しゅみ
+りょうり　[=«ryôri¦ryo-ri¦ryo u ri¦ryouri»] #りょうり
+ひょう　[=«hyô¦hyo-¦hyo u¦hyou»] #ひょう
+てんいん　[=«ten'in¦ten in¦te n i n¦tenninn»] #てんいん
+ほんや　[=«hon'ya¦hon ya¦ho n ya¦honnya»] #ほんや
+きんえん　[=«kin'en¦kin en¦ki n e n¦kinnenn»] #きんえん
+げんいん　[=«gen'in¦gen in¦ge n i n¦genninn»] #げんいん
+まんいん　[=«man'in¦man in¦ma n i n¦manninn»] #まんいん
+こんや　[=«kon'ya¦kon ya¦ko n ya¦konnya»] #こんや
+ぜんいん　[=«zen'in¦zen in¦ze n i n¦zenninn»] #ぜんいん
+しんゆう　[=«sin'yû¦sin yu-¦si n yu u¦sinnyuu»] #しんゆう
+こおり　[=«kôri¦ko-ri¦ko o ri¦koori»] #こおり
+くうき　[=«kûki¦ku-ki¦ku u ki¦kuuki»] #くうき
+ひこうき　[=«hikôki¦hiko-ki¦hi ko u ki¦hikouki»] #ひこうき
+ゆうき　[=«yûki¦yu-ki¦yu u ki¦yuuki»] #ゆうき
+きのう　[=«kinô¦kino-¦ki no u¦kinou»] #きのう
+ほうき　[=«hôki¦ho-ki¦ho u ki¦houki»] #ほうき
+とうふ　[=«tôhu¦to-hu¦to u hu¦touhu»] #とうふ
+ふうせん　[=«hûsen¦hu-sen¦hu u se n¦huusenn»] #ふうせん
+すうじ　[=«sûzi¦su-zi¦su u zi¦suuzi»] #すうじ
+こうえん　[=«kôen¦ko-en¦ko u e n¦kouenn»] #こうえん
+おおかみ　[=«ôkami¦o-kami¦o o ka mi¦ookami»] #おおかみ
+とおり　[=«tôri¦to-ri¦to o ri¦toori»] #とおり
+おうさま　[=«ôsama¦o-sama¦o u sa ma¦ousama»] #おうさま
+ろうか　[=«rôka¦ro-ka¦ro u ka¦rouka»] #ろうか
+どうぶつ　[=«dôbutu¦do-butu¦do u bu tu¦doubutu»] #どうぶつ
+ようふく　[=«yôhuku¦yo-huku¦yo u hu ku¦youhuku»] #ようふく
+ほうたい　[=«hôtai¦ho-tai¦ho u ta i¦houtai»] #ほうたい
+ゆうがた　[=«yûgata¦yu-gata¦yu u ga ta¦yuugata»] #ゆうがた
+きって　[=«kitte¦kitte¦ki t te¦kitte»] #きって
+らっぱ　[=«rappa¦rappa¦ra p pa¦rappa»] #らっぱ
+にっき　[=«nikki¦nikki¦ni k ki¦nikki»] #にっき
+せっけん　[=«sekken¦sekken¦se k ke n¦sekkenn»] #せっけん
+はっぱ　[=«happa¦happa¦ha p pa¦happa»] #はっぱ
+しっぽ　[=«sippo¦sippo¦si p po¦sippo»] #しっぽ
+ねっこ　[=«nekko¦nekko¦ne k ko¦nekko»] #ねっこ
+きっぷ　[=«kippu¦kippu¦ki p pu¦kippu»] #きっぷ
+ざっし　[=«zassi¦zassi¦za s si¦zassi»] #ざっし
+らっこ　[=«rakko¦rakko¦ra k ko¦rakko»] #らっこ
+かっぱ　[=«kappa¦kappa¦ka p pa¦kappa»] #かっぱ
+ほっぺ　[=«hoppe¦hoppe¦ho p pe¦hoppe»] #ほっぺ
+がっき　[=«gakki¦gakki¦ga k ki¦gakki»] #がっき
+しゃもじ　[=«syamozi¦syamozi¦sya mo zi¦syamozi»] #しゃもじ
+ちゃいろ　[=«tyairo¦tyairo¦tya i ro¦tyairo»] #ちゃいろ
+じゃり　[=«zyari¦zyari¦zya ri¦zyari»] #じゃり
+きょねん　[=«kyonen¦kyonen¦kyo ne n¦kyonenn»] #きょねん
+ちょきん　[=«tyokin¦tyokin¦tyo ki n¦tyokinn»] #ちょきん
+しゃこ　[=«syako¦syako¦sya ko¦syako»] #しゃこ
+しゅるい　[=«syurui¦syurui¦syu ru i¦syurui»] #しゅるい
+にんぎょ　[=«ningyo¦ningyo¦ni n gyo¦ningyo»] #にんぎょ
+おしゃれ　[=«osyare¦osyare¦o sya re¦osyare»] #おしゃれ
+かしゅ　[=«kasyu¦kasyu¦ka syu¦kasyu»] #かしゅ
+ぎゃく　[=«gyaku¦gyaku¦gya ku¦gyaku»] #ぎゃく
+しゃち　[=«syati¦syati¦sya ti¦syati»] #しゃち
+じゃま　[=«zyama¦zyama¦zya ma¦zyama»] #じゃま
+きんじょ　[=«kinzyo¦kinzyo¦ki n zyo¦kinzyo»] #きんじょ
+かいしゃ　[=«kaisya¦kaisya¦ka i sya¦kaisya»] #かいしゃ
+ひゃくえん　[=«hyakuen¦hyakuen¦hya ku e n¦hyakuenn»] #ひゃくえん
+ぎょうざ　[=«gyôza¦gyo-za¦gyo u za¦gyouza»] #ぎょうざ
+でんきゅう　[=«denkyû¦denkyu-¦de n kyu u¦denkyuu»] #でんきゅう
+しょうゆ　[=«syôyu¦syo-yu¦syo u yu¦syouyu»] #しょうゆ
+こっか　[=«kokka¦kokka¦ko k ka¦kokka»] #こっか
+さっか　[=«sakka¦sakka¦sa k ka¦sakka»] #さっか
+いっぱい　[=«ippai¦ippai¦i p pa i¦ippai»] #いっぱい
+はっけん　[=«hakken¦hakken¦ha k ke n¦hakkenn»] #はっけん
+びっくり　[=«bikkuri¦bikkuri¦bi k ku ri¦bikkuri»] #びっくり
+まっか　[=«makka¦makka¦ma k ka¦makka»] #まっか
+まっしろ　[=«massiro¦massiro¦ma s si ro¦massiro»] #まっしろ
+まっくら　[=«makkura¦makkura¦ma k ku ra¦makkura»] #まっくら
+けっこん　[=«kekkon¦kekkon¦ke k ko n¦kekkonn»] #けっこん
+いっしょ　[=«issyo¦issyo¦i s syo¦issyo»] #いっしょ
+みっか　[=«mikka¦mikka¦mi k ka¦mikka»] #みっか
 == 正しい つづり | 正しい つづりを ○で かこみましょう。 | 4 | cols=2
-がっこう　{*«gakkô¦gakko-¦ga k ko u»|«gakô¦gako-¦ga ko u»} #がっこう
-じてんしゃ　{*«zitensya¦zitensya¦zi te n sya»|«zitensiya¦zitensiya¦zi te n si ya»} #じてんしゃ
-ぞう　{*«zô¦zo-¦zo u»|«zo¦zo¦zo»} #ぞう
-ばった　{*«batta¦batta¦ba t ta»|«bata¦bata¦ba ta»} #ばった
-べんとう　{*«bentô¦bento-¦be n to u»|«bento¦bento¦be n to»} #べんとう
-ぼうし　{*«bôsi¦bo-si¦bo u si»|«bosi¦bosi¦bo si»} #ぼうし
-ぶどう　{*«budô¦budo-¦bu do u»|«budo¦budo¦bu do»} #ぶどう
-どうぐ　{*«dôgu¦do-gu¦do u gu»|«dogu¦dogu¦do gu»} #どうぐ
-きゃべつ　{*«kyabetu¦kyabetu¦kya be tu»|«kiyabetu¦kiyabetu¦ki ya be tu»} #きゃべつ
-きゅうり　{*«kyûri¦kyu-ri¦kyu u ri»|«kyuri¦kyuri¦kyu ri»} #きゅうり
-きょうりゅう　{*«kyôryû¦kyo-ryu-¦kyo u ryu u»|«kyoryû¦kyoryu-¦kyo ryu u»} #きょうりゅう
-しゃしん　{*«syasin¦syasin¦sya si n»|«siyasin¦siyasin¦si ya si n»} #しゃしん
-しゅくだい　{*«syukudai¦syukudai¦syu ku da i»|«siyukudai¦siyukudai¦si yu ku da i»} #しゅくだい
-ちゃわん　{*«tyawan¦tyawan¦tya wa n»|«tiyawan¦tiyawan¦ti ya wa n»} #ちゃわん
-ちょうちょ　{*«tyôtyo¦tyo-tyo¦tyo u tyo»|«tyotyo¦tyotyo¦tyo tyo»} #ちょうちょ
-ひゃく　{*«hyaku¦hyaku¦hya ku»|«hiyaku¦hiyaku¦hi ya ku»} #ひゃく
-りゅう　{*«ryû¦ryu-¦ryu u»|«ryu¦ryu¦ryu»} #りゅう
-りょかん　{*«ryokan¦ryokan¦ryo ka n»|«riyokan¦riyokan¦ri yo ka n»} #りょかん
-ぎゅうにゅう　{*«gyûnyû¦gyu-nyu-¦gyu u nyu u»|«gyunyû¦gyunyu-¦gyu nyu u»} #ぎゅうにゅう
-じゃんけん　{*«zyanken¦zyanken¦zya n ke n»|«ziyanken¦ziyanken¦zi ya n ke n»} #じゃんけん
-じゅんばん　{*«zyunban¦zyunban¦zyu n ba n»|«ziyunban¦ziyunban¦zi yu n ba n»} #じゅんばん
-じょうろ　{*«zyôro¦zyo-ro¦zyo u ro»|«zyoro¦zyoro¦zyo ro»} #じょうろ
-びょういん　{*«byôin¦byo-in¦byo u i n»|«byoin¦byoin¦byo i n»} #びょういん
-きんぎょ　{*«kingyo¦kingyo¦ki n gyo»|«kingiyo¦kingiyo¦ki n gi yo»} #きんぎょ
-おもちゃ　{*«omotya¦omotya¦o mo tya»|«omotiya¦omotiya¦o mo ti ya»} #おもちゃ
-いしゃ　{*«isya¦isya¦i sya»|«isiya¦isiya¦i si ya»} #いしゃ
-でんしゃ　{*«densya¦densya¦de n sya»|«densiya¦densiya¦de n si ya»} #でんしゃ
-にんじゃ　{*«ninzya¦ninzya¦ni n zya»|«ninziya¦ninziya¦ni n zi ya»} #にんじゃ
-きょり　{*«kyori¦kyori¦kyo ri»|«kiyori¦kiyori¦ki yo ri»} #きょり
-ちゅうしゃ　{*«tyûsya¦tyu-sya¦tyu u sya»|«tyusya¦tyusya¦tyu sya»} #ちゅうしゃ
-しょくじ　{*«syokuzi¦syokuzi¦syo ku zi»|«siyokuzi¦siyokuzi¦si yo ku zi»} #しょくじ
-おちゃ　{*«otya¦otya¦o tya»|«otiya¦otiya¦o ti ya»} #おちゃ
-じゃがいも　{*«zyagaimo¦zyagaimo¦zya ga i mo»|«ziyagaimo¦ziyagaimo¦zi ya ga i mo»} #じゃがいも
-きゃく　{*«kyaku¦kyaku¦kya ku»|«kiyaku¦kiyaku¦ki ya ku»} #きゃく
-さんしょ　{*«sansyo¦sansyo¦sa n syo»|«sansiyo¦sansiyo¦sa n si yo»} #さんしょ
-しゅみ　{*«syumi¦syumi¦syu mi»|«siyumi¦siyumi¦si yu mi»} #しゅみ
-りょうり　{*«ryôri¦ryo-ri¦ryo u ri»|«ryori¦ryori¦ryo ri»} #りょうり
-ひょう　{*«hyô¦hyo-¦hyo u»|«hyo¦hyo¦hyo»} #ひょう
-てんいん　{*«ten'in¦ten in¦te n i n»|«tenin¦tenin¦te ni n»} #てんいん
-ほんや　{*«hon'ya¦hon ya¦ho n ya»|«honya¦honya¦ho nya»} #ほんや
-きんえん　{*«kin'en¦kin en¦ki n e n»|«kinen¦kinen¦ki ne n»} #きんえん
-げんいん　{*«gen'in¦gen in¦ge n i n»|«genin¦genin¦ge ni n»} #げんいん
-まんいん　{*«man'in¦man in¦ma n i n»|«manin¦manin¦ma ni n»} #まんいん
-こんや　{*«kon'ya¦kon ya¦ko n ya»|«konya¦konya¦ko nya»} #こんや
-ぜんいん　{*«zen'in¦zen in¦ze n i n»|«zenin¦zenin¦ze ni n»} #ぜんいん
-しんゆう　{*«sin'yû¦sin yu-¦si n yu u»|«sin'yu¦sin yu¦si n yu»} #しんゆう
-きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi»|«kin'yobi¦kin yobi¦ki n yo bi»} #きんようび
-おかあさん　{*«okâsan¦oka-san¦o ka a sa n»|«okasan¦okasan¦o ka sa n»} #おかあさん
-おとうさん　{*«otôsan¦oto-san¦o to u sa n»|«otosan¦otosan¦o to sa n»} #おとうさん
-おにいさん　{*«onîsan¦oni-san¦o ni i sa n»|«onisan¦onisan¦o ni sa n»} #おにいさん
-おねえさん　{*«onêsan¦one-san¦o ne e sa n»|«onesan¦onesan¦o ne sa n»} #おねえさん
-こおり　{*«kôri¦ko-ri¦ko o ri»|«kori¦kori¦ko ri»} #こおり
-くうき　{*«kûki¦ku-ki¦ku u ki»|«kuki¦kuki¦ku ki»} #くうき
-ひこうき　{*«hikôki¦hiko-ki¦hi ko u ki»|«hikoki¦hikoki¦hi ko ki»} #ひこうき
-ゆうき　{*«yûki¦yu-ki¦yu u ki»|«yuki¦yuki¦yu ki»} #ゆうき
-きのう　{*«kinô¦kino-¦ki no u»|«kino¦kino¦ki no»} #きのう
-ほうき　{*«hôki¦ho-ki¦ho u ki»|«hoki¦hoki¦ho ki»} #ほうき
-とうふ　{*«tôhu¦to-hu¦to u hu»|«tohu¦tohu¦to hu»} #とうふ
-ふうせん　{*«hûsen¦hu-sen¦hu u se n»|«husen¦husen¦hu se n»} #ふうせん
-すうじ　{*«sûzi¦su-zi¦su u zi»|«suzi¦suzi¦su zi»} #すうじ
-こうえん　{*«kôen¦ko-en¦ko u e n»|«koen¦koen¦ko e n»} #こうえん
-おおかみ　{*«ôkami¦o-kami¦o o ka mi»|«okami¦okami¦o ka mi»} #おおかみ
-とおり　{*«tôri¦to-ri¦to o ri»|«tori¦tori¦to ri»} #とおり
-おうさま　{*«ôsama¦o-sama¦o u sa ma»|«osama¦osama¦o sa ma»} #おうさま
-ろうか　{*«rôka¦ro-ka¦ro u ka»|«roka¦roka¦ro ka»} #ろうか
-どうぶつ　{*«dôbutu¦do-butu¦do u bu tu»|«dobutu¦dobutu¦do bu tu»} #どうぶつ
-ようふく　{*«yôhuku¦yo-huku¦yo u hu ku»|«yohuku¦yohuku¦yo hu ku»} #ようふく
-ほうたい　{*«hôtai¦ho-tai¦ho u ta i»|«hotai¦hotai¦ho ta i»} #ほうたい
-ゆうがた　{*«yûgata¦yu-gata¦yu u ga ta»|«yugata¦yugata¦yu ga ta»} #ゆうがた
-きって　{*«kitte¦kitte¦ki t te»|«kite¦kite¦ki te»} #きって
-らっぱ　{*«rappa¦rappa¦ra p pa»|«rapa¦rapa¦ra pa»} #らっぱ
-にっき　{*«nikki¦nikki¦ni k ki»|«niki¦niki¦ni ki»} #にっき
-せっけん　{*«sekken¦sekken¦se k ke n»|«seken¦seken¦se ke n»} #せっけん
-はっぱ　{*«happa¦happa¦ha p pa»|«hapa¦hapa¦ha pa»} #はっぱ
-しっぽ　{*«sippo¦sippo¦si p po»|«sipo¦sipo¦si po»} #しっぽ
-ねっこ　{*«nekko¦nekko¦ne k ko»|«neko¦neko¦ne ko»} #ねっこ
-きっぷ　{*«kippu¦kippu¦ki p pu»|«kipu¦kipu¦ki pu»} #きっぷ
-ざっし　{*«zassi¦zassi¦za s si»|«zasi¦zasi¦za si»} #ざっし
-らっこ　{*«rakko¦rakko¦ra k ko»|«rako¦rako¦ra ko»} #らっこ
-かっぱ　{*«kappa¦kappa¦ka p pa»|«kapa¦kapa¦ka pa»} #かっぱ
-ほっぺ　{*«hoppe¦hoppe¦ho p pe»|«hope¦hope¦ho pe»} #ほっぺ
-がっき　{*«gakki¦gakki¦ga k ki»|«gaki¦gaki¦ga ki»} #がっき
-しゃもじ　{*«syamozi¦syamozi¦sya mo zi»|«siyamozi¦siyamozi¦si ya mo zi»} #しゃもじ
-ちゃいろ　{*«tyairo¦tyairo¦tya i ro»|«tiyairo¦tiyairo¦ti ya i ro»} #ちゃいろ
-じゃり　{*«zyari¦zyari¦zya ri»|«ziyari¦ziyari¦zi ya ri»} #じゃり
-きょねん　{*«kyonen¦kyonen¦kyo ne n»|«kiyonen¦kiyonen¦ki yo ne n»} #きょねん
-ちょきん　{*«tyokin¦tyokin¦tyo ki n»|«tiyokin¦tiyokin¦ti yo ki n»} #ちょきん
-しゃこ　{*«syako¦syako¦sya ko»|«siyako¦siyako¦si ya ko»} #しゃこ
-しゅるい　{*«syurui¦syurui¦syu ru i»|«siyurui¦siyurui¦si yu ru i»} #しゅるい
-にんぎょ　{*«ningyo¦ningyo¦ni n gyo»|«ningiyo¦ningiyo¦ni n gi yo»} #にんぎょ
-おしゃれ　{*«osyare¦osyare¦o sya re»|«osiyare¦osiyare¦o si ya re»} #おしゃれ
-かしゅ　{*«kasyu¦kasyu¦ka syu»|«kasiyu¦kasiyu¦ka si yu»} #かしゅ
-ぎゃく　{*«gyaku¦gyaku¦gya ku»|«giyaku¦giyaku¦gi ya ku»} #ぎゃく
-しゃち　{*«syati¦syati¦sya ti»|«siyati¦siyati¦si ya ti»} #しゃち
-じゃま　{*«zyama¦zyama¦zya ma»|«ziyama¦ziyama¦zi ya ma»} #じゃま
-しゃみせん　{*«syamisen¦syamisen¦sya mi se n»|«siyamisen¦siyamisen¦si ya mi se n»} #しゃみせん
-きんじょ　{*«kinzyo¦kinzyo¦ki n zyo»|«kinziyo¦kinziyo¦ki n zi yo»} #きんじょ
-かいしゃ　{*«kaisya¦kaisya¦ka i sya»|«kaisiya¦kaisiya¦ka i si ya»} #かいしゃ
-ひゃくえん　{*«hyakuen¦hyakuen¦hya ku e n»|«hiyakuen¦hiyakuen¦hi ya ku e n»} #ひゃくえん
-ぎょうざ　{*«gyôza¦gyo-za¦gyo u za»|«gyoza¦gyoza¦gyo za»} #ぎょうざ
-でんきゅう　{*«denkyû¦denkyu-¦de n kyu u»|«denkyu¦denkyu¦de n kyu»} #でんきゅう
-しょうゆ　{*«syôyu¦syo-yu¦syo u yu»|«syoyu¦syoyu¦syo yu»} #しょうゆ
-ほっきょく　{*«hokkyoku¦hokkyoku¦ho k kyo ku»|«hokyoku¦hokyoku¦ho kyo ku»} #ほっきょく
-きっさてん　{*«kissaten¦kissaten¦ki s sa te n»|«kisaten¦kisaten¦ki sa te n»} #きっさてん
-こっか　{*«kokka¦kokka¦ko k ka»|«koka¦koka¦ko ka»} #こっか
-さっか　{*«sakka¦sakka¦sa k ka»|«saka¦saka¦sa ka»} #さっか
-いっぱい　{*«ippai¦ippai¦i p pa i»|«ipai¦ipai¦i pa i»} #いっぱい
-しゅっぱつ　{*«syuppatu¦syuppatu¦syu p pa tu»|«syupatu¦syupatu¦syu pa tu»} #しゅっぱつ
-はっけん　{*«hakken¦hakken¦ha k ke n»|«haken¦haken¦ha ke n»} #はっけん
-びっくり　{*«bikkuri¦bikkuri¦bi k ku ri»|«bikuri¦bikuri¦bi ku ri»} #びっくり
-まっか　{*«makka¦makka¦ma k ka»|«maka¦maka¦ma ka»} #まっか
-まっしろ　{*«massiro¦massiro¦ma s si ro»|«masiro¦masiro¦ma si ro»} #まっしろ
-まっくら　{*«makkura¦makkura¦ma k ku ra»|«makura¦makura¦ma ku ra»} #まっくら
-けっこん　{*«kekkon¦kekkon¦ke k ko n»|«kekon¦kekon¦ke ko n»} #けっこん
-らっかせい　{*«rakkasei¦rakkasei¦ra k ka se i»|«rakasei¦rakasei¦ra ka se i»} #らっかせい
-いっしょ　{*«issyo¦issyo¦i s syo»|«isyo¦isyo¦i syo»} #いっしょ
-みっか　{*«mikka¦mikka¦mi k ka»|«mika¦mika¦mi ka»} #みっか
+がっこう　{*«gakkô¦gakko-¦ga k ko u¦gakkou»|«gakô¦gako-¦ga ko u¦gakou»} #がっこう
+じてんしゃ　{*«zitensya¦zitensya¦zi te n sya¦zitensya»|«zitensiya¦zitensiya¦zi te n si ya¦zitensiya»} #じてんしゃ
+ぞう　{*«zô¦zo-¦zo u¦zou»|«zo¦zo¦zo¦zo»} #ぞう
+ばった　{*«batta¦batta¦ba t ta¦batta»|«bata¦bata¦ba ta¦bata»} #ばった
+べんとう　{*«bentô¦bento-¦be n to u¦bentou»|«bento¦bento¦be n to¦bento»} #べんとう
+ぼうし　{*«bôsi¦bo-si¦bo u si¦bousi»|«bosi¦bosi¦bo si¦bosi»} #ぼうし
+ぶどう　{*«budô¦budo-¦bu do u¦budou»|«budo¦budo¦bu do¦budo»} #ぶどう
+どうぐ　{*«dôgu¦do-gu¦do u gu¦dougu»|«dogu¦dogu¦do gu¦dogu»} #どうぐ
+きゃべつ　{*«kyabetu¦kyabetu¦kya be tu¦kyabetu»|«kiyabetu¦kiyabetu¦ki ya be tu¦kiyabetu»} #きゃべつ
+きゅうり　{*«kyûri¦kyu-ri¦kyu u ri¦kyuuri»|«kyuri¦kyuri¦kyu ri¦kyuri»} #きゅうり
+きょうりゅう　{*«kyôryû¦kyo-ryu-¦kyo u ryu u¦kyouryuu»|«kyoryû¦kyoryu-¦kyo ryu u¦kyoryuu»} #きょうりゅう
+しゃしん　{*«syasin¦syasin¦sya si n¦syasinn»|«siyasin¦siyasin¦si ya si n¦siyasinn»} #しゃしん
+しゅくだい　{*«syukudai¦syukudai¦syu ku da i¦syukudai»|«siyukudai¦siyukudai¦si yu ku da i¦siyukudai»} #しゅくだい
+ちゃわん　{*«tyawan¦tyawan¦tya wa n¦tyawann»|«tiyawan¦tiyawan¦ti ya wa n¦tiyawann»} #ちゃわん
+ちょうちょ　{*«tyôtyo¦tyo-tyo¦tyo u tyo¦tyoutyo»|«tyotyo¦tyotyo¦tyo tyo¦tyotyo»} #ちょうちょ
+ひゃく　{*«hyaku¦hyaku¦hya ku¦hyaku»|«hiyaku¦hiyaku¦hi ya ku¦hiyaku»} #ひゃく
+りゅう　{*«ryû¦ryu-¦ryu u¦ryuu»|«ryu¦ryu¦ryu¦ryu»} #りゅう
+りょかん　{*«ryokan¦ryokan¦ryo ka n¦ryokann»|«riyokan¦riyokan¦ri yo ka n¦riyokann»} #りょかん
+ぎゅうにゅう　{*«gyûnyû¦gyu-nyu-¦gyu u nyu u¦gyuunyuu»|«gyunyû¦gyunyu-¦gyu nyu u¦gyunyuu»} #ぎゅうにゅう
+じゃんけん　{*«zyanken¦zyanken¦zya n ke n¦zyankenn»|«ziyanken¦ziyanken¦zi ya n ke n¦ziyankenn»} #じゃんけん
+じゅんばん　{*«zyunban¦zyunban¦zyu n ba n¦zyunbann»|«ziyunban¦ziyunban¦zi yu n ba n¦ziyunbann»} #じゅんばん
+じょうろ　{*«zyôro¦zyo-ro¦zyo u ro¦zyouro»|«zyoro¦zyoro¦zyo ro¦zyoro»} #じょうろ
+びょういん　{*«byôin¦byo-in¦byo u i n¦byouinn»|«byoin¦byoin¦byo i n¦byoinn»} #びょういん
+きんぎょ　{*«kingyo¦kingyo¦ki n gyo¦kingyo»|«kingiyo¦kingiyo¦ki n gi yo¦kingiyo»} #きんぎょ
+おもちゃ　{*«omotya¦omotya¦o mo tya¦omotya»|«omotiya¦omotiya¦o mo ti ya¦omotiya»} #おもちゃ
+いしゃ　{*«isya¦isya¦i sya¦isya»|«isiya¦isiya¦i si ya¦isiya»} #いしゃ
+でんしゃ　{*«densya¦densya¦de n sya¦densya»|«densiya¦densiya¦de n si ya¦densiya»} #でんしゃ
+にんじゃ　{*«ninzya¦ninzya¦ni n zya¦ninzya»|«ninziya¦ninziya¦ni n zi ya¦ninziya»} #にんじゃ
+きょり　{*«kyori¦kyori¦kyo ri¦kyori»|«kiyori¦kiyori¦ki yo ri¦kiyori»} #きょり
+ちゅうしゃ　{*«tyûsya¦tyu-sya¦tyu u sya¦tyuusya»|«tyusya¦tyusya¦tyu sya¦tyusya»} #ちゅうしゃ
+しょくじ　{*«syokuzi¦syokuzi¦syo ku zi¦syokuzi»|«siyokuzi¦siyokuzi¦si yo ku zi¦siyokuzi»} #しょくじ
+おちゃ　{*«otya¦otya¦o tya¦otya»|«otiya¦otiya¦o ti ya¦otiya»} #おちゃ
+じゃがいも　{*«zyagaimo¦zyagaimo¦zya ga i mo¦zyagaimo»|«ziyagaimo¦ziyagaimo¦zi ya ga i mo¦ziyagaimo»} #じゃがいも
+きゃく　{*«kyaku¦kyaku¦kya ku¦kyaku»|«kiyaku¦kiyaku¦ki ya ku¦kiyaku»} #きゃく
+さんしょ　{*«sansyo¦sansyo¦sa n syo¦sansyo»|«sansiyo¦sansiyo¦sa n si yo¦sansiyo»} #さんしょ
+しゅみ　{*«syumi¦syumi¦syu mi¦syumi»|«siyumi¦siyumi¦si yu mi¦siyumi»} #しゅみ
+りょうり　{*«ryôri¦ryo-ri¦ryo u ri¦ryouri»|«ryori¦ryori¦ryo ri¦ryori»} #りょうり
+ひょう　{*«hyô¦hyo-¦hyo u¦hyou»|«hyo¦hyo¦hyo¦hyo»} #ひょう
+てんいん　{*«ten'in¦ten in¦te n i n¦tenninn»|«tenin¦tenin¦te ni n¦teninn»} #てんいん
+ほんや　{*«hon'ya¦hon ya¦ho n ya¦honnya»|«honya¦honya¦ho nya¦honya»} #ほんや
+きんえん　{*«kin'en¦kin en¦ki n e n¦kinnenn»|«kinen¦kinen¦ki ne n¦kinenn»} #きんえん
+げんいん　{*«gen'in¦gen in¦ge n i n¦genninn»|«genin¦genin¦ge ni n¦geninn»} #げんいん
+まんいん　{*«man'in¦man in¦ma n i n¦manninn»|«manin¦manin¦ma ni n¦maninn»} #まんいん
+こんや　{*«kon'ya¦kon ya¦ko n ya¦konnya»|«konya¦konya¦ko nya¦konya»} #こんや
+ぜんいん　{*«zen'in¦zen in¦ze n i n¦zenninn»|«zenin¦zenin¦ze ni n¦zeninn»} #ぜんいん
+しんゆう　{*«sin'yû¦sin yu-¦si n yu u¦sinnyuu»|«sin'yu¦sin yu¦si n yu¦sinnyu»} #しんゆう
+きんようび　{*«kin'yôbi¦kin yo-bi¦ki n yo u bi¦kinnyoubi»|«kin'yobi¦kin yobi¦ki n yo bi¦kinnyobi»} #きんようび
+おかあさん　{*«okâsan¦oka-san¦o ka a sa n¦okaasann»|«okasan¦okasan¦o ka sa n¦okasann»} #おかあさん
+おとうさん　{*«otôsan¦oto-san¦o to u sa n¦otousann»|«otosan¦otosan¦o to sa n¦otosann»} #おとうさん
+おにいさん　{*«onîsan¦oni-san¦o ni i sa n¦oniisann»|«onisan¦onisan¦o ni sa n¦onisann»} #おにいさん
+おねえさん　{*«onêsan¦one-san¦o ne e sa n¦oneesann»|«onesan¦onesan¦o ne sa n¦onesann»} #おねえさん
+こおり　{*«kôri¦ko-ri¦ko o ri¦koori»|«kori¦kori¦ko ri¦kori»} #こおり
+くうき　{*«kûki¦ku-ki¦ku u ki¦kuuki»|«kuki¦kuki¦ku ki¦kuki»} #くうき
+ひこうき　{*«hikôki¦hiko-ki¦hi ko u ki¦hikouki»|«hikoki¦hikoki¦hi ko ki¦hikoki»} #ひこうき
+ゆうき　{*«yûki¦yu-ki¦yu u ki¦yuuki»|«yuki¦yuki¦yu ki¦yuki»} #ゆうき
+きのう　{*«kinô¦kino-¦ki no u¦kinou»|«kino¦kino¦ki no¦kino»} #きのう
+ほうき　{*«hôki¦ho-ki¦ho u ki¦houki»|«hoki¦hoki¦ho ki¦hoki»} #ほうき
+とうふ　{*«tôhu¦to-hu¦to u hu¦touhu»|«tohu¦tohu¦to hu¦tohu»} #とうふ
+ふうせん　{*«hûsen¦hu-sen¦hu u se n¦huusenn»|«husen¦husen¦hu se n¦husenn»} #ふうせん
+すうじ　{*«sûzi¦su-zi¦su u zi¦suuzi»|«suzi¦suzi¦su zi¦suzi»} #すうじ
+こうえん　{*«kôen¦ko-en¦ko u e n¦kouenn»|«koen¦koen¦ko e n¦koenn»} #こうえん
+おおかみ　{*«ôkami¦o-kami¦o o ka mi¦ookami»|«okami¦okami¦o ka mi¦okami»} #おおかみ
+とおり　{*«tôri¦to-ri¦to o ri¦toori»|«tori¦tori¦to ri¦tori»} #とおり
+おうさま　{*«ôsama¦o-sama¦o u sa ma¦ousama»|«osama¦osama¦o sa ma¦osama»} #おうさま
+ろうか　{*«rôka¦ro-ka¦ro u ka¦rouka»|«roka¦roka¦ro ka¦roka»} #ろうか
+どうぶつ　{*«dôbutu¦do-butu¦do u bu tu¦doubutu»|«dobutu¦dobutu¦do bu tu¦dobutu»} #どうぶつ
+ようふく　{*«yôhuku¦yo-huku¦yo u hu ku¦youhuku»|«yohuku¦yohuku¦yo hu ku¦yohuku»} #ようふく
+ほうたい　{*«hôtai¦ho-tai¦ho u ta i¦houtai»|«hotai¦hotai¦ho ta i¦hotai»} #ほうたい
+ゆうがた　{*«yûgata¦yu-gata¦yu u ga ta¦yuugata»|«yugata¦yugata¦yu ga ta¦yugata»} #ゆうがた
+きって　{*«kitte¦kitte¦ki t te¦kitte»|«kite¦kite¦ki te¦kite»} #きって
+らっぱ　{*«rappa¦rappa¦ra p pa¦rappa»|«rapa¦rapa¦ra pa¦rapa»} #らっぱ
+にっき　{*«nikki¦nikki¦ni k ki¦nikki»|«niki¦niki¦ni ki¦niki»} #にっき
+せっけん　{*«sekken¦sekken¦se k ke n¦sekkenn»|«seken¦seken¦se ke n¦sekenn»} #せっけん
+はっぱ　{*«happa¦happa¦ha p pa¦happa»|«hapa¦hapa¦ha pa¦hapa»} #はっぱ
+しっぽ　{*«sippo¦sippo¦si p po¦sippo»|«sipo¦sipo¦si po¦sipo»} #しっぽ
+ねっこ　{*«nekko¦nekko¦ne k ko¦nekko»|«neko¦neko¦ne ko¦neko»} #ねっこ
+きっぷ　{*«kippu¦kippu¦ki p pu¦kippu»|«kipu¦kipu¦ki pu¦kipu»} #きっぷ
+ざっし　{*«zassi¦zassi¦za s si¦zassi»|«zasi¦zasi¦za si¦zasi»} #ざっし
+らっこ　{*«rakko¦rakko¦ra k ko¦rakko»|«rako¦rako¦ra ko¦rako»} #らっこ
+かっぱ　{*«kappa¦kappa¦ka p pa¦kappa»|«kapa¦kapa¦ka pa¦kapa»} #かっぱ
+ほっぺ　{*«hoppe¦hoppe¦ho p pe¦hoppe»|«hope¦hope¦ho pe¦hope»} #ほっぺ
+がっき　{*«gakki¦gakki¦ga k ki¦gakki»|«gaki¦gaki¦ga ki¦gaki»} #がっき
+しゃもじ　{*«syamozi¦syamozi¦sya mo zi¦syamozi»|«siyamozi¦siyamozi¦si ya mo zi¦siyamozi»} #しゃもじ
+ちゃいろ　{*«tyairo¦tyairo¦tya i ro¦tyairo»|«tiyairo¦tiyairo¦ti ya i ro¦tiyairo»} #ちゃいろ
+じゃり　{*«zyari¦zyari¦zya ri¦zyari»|«ziyari¦ziyari¦zi ya ri¦ziyari»} #じゃり
+きょねん　{*«kyonen¦kyonen¦kyo ne n¦kyonenn»|«kiyonen¦kiyonen¦ki yo ne n¦kiyonenn»} #きょねん
+ちょきん　{*«tyokin¦tyokin¦tyo ki n¦tyokinn»|«tiyokin¦tiyokin¦ti yo ki n¦tiyokinn»} #ちょきん
+しゃこ　{*«syako¦syako¦sya ko¦syako»|«siyako¦siyako¦si ya ko¦siyako»} #しゃこ
+しゅるい　{*«syurui¦syurui¦syu ru i¦syurui»|«siyurui¦siyurui¦si yu ru i¦siyurui»} #しゅるい
+にんぎょ　{*«ningyo¦ningyo¦ni n gyo¦ningyo»|«ningiyo¦ningiyo¦ni n gi yo¦ningiyo»} #にんぎょ
+おしゃれ　{*«osyare¦osyare¦o sya re¦osyare»|«osiyare¦osiyare¦o si ya re¦osiyare»} #おしゃれ
+かしゅ　{*«kasyu¦kasyu¦ka syu¦kasyu»|«kasiyu¦kasiyu¦ka si yu¦kasiyu»} #かしゅ
+ぎゃく　{*«gyaku¦gyaku¦gya ku¦gyaku»|«giyaku¦giyaku¦gi ya ku¦giyaku»} #ぎゃく
+しゃち　{*«syati¦syati¦sya ti¦syati»|«siyati¦siyati¦si ya ti¦siyati»} #しゃち
+じゃま　{*«zyama¦zyama¦zya ma¦zyama»|«ziyama¦ziyama¦zi ya ma¦ziyama»} #じゃま
+しゃみせん　{*«syamisen¦syamisen¦sya mi se n¦syamisenn»|«siyamisen¦siyamisen¦si ya mi se n¦siyamisenn»} #しゃみせん
+きんじょ　{*«kinzyo¦kinzyo¦ki n zyo¦kinzyo»|«kinziyo¦kinziyo¦ki n zi yo¦kinziyo»} #きんじょ
+かいしゃ　{*«kaisya¦kaisya¦ka i sya¦kaisya»|«kaisiya¦kaisiya¦ka i si ya¦kaisiya»} #かいしゃ
+ひゃくえん　{*«hyakuen¦hyakuen¦hya ku e n¦hyakuenn»|«hiyakuen¦hiyakuen¦hi ya ku e n¦hiyakuenn»} #ひゃくえん
+ぎょうざ　{*«gyôza¦gyo-za¦gyo u za¦gyouza»|«gyoza¦gyoza¦gyo za¦gyoza»} #ぎょうざ
+でんきゅう　{*«denkyû¦denkyu-¦de n kyu u¦denkyuu»|«denkyu¦denkyu¦de n kyu¦denkyu»} #でんきゅう
+しょうゆ　{*«syôyu¦syo-yu¦syo u yu¦syouyu»|«syoyu¦syoyu¦syo yu¦syoyu»} #しょうゆ
+ほっきょく　{*«hokkyoku¦hokkyoku¦ho k kyo ku¦hokkyoku»|«hokyoku¦hokyoku¦ho kyo ku¦hokyoku»} #ほっきょく
+きっさてん　{*«kissaten¦kissaten¦ki s sa te n¦kissatenn»|«kisaten¦kisaten¦ki sa te n¦kisatenn»} #きっさてん
+こっか　{*«kokka¦kokka¦ko k ka¦kokka»|«koka¦koka¦ko ka¦koka»} #こっか
+さっか　{*«sakka¦sakka¦sa k ka¦sakka»|«saka¦saka¦sa ka¦saka»} #さっか
+いっぱい　{*«ippai¦ippai¦i p pa i¦ippai»|«ipai¦ipai¦i pa i¦ipai»} #いっぱい
+しゅっぱつ　{*«syuppatu¦syuppatu¦syu p pa tu¦syuppatu»|«syupatu¦syupatu¦syu pa tu¦syupatu»} #しゅっぱつ
+はっけん　{*«hakken¦hakken¦ha k ke n¦hakkenn»|«haken¦haken¦ha ke n¦hakenn»} #はっけん
+びっくり　{*«bikkuri¦bikkuri¦bi k ku ri¦bikkuri»|«bikuri¦bikuri¦bi ku ri¦bikuri»} #びっくり
+まっか　{*«makka¦makka¦ma k ka¦makka»|«maka¦maka¦ma ka¦maka»} #まっか
+まっしろ　{*«massiro¦massiro¦ma s si ro¦massiro»|«masiro¦masiro¦ma si ro¦masiro»} #まっしろ
+まっくら　{*«makkura¦makkura¦ma k ku ra¦makkura»|«makura¦makura¦ma ku ra¦makura»} #まっくら
+けっこん　{*«kekkon¦kekkon¦ke k ko n¦kekkonn»|«kekon¦kekon¦ke ko n¦kekonn»} #けっこん
+らっかせい　{*«rakkasei¦rakkasei¦ra k ka se i¦rakkasei»|«rakasei¦rakasei¦ra ka se i¦rakasei»} #らっかせい
+いっしょ　{*«issyo¦issyo¦i s syo¦issyo»|«isyo¦isyo¦i syo¦isyo»} #いっしょ
+みっか　{*«mikka¦mikka¦mi k ka¦mikka»|«mika¦mika¦mi ka¦mika»} #みっか
 # ==== ローマ字 ここまで ====
 
 @ kosoado | 3 | こそあど言葉 | これ・それ・あれ・どれ。ものを 指す 言葉の 使い方と、指して いる もの。
