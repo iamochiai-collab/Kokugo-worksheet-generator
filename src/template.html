@@ -462,6 +462,40 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .batch-form .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .batch-form .state { font-size: 13px; color: var(--ui-sub); min-height: 1.3em; }
 
+/* ===== おしらせ(アップデートの しょうかい。算数プリントと おなじ 形) ===== */
+.notice { border: 0; border-top: 6px solid #e5a000; border-radius: 18px; padding: 16px 18px 14px; max-width: 460px; width: calc(100% - 24px); max-height: calc(100dvh - 24px); overflow: auto; box-shadow: 0 14px 44px rgba(0,0,0,.3); color: var(--ui-ink); background: #fff; }
+.notice[open] { animation: ntIn .35s cubic-bezier(.34,1.5,.5,1); }
+@keyframes ntIn { from { transform: translateY(16px) scale(.94); opacity: 0; } }
+.notice::backdrop { background: rgba(20, 25, 40, 0.45); }
+.notice .nt-head { display: flex; align-items: flex-end; gap: 6px; }
+.notice .nt-htext { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.notice .nt-badge { background: linear-gradient(135deg, #ff8a3d, #e5484d); color: #fff; font-weight: bold; font-size: 15px; padding: 5px 14px 5px 12px; border-radius: 10px 999px 999px 10px; box-shadow: 0 3px 8px rgba(229,72,77,.3); letter-spacing: .04em; }
+.notice .nt-kind { font-size: 12px; color: #889; font-weight: bold; margin-top: 2px; }
+.notice h2 { margin: 0; font-size: 21px; line-height: 1.35; }
+.notice h2 span { display: inline-block; }
+.notice .nt-chara { flex: none; position: relative; width: 78px; height: 92px; margin: -6px -4px 0 0; }
+.notice .nt-chara .chara { position: absolute; inset: 0; animation: ntHop 2.4s ease-in-out infinite; }
+@keyframes ntHop { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-6px) rotate(-3deg); } 90% { transform: translateY(0); } }
+.notice .nt-bubble { position: absolute; right: 76px; top: -6px; white-space: nowrap; background: #fff; border: 2px solid var(--ui-ink); border-radius: 12px; padding: 3px 8px; font-size: 11.5px; font-weight: bold; z-index: 1; }
+.notice .nt-bubble::after { content: ""; position: absolute; right: -7px; top: 9px; border: 6px solid transparent; border-left-color: var(--ui-ink); border-right: 0; }
+@media (prefers-reduced-motion: reduce) { .notice .nt-chara .chara, .notice[open] { animation: none; } }
+.notice .nt-lead { margin: 6px 0 10px; font-size: 14.5px; line-height: 1.6; }
+.notice .nt-show { overflow: hidden; border-radius: 12px; border: 1.5px solid #d5d9e2; background: #f3f4f7; }
+.notice .nt-track { display: flex; transition: transform .45s cubic-bezier(.4,.1,.2,1); }
+.notice figure { flex: 0 0 100%; margin: 0; }
+.notice figure img { display: block; width: 100%; aspect-ratio: 780 / 500; object-fit: cover; background: #e9eaee; }
+.notice figcaption { padding: 8px 10px 10px; font-size: 14.5px; font-weight: bold; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; background: #fff; min-height: 3.4em; }
+.notice figcaption b { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-ink); color: #fff; display: grid; place-items: center; font-size: 14px; }
+.notice .nt-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.notice .nt-arr { width: 34px; height: 34px; border-radius: 999px; border: 1.5px solid #d5d9e2; background: #fff; font: inherit; font-size: 22px; font-weight: bold; color: var(--ui-ink); cursor: pointer; padding: 0 0 3px; }
+.notice .nt-dots { display: flex; gap: 7px; }
+.notice .nt-dots i { width: 9px; height: 9px; border-radius: 999px; background: #cfd4de; cursor: pointer; transition: width .3s, background .3s; }
+.notice .nt-dots i.on { width: 24px; background: var(--ui-ink); }
+.notice .nt-note { margin: 8px 0 10px; font-size: 12.5px; color: #667; line-height: 1.5; }
+.notice .nt-btns { display: flex; gap: 10px; }
+.notice .nt-btns button { flex: 1; font: inherit; font-size: 15px; font-weight: bold; padding: 11px 8px; border-radius: 10px; border: 1.5px solid var(--ui-ink); background: var(--ui-ink); color: #fff; cursor: pointer; }
+.notice .nt-btns button.secondary { background: #fff; color: var(--ui-ink); }
+.notice .nt-chara .chara { background-size: contain; background-repeat: no-repeat; background-position: center bottom; }
 /* ===== 宿題作り(画面の 右はしの つまみ → 何まい 作るか きめる → ふつうに プリントを えらんで「入れる」→ まとめて 印刷・PDF) ===== */
 .hw-tab { position: fixed; right: 0; top: 38%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 7px 12px 9px; border: 2px solid var(--gc); border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: var(--gc);
@@ -1487,6 +1521,25 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <button type="button" id="hw-pdf">PDF</button>
     </div>
   </form>
+</dialog>
+
+<!-- おしらせ(アップデートの しょうかい)。NOTICE.until まで ホームを ひらいた ときに 出す。「今後 表示しない」で もう 出さない -->
+<dialog class="notice" id="noticeDlg" aria-labelledby="ntTitle">
+  <div class="nt-head">
+    <div class="nt-htext"><span class="nt-badge">長期休み前に！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「宿題作り」が</span> <span>できました</span></h2></div>
+    <div class="nt-chara"><span class="nt-bubble">まとめて 作ろう！</span><span class="chara chara-hwhold" aria-hidden="true"></span></div>
+  </div>
+  <p class="nt-lead">えらんだ プリントを 1つの 宿題に まとめて、印刷・PDF に できます。冬休みの 宿題づくりに どうぞ。</p>
+  <div class="nt-show" id="ntShow">
+    <div class="nt-track">
+      <figure><img src="{{UI:how_hw1}}" alt="右はしの 宿題作りと、題と まい数を きめる 画面"><figcaption><b>1</b>右はしの「宿題作り」を おして、題と まい数を きめる</figcaption></figure>
+      <figure><img src="{{UI:how_hw2}}" alt="プリントの 画面の「＋ この プリントを 入れる」"><figcaption><b>2</b>いつもの ように プリントを 出して「＋ この プリントを 入れる」を おす</figcaption></figure>
+      <figure><img src="{{UI:how_hw3}}" alt="宿題作りの 一覧"><figcaption><b>3</b>そろったら「一覧・印刷」から まとめて 印刷・PDF。どの ページも「冬休みの 宿題 ①②③…」に なる</figcaption></figure>
+    </div>
+  </div>
+  <div class="nt-nav"><button type="button" class="nt-arr" data-d="-1" aria-label="まえ">‹</button><span class="nt-dots" id="ntDots"></span><button type="button" class="nt-arr" data-d="1" aria-label="つぎ">›</button></div>
+  <p class="nt-note">※ 入れた プリントは この 端末(ブラウザ)に ほぞん されます。たて書きの プリントは 入れられません。</p>
+  <div class="nt-btns"><button type="button" class="secondary" id="ntHide">今後 表示しない</button><button type="button" id="ntClose" autofocus>とじる</button></div>
 </dialog>
 
 <script>
@@ -5307,9 +5360,66 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     hwRender();
   }
 
+  /* ===== おしらせ(アップデートの しょうかい) =====
+     NOTICE.until を すぎたら 出さない。「とじる」は この タブの あいだ だけ、「今後 表示しない」は ずっと 出さない。
+     ?notice=1 を つけると いつでも 出せる(たしかめ用) */
+  const NOTICE = { id: "hw-2612", until: "2026-12-22T23:59:59+09:00" };
+  let ntIdx = 0, ntTimer = 0;
+  function ntGo(i, user) {
+    const d = $("noticeDlg"), n = d.querySelectorAll(".nt-track figure").length;
+    ntIdx = (i + n) % n;
+    d.querySelector(".nt-track").style.transform = `translateX(-${ntIdx * 100}%)`;
+    d.querySelectorAll("#ntDots i").forEach((x, k) => x.classList.toggle("on", k === ntIdx));
+    clearTimeout(ntTimer);
+    // じどうで めくる(じぶんで おしたら すこし ながく まつ)
+    if (d.open) ntTimer = setTimeout(() => ntGo(ntIdx + 1), user ? 6000 : 3500);
+  }
+  function showNotice(force) {
+    const d = $("noticeDlg"), key = "notice:" + NOTICE.id;
+    if (!force) {
+      if (Date.now() > Date.parse(NOTICE.until) || store.get(key) === "hide" || navigator.webdriver) return;
+      if (document.querySelector("dialog[open]")) return;
+      try { if (sessionStorage.getItem(key)) return; } catch (e) { /* 使えない ときは 毎回 出す */ }
+    }
+    $("ntDots").innerHTML = [...d.querySelectorAll(".nt-track figure")].map((_, k) => `<i data-k="${k}"></i>`).join("");
+    d.showModal();
+    ntGo(0);
+  }
+  function closeNotice(hide) {
+    const d = $("noticeDlg"), key = "notice:" + NOTICE.id;
+    if (hide) store.set(key, "hide");
+    try { sessionStorage.setItem(key, "1"); } catch (e) { /* なし */ }
+    clearTimeout(ntTimer);
+    d.close();
+  }
+  function noticeBind() {
+    $("ntClose").addEventListener("click", () => closeNotice(false));
+    $("ntHide").addEventListener("click", () => closeNotice(true));
+    $("noticeDlg").addEventListener("cancel", () => closeNotice(false));
+    $("noticeDlg").addEventListener("click", (e) => {
+      const a = e.target.closest(".nt-arr"), dot = e.target.closest("#ntDots i");
+      if (a) ntGo(ntIdx + Number(a.dataset.d), true);
+      else if (dot) ntGo(Number(dot.dataset.k), true);
+    });
+    // スワイプでも めくれる
+    const sh = $("ntShow");
+    let x0 = null;
+    sh.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    sh.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) ntGo(ntIdx + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    });
+    let force = false;
+    try { force = new URLSearchParams(location.search).get("notice") === "1"; } catch (e) { /* なし */ }
+    setTimeout(() => showNotice(force), 700);
+  }
+
   renderHome();
   bind();
   hwBind();
+  noticeBind();
 
 })();
 
