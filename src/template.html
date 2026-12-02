@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第57版(2026-12-02)">
+<meta name="app-version" content="第58版(2026-12-02)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -458,6 +458,56 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .batch-form .row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
 .batch-form .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .batch-form .state { font-size: 13px; color: var(--ui-sub); min-height: 1.3em; }
+
+/* ===== 宿題作り(画面の 右はしの つまみ → 何まい 作るか きめる → ふつうに プリントを えらんで「入れる」→ まとめて 印刷・PDF) ===== */
+.hw-tab { position: fixed; right: 0; top: 38%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 7px 12px 9px; border: 2px solid var(--gc); border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: var(--gc);
+  font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); writing-mode: vertical-rl; letter-spacing: 0.12em; }
+.hw-tab:hover { background: var(--gc-soft); }
+.hw-tab:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
+.hw-tab svg { width: 20px; height: 20px; flex: none; }
+.hw-tab .hw-tab-n { writing-mode: horizontal-tb; font-size: 12px; letter-spacing: 0; background: var(--gc); color: #fff; border-radius: 999px; padding: 1px 7px; }
+.hw-tab .hw-tab-n:empty { display: none; }
+.hw-bar { position: fixed; right: 12px; bottom: 12px; z-index: 41; width: min(340px, calc(100% - 24px)); background: #fff; color: var(--ui-ink);
+  border: 2px solid var(--gc); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); padding: 10px 12px; font-size: 14px; }
+.hw-bar-top { display: flex; align-items: baseline; gap: 8px; }
+.hw-bar-top b { font-size: 15px; color: var(--gc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.hw-bar-top span { font-weight: bold; white-space: nowrap; }
+.hw-meter { height: 8px; border-radius: 999px; background: var(--ui-line); margin: 6px 0 8px; overflow: hidden; }
+.hw-meter i { display: block; height: 100%; width: 0; background: var(--gc); border-radius: 999px; transition: width .25s; }
+.hw-bar-btns { display: flex; gap: 6px; }
+.hw-bar button, .hw-items button { font: inherit; font-weight: bold; border-radius: 10px; border: 2px solid var(--gc); background: var(--gc); color: #fff; cursor: pointer; }
+.hw-bar-btns button { flex: 1 1 auto; font-size: 14px; padding: 6px 8px; }
+.hw-bar button.secondary { background: #fff; color: var(--gc); }
+.hw-bar button:disabled { opacity: 0.4; cursor: default; }
+.hw-bar button:focus-visible, .hw-items button:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
+.hw-bar-msg { font-size: 12.5px; color: var(--ui-sub); margin-top: 6px; line-height: 1.45; }
+.hw-bar-msg:empty { display: none; }
+.hw-bar-msg.ok { color: #1f6b3a; font-weight: bold; }
+.hw-bar-msg.ng { color: #8a2d4a; }
+body[data-hw="1"] #sheets { padding-bottom: 150px; }
+.hw-dlg .batch-form input[type=text] { width: 100%; }
+.hw-dlg .hint { font-size: 13px; color: var(--ui-sub); line-height: 1.6; margin: 0; }
+.hw-dlg .hint b { color: var(--ui-ink); }
+.hw-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 46vh; overflow-y: auto; }
+.hw-items li { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1.5px solid var(--ui-line); border-radius: 10px; font-size: 14px; background: #fff; }
+.hw-items li.empty { border-style: dashed; color: var(--light); justify-content: center; }
+.hw-items .hw-no { flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; border: 1.5px solid var(--ui-ink); display: grid; place-items: center; font-size: 12px; font-weight: bold; }
+.hw-items .hw-name { flex: 1; min-width: 0; text-align: left; background: none !important; color: var(--ui-ink) !important; border: 0 !important; padding: 2px 4px !important;
+  font-weight: normal !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline dotted; text-underline-offset: 3px; }
+.hw-items .hw-name small { color: var(--ui-sub); margin-left: 6px; }
+.hw-items .hw-mv { flex: none; width: 30px; height: 30px; padding: 0; font-size: 13px; background: #fff; color: var(--gc); }
+.hw-items .hw-mv:disabled { opacity: 0.3; cursor: default; }
+.hw-items .hw-x { border-color: #b8455f; color: #b8455f; }
+.hw-dlg .check { flex-direction: row !important; align-items: center; gap: 6px; color: var(--ui-ink) !important; font-weight: normal !important; font-size: 14px !important; }
+.hw-dlg .check input { width: 16px !important; height: 16px; accent-color: var(--gc); }
+.batch-form button.hw-stop { background: #fff; border-color: #b8455f; color: #b8455f; margin-right: auto; }
+@media (max-width: 760px) {
+  .hw-tab { top: auto; bottom: 120px; padding: 10px 5px 10px 7px; font-size: 13px; }
+  body[data-hw="1"] .hw-tab { display: none; }
+  .hw-bar { right: 8px; left: 8px; bottom: 8px; width: auto; }
+}
+@media print { .hw-tab, .hw-bar { display: none !important; } body[data-hw="1"] #sheets { padding-bottom: 0; } }
 
 /* ===== プリント ===== */
 #sheets { padding: 18px 0 60px; }
@@ -1367,6 +1417,63 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <button type="button" class="secondary" id="b-make">画面に 出す</button>
       <button type="button" class="secondary" id="b-jpg">JPG(zip)</button>
       <button type="button" id="b-pdf">PDF</button>
+    </div>
+  </form>
+</dialog>
+
+<button type="button" class="hw-tab" id="hw-tab" aria-haspopup="dialog" title="何まいかの プリントを えらんで、1つの 宿題に まとめます">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+  <span>宿題作り</span><span class="hw-tab-n" id="hw-tab-n"></span>
+</button>
+<div class="hw-bar" id="hw-bar" hidden role="region" aria-label="宿題作り">
+  <div class="hw-bar-top"><b id="hw-bar-title"></b><span id="hw-bar-count"></span></div>
+  <div class="hw-meter" aria-hidden="true"><i id="hw-meter"></i></div>
+  <div class="hw-bar-btns">
+    <button type="button" id="hw-add">＋ この プリントを 入れる</button>
+    <button type="button" class="secondary" id="hw-open">一覧・印刷</button>
+  </div>
+  <div class="hw-bar-msg" id="hw-bar-msg" aria-live="polite"></div>
+</div>
+
+<dialog class="batch hw-dlg" id="hw-start">
+  <form class="batch-form" method="dialog">
+    <h2><span class="chara chara-idea" aria-hidden="true"></span>宿題作り</h2>
+    <p class="hint">何まいかの プリントを えらんで、1つの 宿題に まとめます。<br>
+      ① 題と まい数を きめる → ② いつもの ように プリントを 出して <b>「＋ この プリントを 入れる」</b>を おす → ③ そろったら <b>「一覧・印刷」</b>から まとめて 印刷・PDF。</p>
+    <label>題(どの ページの 上にも 出ます)
+      <input type="text" id="hw-title" maxlength="20" value="冬休みの 宿題">
+    </label>
+    <div class="row">
+      <label>何まい 作る？
+        <input type="number" id="hw-n" min="1" max="60" value="10">
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" class="secondary" id="hw-start-close">とじる</button>
+      <button type="button" id="hw-go">はじめる</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="batch hw-dlg" id="hw-list">
+  <form class="batch-form" method="dialog">
+    <h2><span class="chara chara-cheer" aria-hidden="true"></span>宿題作り の 一覧</h2>
+    <div class="row">
+      <label style="flex:1;min-width:180px">題
+        <input type="text" id="hw-title2" maxlength="20">
+      </label>
+      <label>まい数
+        <input type="number" id="hw-n2" min="1" max="60">
+      </label>
+    </div>
+    <ol class="hw-items" id="hw-items"></ol>
+    <label class="check"><input type="checkbox" id="hw-ans"> 答えの ページを うしろに まとめて つける</label>
+    <div class="state" id="hw-state"></div>
+    <div class="actions">
+      <button type="button" class="hw-stop" id="hw-stop">宿題作りを やめる</button>
+      <button type="button" class="secondary" id="hw-list-close">とじる</button>
+      <button type="button" class="secondary" id="hw-show">画面に 出す・印刷</button>
+      <button type="button" id="hw-pdf">PDF</button>
     </div>
   </form>
 </dialog>
@@ -4191,6 +4298,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/02", t: "宿題作り:右はしの「宿題作り」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "宿題作り", hw: true },
     { d: "26/12/02", t: "ローマ字:パソコンで 打つ ときと 同じ 書き方(kinou・tenninn)も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "kana" } },
     { d: "26/12/02", t: "ことばの きまり:どの 単元も 問題を 8まいぶん 以上に ふやし(約2,800問)、続けて 8まい 作っても ぜんぶ ちがう 問題に", g: 4, sel: '.km-card[data-topic="keigo"]' },
     { d: "26/12/02", t: "かきかた:書く ますを はばいっぱいに ふやせる(えらべる)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "おかめいんこ", ykn: "full" } },
@@ -4238,11 +4346,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const tag = c.tag || (c.tab === "domain" ? "分野べつ" : c.g === 0 ? "ようじ" : c.g ? BANKS[c.g - 1].label : "");
       const tc = c.tab === "domain" ? "#2f67b1" : c.g != null ? GRADE_COLORS[c.g] : "";
       const inner = `<span class="nw-date">${esc(c.d)}</span>${tag ? `<span class="nw-tag"${tc ? ` style="--tc:${tc}"` : ""}>${esc(tag)}</span>` : ""}<span class="nw-text">${esc(c.t)}</span>`;
-      const link = c.sel || c.tab;
-      return `<li>${link ? `<button type="button" class="nw-row" data-ci="${i}">${inner}<span class="nw-go">${c.tab ? "ひらく" : "つくる"} ›</span></button>` : `<div class="nw-row">${inner}</div>`}</li>`;
+      const link = c.sel || c.tab || c.hw;
+      return `<li>${link ? `<button type="button" class="nw-row" data-ci="${i}">${inner}<span class="nw-go">${c.tab || c.hw ? "ひらく" : "つくる"} ›</span></button>` : `<div class="nw-row">${inner}</div>`}</li>`;
     }).join("")}</ul>`;
   }
   function goChange(c) {
+    if (c.hw) { if (hw) hwListOpen(); else hwStartOpen(); return; }
     if (c.tab) {
       if (c.domain) store.set("domain", c.domain);
       goTab(c.tab);
@@ -4900,8 +5009,20 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     libsReady = true;
   }
 
+  // html2canvas は グラデーションの 線(ローマ字の 4本線)で 止まる ことが あるので、うつしの 中だけ ふつうの 線(border)に かえる
+  const H2C_LINES = [
+    "top:0.8mm;height:3.22mm;border-top:0.22mm solid #9a9a9a;border-bottom:0.22mm dashed #9a9a9a",
+    "top:9.25mm;height:2.97mm;border-top:0.35mm solid #333;border-bottom:0.22mm solid #9a9a9a"];
   // html2canvas は zoom を うまく かけないので、うつしの 中だけ「下が あいたら 大きく」の zoom を transform に かえる
   function zoomToTransform(doc) {
+    for (const el of doc.querySelectorAll(".km-4l")) {
+      el.style.background = "none";
+      for (const css of H2C_LINES) {
+        const d = doc.createElement("i");
+        d.style.cssText = "position:absolute;left:0;right:0;box-sizing:border-box;display:block;" + css;
+        el.prepend(d);
+      }
+    }
     for (const k of doc.querySelectorAll(".sheet[data-fz] > *")) {
       const z = Number(k.style.zoom);
       if (!(z > 1)) continue;
@@ -4926,6 +5047,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       loadLibs();
       show(n, seed);
       $("batch").showModal();
+      const name = `kokugo-${gradeLabel(state.grade)}-${state.grade === 0 ? state.ykind : state.kind}-seed${seed}`;
+      await exportSheets(format, name, stateEl);
+    } catch (err) {
+      stateEl.textContent = "うまく いきませんでした: " + err.message;
+    }
+  }
+  // 画面に 出て いる プリントを 画像に して、PDF か JPG(zip)に する
+  async function exportSheets(format, name, stateEl) {
+    {
       const sheets = [...document.querySelectorAll("#sheets .sheet")];
       for (const el of sheets) el.style.transform = "";
       const canvases = [];
@@ -4934,7 +5064,6 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         await new Promise((r) => setTimeout(r, 0));
         canvases.push(await window.html2canvas(sheets[i], { scale: 2, backgroundColor: "#fff", onclone: zoomToTransform }));
       }
-      const name = `kokugo-${gradeLabel(state.grade)}-${state.grade === 0 ? state.ykind : state.kind}-seed${seed}`;
       if (format === "pdf") {
         const { jsPDF } = window.jspdf;
         const land = document.body.dataset.orient === "l";
@@ -4959,13 +5088,202 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       stateEl.textContent = "できました。";
       fitWidth();
-    } catch (err) {
-      stateEl.textContent = "うまく いきませんでした: " + err.message;
     }
+  }
+
+  /* ===== 宿題作り =====
+     右はしの「宿題作り」→ 題と まい数を きめる → いつもの ように プリントを 出して「＋ この プリントを 入れる」
+     → 「一覧・印刷」で ならびを かえて、まとめて 画面に 出す(印刷)・PDF。
+     入れた プリントは 設定と シードを この 端末に ほぞん して おき、出す ときに 作りなおす(同じ 問題に なる)。
+     どの ページも 上の 題が「(題) ①②③…」の 通し番号に なる。よこ向きの 紙(たて書き)の プリントは 入れられない。 */
+  const HW_MAX = 60;
+  function hwLoad() {
+    try {
+      const o = JSON.parse(store.get("hw") || "null");
+      if (o && Array.isArray(o.items) && o.n > 0) return o;
+    } catch (e) { /* こわれて いたら なし */ }
+    return null;
+  }
+  let hw = hwLoad();
+  const hwSave = () => store.set("hw", hw ? JSON.stringify(hw) : "");
+  const isLand = (st) => (st.grade === 0 ? st.ytate === "v" && TATE_KINDS.includes(st.ykind)
+    : st.kind === "long" && !st.nRead && !st.nWrite && st.stdir === "v");
+  let hwMsgTimer = 0;
+  function hwMsg(t, cls) {
+    const el = $("hw-bar-msg");
+    el.textContent = t || "";
+    el.className = "hw-bar-msg" + (cls ? " " + cls : "");
+    clearTimeout(hwMsgTimer);
+    if (t && cls === "ok") hwMsgTimer = setTimeout(() => hwRender(), 4000);
+  }
+  function hwRender() {
+    document.body.dataset.hw = hw ? "1" : "";
+    $("hw-bar").hidden = !hw;
+    $("hw-tab-n").textContent = hw ? `${hw.items.length}/${hw.n}` : "";
+    if (!hw) return;
+    const k = hw.items.length, full = k >= hw.n, onSheet = document.body.dataset.view === "sheet";
+    $("hw-bar-title").textContent = hw.title || "宿題";
+    $("hw-bar-count").textContent = `${k} / ${hw.n} まい`;
+    $("hw-meter").style.width = `${Math.min(100, (k / hw.n) * 100)}%`;
+    const add = $("hw-add");
+    add.disabled = full || !onSheet;
+    add.textContent = full ? "そろいました" : "＋ この プリントを 入れる";
+    if (!$("hw-bar-msg").classList.contains("ok") && !$("hw-bar-msg").classList.contains("ng") || !$("hw-bar-msg").textContent) {
+      hwMsg(full ? "「一覧・印刷」から まとめて 印刷・PDF に できます。"
+        : onSheet ? "この プリントで よければ「入れる」。ちがう 問題に したい ときは「べつの問題」。"
+        : "メニューから プリントを えらんで 出すと、入れられます。");
+    }
+  }
+  function hwStartOpen() {
+    $("hw-title").value = (hw && hw.title) || "冬休みの 宿題";
+    $("hw-n").value = String((hw && hw.n) || 10);
+    $("hw-start").showModal();
+  }
+  function hwAdd() {
+    if (!hw || document.body.dataset.view !== "sheet") return;
+    readControls();
+    if (hw.items.length >= hw.n) { hwMsg(`もう ${hw.n}まい そろって います。まい数は「一覧・印刷」で ふやせます。`, "ng"); return; }
+    if (isLand(state)) { hwMsg("たて書き(よこ向きの 紙)の プリントは 宿題作りに 入れられません。よこ書きに してから 入れて ください。", "ng"); return; }
+    const st = JSON.parse(JSON.stringify(state));
+    const key = JSON.stringify(st);
+    if (hw.items.some((it) => JSON.stringify(it.st) === key)) { hwMsg("この プリントは もう 入って います。「べつの問題」で 問題を かえると 入れられます。", "ng"); return; }
+    hw.items.push({ st, model: $("f-model").checked, anslist: $("f-anslist").checked });
+    hwSave();
+    const k = hw.items.length;
+    hwRender();
+    hwMsg(k >= hw.n ? `${k}まいめに 入れました。${hw.n}まい そろいました！` : `${k}まいめに 入れました。あと ${hw.n - k}まい。`, "ok");
+    if (k >= hw.n) setTimeout(hwListOpen, 500);
+  }
+  function hwListRender() {
+    $("hw-title2").value = hw.title;
+    $("hw-n2").value = String(hw.n);
+    $("hw-n2").min = String(Math.max(1, hw.items.length));
+    const rows = hw.items.map((it, i) => {
+      const g = it.st.grade, stars = favStars(it.st);
+      return `<li><span class="hw-no">${i + 1}</span><span class="nw-tag" style="--tc:${GRADE_COLORS[g]}">${esc(gradeLabel(g))}</span>` +
+        `<button type="button" class="hw-name" data-hv="${i}" title="この プリントを 見る">${esc(favName(it.st))}<small>${stars ? stars + " ・ " : ""}シード ${it.st.seed}</small></button>` +
+        `<button type="button" class="hw-mv" data-hu="${i}" aria-label="上へ" ${i ? "" : "disabled"}>▲</button>` +
+        `<button type="button" class="hw-mv" data-hd="${i}" aria-label="下へ" ${i < hw.items.length - 1 ? "" : "disabled"}>▼</button>` +
+        `<button type="button" class="hw-mv hw-x" data-hx="${i}" aria-label="はずす">×</button></li>`;
+    });
+    const rest = hw.n - hw.items.length;
+    if (rest > 0) rows.push(`<li class="empty">あと ${rest}まい えらべます</li>`);
+    $("hw-items").innerHTML = rows.join("");
+    $("hw-show").disabled = $("hw-pdf").disabled = !hw.items.length;
+  }
+  function hwListOpen() {
+    if (!hw) { hwStartOpen(); return; }
+    hwListRender();
+    $("hw-state").textContent = hw.items.length < hw.n ? `まだ ${hw.n - hw.items.length}まい 足りませんが、入って いる ぶんだけ でも 出せます。` : "";
+    $("hw-stop").textContent = "宿題作りを やめる";
+    $("hw-stop").dataset.sure = "";
+    if (!$("hw-list").open) $("hw-list").showModal();
+  }
+  // 1まいの 見出しを「題 ①」に かえる
+  function hwRetitle(html, no) {
+    const t = document.createElement("template");
+    t.innerHTML = html;
+    const sh = t.content.querySelector(".sheet");
+    if (sh) {
+      const lab = sh.querySelector(".sheet-head .label"), n = sh.querySelector(".sheet-head .no");
+      if (lab && hw.title) lab.textContent = hw.title;
+      if (n) n.textContent = String(no);
+    }
+    return t.innerHTML;
+  }
+  function hwPages(withAns) {
+    const probs = [], anss = [];
+    const el = { m: $("f-model"), a: $("f-ans"), l: $("f-anslist") };
+    const keep = { m: el.m.checked, a: el.a.checked, l: el.l.checked };
+    try {
+      hw.items.forEach((it, i) => {
+        el.m.checked = !!it.model; el.a.checked = !!withAns; el.l.checked = !!it.anslist;
+        const ps = withState(() => { Object.assign(state, it.st); return pages(1, it.st.seed); }) || [];
+        if (ps[0]) probs.push(hwRetitle(ps[0], i + 1));
+        ps.slice(1).forEach((h) => anss.push(hwRetitle(h, i + 1)));
+      });
+    } finally {
+      el.m.checked = keep.m; el.a.checked = keep.a; el.l.checked = keep.l;
+    }
+    return probs.concat(anss);
+  }
+  function hwShow() {
+    document.body.dataset.orient = "";
+    PAGE_STYLE.textContent = "";
+    $("sheets").innerHTML = hwPages($("hw-ans").checked).join("");
+    goSheet();
+    fixZoom($("sheets"));
+    fillSheets($("sheets"));
+    fitWidth();
+    window.scrollTo(0, 0);
+    const n = $("sheets").querySelectorAll(".sheet").length;
+    setMsg(`宿題「${hw.title || "宿題"}」を 出しました(${n}ページ)。「印刷」で まとめて 印刷 できます。`);
+  }
+  const hwFile = () => (hw.title || "宿題").replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "") || "宿題";
+  async function hwPdf() {
+    const stEl = $("hw-state");
+    try {
+      stEl.textContent = "道具を よみこんでいます…";
+      loadLibs();
+      hwShow();
+      await exportSheets("pdf", hwFile(), stEl);
+    } catch (err) {
+      stEl.textContent = "うまく いきませんでした: " + err.message;
+    }
+  }
+  function hwBind() {
+    $("hw-tab").addEventListener("click", () => (hw ? hwListOpen() : hwStartOpen()));
+    $("hw-start-close").addEventListener("click", () => $("hw-start").close());
+    $("hw-go").addEventListener("click", () => {
+      const n = Math.max(1, Math.min(HW_MAX, Math.round(Number($("hw-n").value) || 10)));
+      hw = { title: $("hw-title").value.trim(), n, items: (hw && hw.items) || [] };
+      hwSave();
+      $("hw-start").close();
+      hwMsg("");
+      hwRender();
+    });
+    $("hw-add").addEventListener("click", hwAdd);
+    $("hw-open").addEventListener("click", hwListOpen);
+    $("hw-list-close").addEventListener("click", () => $("hw-list").close());
+    $("hw-title2").addEventListener("change", () => { hw.title = $("hw-title2").value.trim(); hwSave(); hwRender(); });
+    $("hw-n2").addEventListener("change", () => {
+      const v = Math.round(Number($("hw-n2").value) || hw.n);
+      if (v < hw.items.length) $("hw-state").textContent = `いま ${hw.items.length}まい 入って いるので、それより 少なく するには 先に はずして ください。`;
+      hw.n = Math.max(hw.items.length, 1, Math.min(HW_MAX, v));
+      hwSave(); hwListRender(); hwRender();
+    });
+    $("hw-items").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const a = hw.items, d = b.dataset;
+      if (d.hu) { const i = +d.hu; [a[i - 1], a[i]] = [a[i], a[i - 1]]; }
+      else if (d.hd) { const i = +d.hd; [a[i + 1], a[i]] = [a[i], a[i + 1]]; }
+      else if (d.hx) a.splice(+d.hx, 1);
+      else if (d.hv) {
+        const it = a[+d.hv];
+        $("hw-list").close();
+        goFav({ st: it.st, model: it.model, ans: $("f-ans").checked, anslist: it.anslist });
+        return;
+      }
+      hwSave(); hwListRender(); hwRender();
+    });
+    $("hw-show").addEventListener("click", () => { $("hw-list").close(); hwShow(); });
+    $("hw-pdf").addEventListener("click", hwPdf);
+    $("hw-stop").addEventListener("click", () => {
+      const b = $("hw-stop");
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "もう一度 おすと 消えます"; return; }
+      hw = null; hwSave();
+      $("hw-list").close();
+      hwMsg(""); hwRender();
+    });
+    // 画面(メニュー / プリント)が かわったら「入れる」を つかえるか かえる
+    new MutationObserver(() => hwRender()).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+    hwRender();
   }
 
   renderHome();
   bind();
+  hwBind();
 
 })();
 
