@@ -953,6 +953,9 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 /* かきかた(たて書き。右から) */
 .kk-wp { display: flex; flex-direction: column; align-items: center; }
 .kk-wp.side { flex-direction: row; align-items: flex-start; }
+.kk-area:not(.lt) .kk-wp.side { flex-direction: row-reverse; }
+.kk-rows.rev .kk-row { flex-direction: row-reverse; }
+.kk-rows.rev .kk-row .kk-c + .kk-c { margin-left: 0; margin-right: -1.4px; }
 /* かきかたの ことばごと:紙の ふちを せまく して 字を たくさん 入れる */
 .sheet.yj-kakikata.kk-tight { padding: 8mm; }
 .sheet.yj-kakikata.kk-tight .yj-h { margin-top: 3mm; }
@@ -1162,8 +1165,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <span class="an-tools"><button type="button" id="b-box" class="secondary">えらんだ 字を □に する</button>
       <small>れい: なん[だ]ろう ／ [学校(がっこう)]に いく … ( ) の 中は ふりがな</small></span>
   </label>
-  <label class="sheet-only yj-only">お手本の いち
-    <select id="f-ypos"><option value="l">左(右へ なぞる・右ききに 見やすい)</option><option value="r">右(たて書きの じゅん・左へ)</option></select>
+  <label class="sheet-only yj-only">きき手(お手本の いち)
+    <select id="f-ypos"><option value="l">右きき(お手本が 左・右へ 書く)</option><option value="rr">左きき(お手本が 右・左へ 書く)</option><option value="r">お手本が 上(1字ずつ たてに・右から ならぶ)</option></select>
   </label>
   <label class="sheet-only yj-only">書く ます
     <select id="f-ykn"><option value="full">はばいっぱい(行も つめる)</option><option value="2">2つ(前の 形)</option></select>
@@ -4073,7 +4076,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.text = String(ytext || "").replace(/\r/g, "").slice(0, 300);
       s.layout = ["char", "word", "otehon", "trace", "anaume"].includes(ylayout) ? ylayout : "char";
       s.dir = ydir === "h" ? "h" : "v";
-      s.pos = ypos === "r" ? "r" : "l";
+      s.pos = ypos === "r" ? "r" : ypos === "rr" ? "rr" : "l";
       s.kn = ykn === "2" ? "2" : "full";
       s.pic = ypic === "on" && ["word", "otehon"].includes(s.layout);
       s.land = ypaper === "l" && ["word", "otehon"].includes(s.layout);
@@ -4290,7 +4293,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const lines = s.text.split("\n").map((l) => l.replace(/[\s\u3000]+/g, "")).filter(Boolean);
     const pagesOut = [];
     const fit = (k) => Math.max(1, k);
-    if (s.layout === "char" && s.pos === "l") {
+    if (s.layout === "char" && s.pos !== "r") {
       // お手本が 左: 1字が 1ぎょう(左から お手本・書き順・うすい 字・書く・書く)。右へ なぞって いく
       // 書く ます「はばいっぱい」:1行に 入るだけ 書く ますを ふやし(小 9ます・中 6ます。大は 5ます)、行の あいだも せまく。
       // 「2つ」:お手本・書き順・うすい 字・書く 2つ(前の 形)
@@ -4299,14 +4302,17 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const nCell = full ? Math.max(5, Math.floor(AW / B)) : 5;
       const kinds = ["model", "order", "light"].concat(Array(nCell - 3).fill("blank"));
       const list = chars.length ? chars : Array(3).fill("");
+      // さいごの ページが あまったら、字を はじめから くりかえして 下まで うめる
+      for (let k = 0; chars.length && list.length % per; k++) list.push(chars[k % chars.length]);
       for (let p = 0; p < list.length; p += per)
-        pagesOut.push(`<div class="kk-rows" style="gap:${gap.toFixed(1)}mm">` + list.slice(p, p + per).map((ch) =>
+        pagesOut.push(`<div class="kk-rows${s.pos === "rr" ? " rev" : ""}" style="gap:${gap.toFixed(1)}mm">` + list.slice(p, p + per).map((ch) =>
           `<div class="kk-row">${kinds.map((k) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>`);
     } else if (s.layout === "char") {
       // 1字が 1れつ(上から お手本・書き順・うすい 字・書く・書く)。右から ならべる
       const chars = lines.join("").split("");
       const gap = B * 0.38, cols = fit(Math.floor((AW + gap) / (B + gap))), bands = fit(Math.floor((AH + 8) / (5 * B + 8)));
       const per = cols * bands, list = chars.length ? chars : Array(Math.min(per, cols)).fill("");
+      for (let k = 0; chars.length && list.length % per; k++) list.push(chars[k % chars.length]);
       for (let p = 0; p < list.length; p += per) {
         const pg = list.slice(p, p + per);
         let h = "";
@@ -4338,7 +4344,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       const picBox = (g) => {
         const src = g.first ? ypicSrc(g.w) : "";
-        return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;${s.land ? "margin-right" : "margin-bottom"}:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
+        return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;${s.land ? (s.pos === "l" ? "margin-right" : "margin-left") : "margin-bottom"}:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
       };
       const band = (gs) => { const kinds2 = kindsFor(gs.length); return `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((g) =>
         (s.pic ? `<div class="kk-wp${s.land ? " side" : ""}">${picBox(g)}` : "") +
@@ -4376,7 +4382,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           `<div class="kk-col">${cs.map((ch) => kakiCell(ch, "order", s, B)).join("")}</div>`).join("") + `</div>`);
       }
     }
-    return pagesOut.map((h, k) => head(k) + `<div class="kk-area${s.pos === "l" || s.land ? " lt" : ""}">${h}</div>` + foot).join("");
+    return pagesOut.map((h, k) => head(k) + `<div class="kk-area${s.pos === "l" ? " lt" : ""}">${h}</div>` + foot).join("");
   }
   function youjiSheetHtml(s, opt) {
     const ans = !!opt.answer;
@@ -4880,8 +4886,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       // あなうめ の ときは 書き順の しるしは つかわない。かわりに □の ボタンと むき
       const anK = state.ykind === "kakikata" && state.ylayout === "anaume";
       $("f-ydir").value = state.ydir;
+      // 「お手本が 上」は 1字ずつ だけ。ほかの ならべ方では 左きき として あつかう
+      const charL = state.ylayout === "char";
+      if (!charL && state.ypos === "r") state.ypos = "rr";
+      $("f-ypos").querySelector('option[value="r"]').hidden = !charL;
       $("f-ypos").value = state.ypos;
-      $("f-ypos").closest("label").hidden = state.ykind !== "kakikata" || anK;
+      $("f-ypos").closest("label").hidden = state.ykind !== "kakikata" || anK || state.ylayout === "trace";
       $("f-ykn").value = state.ykn;
       $("f-ypic").value = state.ypic || "none";
       const picOk = state.ykind === "kakikata" && ["word", "otehon"].includes(state.ylayout);
@@ -4891,7 +4901,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("yp-box").hidden = !picOk || state.ypic !== "on";
       if (!$("yp-box").hidden) ypRender();
       // 書く ますの かずは「1字ずつ」で お手本が 左の ときだけ
-      $("f-ykn").closest("label").hidden = state.ykind !== "kakikata" || state.ylayout !== "char" || state.ypos !== "l";
+      $("f-ykn").closest("label").hidden = state.ykind !== "kakikata" || state.ylayout !== "char" || state.ypos === "r";
       $("f-ydir").closest("label").hidden = !anK;
       document.querySelector(".an-tools").hidden = !anK;
       $("f-ynum").closest("label").hidden = state.ykind !== "kakikata" || anK;
@@ -5676,6 +5686,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/03", t: "かきかた:右きき(お手本が 左)・左きき(お手本が 右)を えらべる。ページの 下まで くりかえして うめる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ", ypos: "rr" } },
     { d: "26/12/03", t: "かきかた(ことばごと):よはくを せまく して 1まいに 入る ことばを ふやし、あまった はばに 書く ますを たす。A4 よこ(絵は 左はし)も えらべる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご\nみかん", ylayout: "word", ypic: "on", ypaper: "l", ysize: "s" } },
     { d: "26/12/03", t: "かきかた:ことばごとに 絵・写真を つけられる(入って いる 絵か、すきな 写真を えらぶ)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご", ylayout: "word", ypic: "on" } },
     { d: "26/12/02", t: "まとめて宿題:右はしの「まとめて宿題」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "まとめて宿題", hw: true },
