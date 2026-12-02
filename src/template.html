@@ -496,7 +496,7 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .notice .nt-btns button { flex: 1; font: inherit; font-size: 15px; font-weight: bold; padding: 11px 8px; border-radius: 10px; border: 1.5px solid var(--ui-ink); background: var(--ui-ink); color: #fff; cursor: pointer; }
 .notice .nt-btns button.secondary { background: #fff; color: var(--ui-ink); }
 .notice .nt-chara .chara { background-size: contain; background-repeat: no-repeat; background-position: center bottom; }
-/* ===== 宿題作り(画面の 右はしの つまみ → 何まい 作るか きめる → ふつうに プリントを えらんで「入れる」→ まとめて 印刷・PDF) ===== */
+/* ===== まとめて宿題(画面の 右はしの つまみ → 何まい 作るか きめる → ふつうに プリントを えらんで「入れる」→ まとめて 印刷・PDF) ===== */
 .hw-tab { position: fixed; right: 0; top: 38%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 7px 12px 9px; border: 2px solid var(--gc); border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: var(--gc);
   font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); line-height: 1.25; }
@@ -1467,9 +1467,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <button type="button" class="hw-tab" id="hw-tab" aria-haspopup="dialog" title="何まいかの プリントを えらんで、1つの 宿題に まとめます">
   <span class="chara chara-hwhold hw-tab-chara" aria-hidden="true"></span>
-  <span class="hw-tab-t">宿題作り</span><span class="hw-tab-n" id="hw-tab-n"></span>
+  <span class="hw-tab-t">まとめて宿題</span><span class="hw-tab-n" id="hw-tab-n"></span>
 </button>
-<div class="hw-bar" id="hw-bar" hidden role="region" aria-label="宿題作り">
+<div class="hw-bar" id="hw-bar" hidden role="region" aria-label="まとめて宿題">
   <span class="chara chara-hwhold hw-bar-chara" id="hw-bar-chara" aria-hidden="true"></span>
   <div class="hw-bar-top"><b id="hw-bar-title"></b><span id="hw-bar-count"></span></div>
   <div class="hw-meter" aria-hidden="true"><i id="hw-meter"></i></div>
@@ -1482,7 +1482,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <dialog class="batch hw-dlg" id="hw-start">
   <form class="batch-form" method="dialog">
-    <h2><span class="chara chara-hwhold" aria-hidden="true"></span>宿題作り</h2>
+    <h2><span class="chara chara-hwhold" aria-hidden="true"></span>まとめて宿題</h2>
     <p class="hint">何まいかの プリントを えらんで、1つの 宿題に まとめます。<br>
       ① 題と まい数を きめる → ② いつもの ように プリントを 出して <b>「＋ この プリントを 入れる」</b>を おす → ③ そろったら <b>「一覧・印刷」</b>から まとめて 印刷・PDF。</p>
     <label>題(どの ページの 上にも 出ます)
@@ -1502,7 +1502,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <dialog class="batch hw-dlg" id="hw-list">
   <form class="batch-form" method="dialog">
-    <h2><span class="chara chara-hwhold" id="hw-list-chara" aria-hidden="true"></span>宿題作り の 一覧</h2>
+    <h2><span class="chara chara-hwhold" id="hw-list-chara" aria-hidden="true"></span>まとめて宿題 の 一覧</h2>
     <div class="row">
       <label style="flex:1;min-width:180px">題
         <input type="text" id="hw-title2" maxlength="20">
@@ -1515,7 +1515,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <label class="check"><input type="checkbox" id="hw-ans"> 答えの ページを うしろに まとめて つける</label>
     <div class="state" id="hw-state"></div>
     <div class="actions">
-      <button type="button" class="hw-stop" id="hw-stop">宿題作りを やめる</button>
+      <button type="button" class="hw-stop" id="hw-stop">まとめて宿題を やめる</button>
       <button type="button" class="secondary" id="hw-list-close">とじる</button>
       <button type="button" class="secondary" id="hw-show">画面に 出す・印刷</button>
       <button type="button" id="hw-pdf">PDF</button>
@@ -1526,15 +1526,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 <!-- おしらせ(アップデートの しょうかい)。NOTICE.until まで ホームを ひらいた ときに 出す。「今後 表示しない」で もう 出さない -->
 <dialog class="notice" id="noticeDlg" aria-labelledby="ntTitle">
   <div class="nt-head">
-    <div class="nt-htext"><span class="nt-badge">長期休み前に！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「宿題作り」が</span> <span>できました</span></h2></div>
+    <div class="nt-htext"><span class="nt-badge">長期休み前に！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「まとめて宿題」が</span> <span>できました</span></h2></div>
     <div class="nt-chara"><span class="nt-bubble">まとめて 作ろう！</span><span class="chara chara-hwhold" aria-hidden="true"></span></div>
   </div>
   <p class="nt-lead">えらんだ プリントを 1つの 宿題に まとめて、印刷・PDF に できます。冬休みの 宿題づくりに どうぞ。</p>
   <div class="nt-show" id="ntShow">
     <div class="nt-track">
-      <figure><img src="{{UI:how_hw1}}" alt="右はしの 宿題作りと、題と まい数を きめる 画面"><figcaption><b>1</b>右はしの「宿題作り」を おして、題と まい数を きめる</figcaption></figure>
+      <figure><img src="{{UI:how_hw1}}" alt="右はしの まとめて宿題と、題と まい数を きめる 画面"><figcaption><b>1</b>右はしの「まとめて宿題」を おして、題と まい数を きめる</figcaption></figure>
       <figure><img src="{{UI:how_hw2}}" alt="プリントの 画面の「＋ この プリントを 入れる」"><figcaption><b>2</b>いつもの ように プリントを 出して「＋ この プリントを 入れる」を おす</figcaption></figure>
-      <figure><img src="{{UI:how_hw3}}" alt="宿題作りの 一覧"><figcaption><b>3</b>そろったら「一覧・印刷」から まとめて 印刷・PDF。どの ページも「冬休みの 宿題 ①②③…」に なる</figcaption></figure>
+      <figure><img src="{{UI:how_hw3}}" alt="まとめて宿題の 一覧"><figcaption><b>3</b>そろったら「一覧・印刷」から まとめて 印刷・PDF。どの ページも「冬休みの 宿題 ①②③…」に なる</figcaption></figure>
     </div>
   </div>
   <div class="nt-nav"><button type="button" class="nt-arr" data-d="-1" aria-label="まえ">‹</button><span class="nt-dots" id="ntDots"></span><button type="button" class="nt-arr" data-d="1" aria-label="つぎ">›</button></div>
@@ -4362,7 +4362,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/02", t: "宿題作り:右はしの「宿題作り」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "宿題作り", hw: true },
+    { d: "26/12/02", t: "まとめて宿題:右はしの「まとめて宿題」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "まとめて宿題", hw: true },
     { d: "26/12/02", t: "ローマ字:パソコンで 打つ ときと 同じ 書き方(kinou・tenninn)も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "kana" } },
     { d: "26/12/02", t: "ことばの きまり:どの 単元も 問題を 8まいぶん 以上に ふやし(約2,800問)、続けて 8まい 作っても ぜんぶ ちがう 問題に", g: 4, sel: '.km-card[data-topic="keigo"]' },
     { d: "26/12/02", t: "かきかた:書く ますを はばいっぱいに ふやせる(えらべる)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "おかめいんこ", ykn: "full" } },
@@ -5155,8 +5155,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
   }
 
-  /* ===== 宿題作り =====
-     右はしの「宿題作り」→ 題と まい数を きめる → いつもの ように プリントを 出して「＋ この プリントを 入れる」
+  /* ===== まとめて宿題 =====
+     右はしの「まとめて宿題」→ 題と まい数を きめる → いつもの ように プリントを 出して「＋ この プリントを 入れる」
      → 「一覧・印刷」で ならびを かえて、まとめて 画面に 出す(印刷)・PDF。
      入れた プリントは 設定と シードを この 端末に ほぞん して おき、出す ときに 作りなおす(同じ 問題に なる)。
      どの ページも 上の 題が「(題) ①②③…」の 通し番号に なる。よこ向きの 紙(たて書き)の プリントは 入れられない。 */
@@ -5218,7 +5218,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (!hw || document.body.dataset.view !== "sheet") return;
     readControls();
     if (hw.items.length >= hw.n) { hwMsg(`もう ${hw.n}まい そろって います。まい数は「一覧・印刷」で ふやせます。`, "ng"); return; }
-    if (isLand(state)) { hwMsg("たて書き(よこ向きの 紙)の プリントは 宿題作りに 入れられません。よこ書きに してから 入れて ください。", "ng"); return; }
+    if (isLand(state)) { hwMsg("たて書き(よこ向きの 紙)の プリントは まとめて宿題に 入れられません。よこ書きに してから 入れて ください。", "ng"); return; }
     const st = JSON.parse(JSON.stringify(state));
     const key = JSON.stringify(st);
     if (hw.items.some((it) => JSON.stringify(it.st) === key)) { hwMsg("この プリントは もう 入って います。「べつの問題」で 問題を かえると 入れられます。", "ng"); return; }
@@ -5254,7 +5254,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (!hw) { hwStartOpen(); return; }
     hwListRender();
     $("hw-state").textContent = hw.items.length < hw.n ? `まだ ${hw.n - hw.items.length}まい 足りませんが、入って いる ぶんだけ でも 出せます。` : "";
-    $("hw-stop").textContent = "宿題作りを やめる";
+    $("hw-stop").textContent = "まとめて宿題を やめる";
     $("hw-stop").dataset.sure = "";
     if (!$("hw-list").open) $("hw-list").showModal();
   }
