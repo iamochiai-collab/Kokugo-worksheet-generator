@@ -952,6 +952,10 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .yj-rows.unp { justify-content: space-evenly; }
 /* かきかた(たて書き。右から) */
 .kk-wp { display: flex; flex-direction: column; align-items: center; }
+.kk-wp.side { flex-direction: row; align-items: flex-start; }
+/* かきかたの ことばごと:紙の ふちを せまく して 字を たくさん 入れる */
+.sheet.yj-kakikata.kk-tight { padding: 8mm; }
+.sheet.yj-kakikata.kk-tight .yj-h { margin-top: 3mm; }
 .kk-pic { display: flex; align-items: center; justify-content: center; border: 1.2px solid #777; border-radius: 2mm; box-sizing: border-box; overflow: hidden; background: #fff; }
 .kk-pic.empty { border-style: dashed; border-color: #bbb; }
 .kk-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -1172,6 +1176,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   </label>
   <label class="sheet-only yj-only">絵・写真
     <select id="f-ypic"><option value="none">つけない</option><option value="on">つける(ことばの 上に 絵を 出す)</option></select>
+  </label>
+  <label class="sheet-only yj-only">紙の むき
+    <select id="f-ypaper"><option value="p">A4 たて</option><option value="l">A4 よこ(絵は 左はし・右ききむけ)</option></select>
   </label>
   <div class="sheet-only yj-only yp-box" id="yp-box" hidden>
     <div class="yp-head">ことばごとの 絵・写真 <small>入って いる 絵が ある ことばは、その 絵が 出ます。「写真を えらぶ」で スマホの 写真や すきな 絵に かえられます。</small></div>
@@ -2810,7 +2817,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return shuffled(((YD.pics || {})[script] || []).filter((x) => YPICS[x.pic]), rng)
       .filter((x) => !seenW.has(x.w) && !seenP.has(x.pic) && seenW.add(x.w) && seenP.add(x.pic)).slice(0, n);
   }
-  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ykn, ypic, ypn, ytate, yapos, yans, seed, no }) {
+  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ykn, ypic, ypaper, ypn, ytate, yapos, yans, seed, no }) {
     const rng = makeRng(seed * 7919 + 4243);
     // ylstyle: なぞる 線の 種類 / ycorner: かどに 点 / ytrace: font(うすい 字)・lines(線で なぞる)・order(書き順)
     const s = { youji: true, ykind, seed, no, lstyle: ylstyle || "dash", corner: !!ycorner, trace: ytrace || "font" };
@@ -2829,6 +2836,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.pos = ypos === "r" ? "r" : "l";
       s.kn = ykn === "2" ? "2" : "full";
       s.pic = ypic === "on" && ["word", "otehon"].includes(s.layout);
+      s.land = ypaper === "l" && ["word", "otehon"].includes(s.layout);
       s.size = ["s", "m", "l"].includes(ysize) ? ysize : "m";
       s.lstyle = ylstyle && ylstyle !== "none" ? ylstyle : "fukuro";
       s.mk = { num: ynum !== false, arr: yarr !== false, mid: !!ymid, sdot: ysdot !== false, edot: !!yedot };
@@ -2950,6 +2958,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // かきかたの ます 1つ。kind: model(お手本)・order(書き順なぞり)・light(うすい 字)・blank(書く)・bare(わくなし お手本)
   // たて書きに できる ようじの プリント
   const TATE_KINDS = ["hira", "kata", "word", "pic", "play", "name", "ana"];
+  // かきかたの「ことばごと・お手本つき」は A4 よこも えらべる
+  const kkLand = (st) => st.ykind === "kakikata" && st.ypaper === "l" && ["word", "otehon"].includes(st.ylayout);
   function kakiCell(ch, kind, s, B) {
     const fs = `width:${B}mm;height:${B}mm;font-size:${(B * 0.78).toFixed(2)}mm`;
     if (!ch) return `<span class="kk-c${kind === "bare" ? " bare" : ""}" style="${fs}"></span>`;
@@ -3029,7 +3039,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       : s.layout === "trace" ? "ばんごうの じゅんに、うすい 字を なぞろう。"
       : s.layout === "otehon" ? "おてほんを よく みて、うすい 字を なぞってから、じぶんで かいて みよう。"
       : "おてほんを よく みて、ばんごうの じゅんに なぞってから、じぶんで かいて みよう。";
-    const head = (k) => `<div class="sheet yj yj-kakikata${ans ? " answer" : ""}">` +
+    const wordL = s.layout === "word" || s.layout === "otehon";
+    const head = (k) => `<div class="sheet yj yj-kakikata${wordL ? " kk-tight" : ""}${s.land ? " tate" : ""}${ans ? " answer" : ""}">` +
       `<div class="sheet-head"><span class="label">${an ? "あなうめ もんだい" : YTITLE.kakikata}</span><span class="no">${s.no}</span>` +
       `<span class="fields"><span class="field name"><i>なまえ</i><b></b></span></span></div>` +
       (k === 0 ? `<h3 class="yj-h"><span class="yj-badge">${an ? "あなうめ" : "かきかた"}</span>${ans ? `<span class="ans-mark">こたえ</span>` : ""}</h3>` +
@@ -3068,31 +3079,41 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     } else if (s.layout === "word" || s.layout === "otehon") {
       // ことばごとに 4れつ(右から お手本・書き順(お手本つきは うすい 字)・うすい 字・書く)。長い ことばは つづきの れつへ
       const kinds = s.layout === "word" ? ["bare", "order", "light", "blank"] : ["bare", "light", "light", "blank"];
-      const g1 = B * 0.18, g2 = B * 0.7, gw = 4 * B + 3 * g1;
-      // 絵・写真を つける ときは、ことばの 上に 絵の わく(高さ PH)を 出す
-      const PH = s.pic ? Math.min(42, Math.max(26, B * 1.45)) : 0, PG = s.pic ? 2.5 : 0, PW = Math.min(gw, PH * 1.5);
-      const rows = fit(Math.floor((AH - PH - PG) / B));
-      const per = fit(Math.floor((AW + g2) / (gw + g2)));
+      // よはくを せまく して(紙の ふち 8mm・ことばの 間も つめる)、1まいに たくさん 入れる。
+      // A4 たて:絵は ことばの 上。A4 よこ:絵は ことばの 左(右ききで お手本が 見やすい)。どちらも 左から お手本→なぞり→書く
+      const g1 = B * 0.12, g2 = B * 0.4, gb = B * 0.35, gw0 = 4 * B + 3 * g1;
+      // 1まいめは 見出しの ぶん ひくい。2まいめ からは 高く つかえる
+      const aw = s.land ? 280 : 193, ah1 = s.land ? 155 : 242, ah2 = s.land ? 174 : 261;
+      const PH = s.pic ? (s.land ? Math.min(40, Math.max(24, B * 1.4)) : Math.min(42, Math.max(26, B * 1.45))) : 0;
+      const PW = s.pic ? (s.land ? PH * 1.25 : Math.min(gw0, PH * 1.5)) : 0, PG = s.pic ? 2.5 : 0;
+      const gw = gw0 + (s.land ? PW + PG : 0);
+      const rows = fit(Math.floor((ah1 - (s.land ? 0 : PH + PG)) / B));
+      const per = fit(Math.floor((aw + g2) / (gw + g2)));
+      // よこに あまった はばには「書く」ますの れつを ふやす(1ことば 4れつ まで ふやせる)
+      const extra = Math.max(0, Math.min(4, Math.floor((aw - per * gw - (per - 1) * g2) / per / (B + g1))));
+      const kinds2 = kinds.concat(Array(extra).fill("blank"));
       const groups = [];
       for (const w of (lines.length ? lines : [""])) {
         const cs = w ? w.split("") : Array(5).fill("");
         for (let k = 0; k < cs.length; k += rows) groups.push({ cs: cs.slice(k, k + rows), w, first: k === 0 });
       }
-      // みじかい ことばは 上下 2だん・3だんに ならべる
-      const colLen = Math.max(...groups.map((g) => g.cs.length)), bands = fit(Math.floor((AH + B * 0.6) / (colLen * B + PH + PG + B * 0.6)));
       const picBox = (g) => {
         const src = g.first ? ypicSrc(g.w) : "";
-        return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;margin-bottom:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
+        return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;${s.land ? "margin-right" : "margin-bottom"}:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
       };
       const band = (gs) => `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((g) =>
-        (s.pic ? `<div class="kk-wp">${picBox(g)}` : "") +
-        `<div class="kk-grp" style="gap:${g1.toFixed(1)}mm">` + kinds.map((k) =>
+        (s.pic ? `<div class="kk-wp${s.land ? " side" : ""}">${picBox(g)}` : "") +
+        `<div class="kk-grp" style="gap:${g1.toFixed(1)}mm">` + kinds2.map((k) =>
           `<div class="kk-col">${g.cs.map((ch) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>` + (s.pic ? `</div>` : "")).join("") + `</div>`;
-      for (let p = 0; p < groups.length; p += per * bands) {
-        let h = "";
-        for (let q = p; q < Math.min(groups.length, p + per * bands); q += per) h += band(groups.slice(q, q + per));
-        pagesOut.push(h);
+      // 1だんに per こ ずつ。だんの 高さは その だんで いちばん 長い ことばに あわせ、入るだけ 上下に つめる
+      let cur = [], used = 0;
+      for (let i = 0; i < groups.length;) {
+        const gs = groups.slice(i, i + per), len = Math.max(...gs.map((g) => g.cs.length));
+        const need = (cur.length ? gb : 0) + (s.land ? Math.max(len * B, PH) : len * B + PH + PG);
+        if (cur.length && used + need > (pagesOut.length ? ah2 : ah1)) { pagesOut.push(cur.map(band).join("")); cur = []; used = 0; continue; }
+        cur.push(gs); used += need; i += per;
       }
+      if (cur.length) pagesOut.push(cur.map(band).join(""));
     } else {
       // なぞりだけ: 書き順なぞりを 右から たて書きで。1行ごとに あたらしい れつ
       const rows = fit(Math.floor(AH / B)), gap = B * 0.25, cols = fit(Math.floor((AW + gap) / (B + gap)));
@@ -3106,7 +3127,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           `<div class="kk-col">${cs.map((ch) => kakiCell(ch, "order", s, B)).join("")}</div>`).join("") + `</div>`);
       }
     }
-    return pagesOut.map((h, k) => head(k) + `<div class="kk-area${s.pos === "l" ? " lt" : ""}">${h}</div>` + foot).join("");
+    return pagesOut.map((h, k) => head(k) + `<div class="kk-area${s.pos === "l" || s.land ? " lt" : ""}">${h}</div>` + foot).join("");
   }
   function youjiSheetHtml(s, opt) {
     const ans = !!opt.answer;
@@ -3378,7 +3399,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
-                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
+                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
   const gradeLabel = (g) => (g === 0 ? "ようじ" : BANKS[g - 1].label);
 
@@ -3440,6 +3461,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.ypos = $("f-ypos").value || "l";
       state.ykn = $("f-ykn").value || "full";
       state.ypic = $("f-ypic").value === "on" ? "on" : "none";
+      state.ypaper = $("f-ypaper").value === "l" ? "l" : "p";
       if (state.ykind !== "unpitsu" && state.ystep > 3) state.ystep = 3;
       if (!picCats(state.yscript).includes(state.ycat)) state.ycat = "all";
       if (changedId === "f-ykind") state.yrow = "auto";
@@ -3615,6 +3637,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-ypic").value = state.ypic || "none";
       const picOk = state.ykind === "kakikata" && ["word", "otehon"].includes(state.ylayout);
       $("f-ypic").closest("label").hidden = !picOk;
+      $("f-ypaper").value = state.ypaper || "p";
+      $("f-ypaper").closest("label").hidden = !picOk;
       $("yp-box").hidden = !picOk || state.ypic !== "on";
       if (!$("yp-box").hidden) ypRender();
       // 書く ますの かずは「1字ずつ」で お手本が 左の ときだけ
@@ -3794,7 +3818,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   document.head.appendChild(PAGE_STYLE);
   function setOrient() {
     // A4 よこに するのは、ようじの たて書きの ときだけ
-    const l = state.grade === 0 ? state.ytate === "v" && TATE_KINDS.includes(state.ykind)
+    const l = state.grade === 0 ? (state.ytate === "v" && TATE_KINDS.includes(state.ykind)) || kkLand(state)
       : state.kind === "long" && !state.nRead && !state.nWrite && state.stdir === "v";
     document.body.dataset.orient = l ? "l" : "";
     PAGE_STYLE.textContent = l ? "@page { size: A4 landscape; margin: 0; }" : "";
@@ -4403,6 +4427,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/03", t: "かきかた(ことばごと):よはくを せまく して 1まいに 入る ことばを ふやし、あまった はばに 書く ますを たす。A4 よこ(絵は 左はし)も えらべる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご\nみかん", ylayout: "word", ypic: "on", ypaper: "l", ysize: "s" } },
     { d: "26/12/03", t: "かきかた:ことばごとに 絵・写真を つけられる(入って いる 絵か、すきな 写真を えらぶ)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご", ylayout: "word", ypic: "on" } },
     { d: "26/12/02", t: "まとめて宿題:右はしの「まとめて宿題」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "まとめて宿題", hw: true },
     { d: "26/12/02", t: "ローマ字:パソコンで 打つ ときと 同じ 書き方(kinou・tenninn)も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "kana" } },
@@ -4526,7 +4551,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   let THUMB_OBS = null;
   function thumbKey() {
-    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.ykn, state.ypic, state.tk, state.stage, state.domain].join("|");
+    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.ykn, state.ypic, state.ypaper, state.tk, state.stage, state.domain].join("|");
   }
   function makeThumb(b) {
     const key = thumbKey();
@@ -5085,7 +5110,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);
@@ -5289,7 +5314,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   let hw = hwLoad();
   const hwSave = () => store.set("hw", hw ? JSON.stringify(hw) : "");
-  const isLand = (st) => (st.grade === 0 ? st.ytate === "v" && TATE_KINDS.includes(st.ykind)
+  const isLand = (st) => (st.grade === 0 ? (st.ytate === "v" && TATE_KINDS.includes(st.ykind)) || kkLand(st)
     : st.kind === "long" && !st.nRead && !st.nWrite && st.stdir === "v");
   let hwMsgTimer = 0;
   function hwMsg(t, cls) {
