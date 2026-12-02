@@ -3089,9 +3089,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const gw = gw0 + (s.land ? PW + PG : 0);
       const rows = fit(Math.floor((ah1 - (s.land ? 0 : PH + PG)) / B));
       const per = fit(Math.floor((aw + g2) / (gw + g2)));
-      // よこに あまった はばには「書く」ますの れつを ふやす(1ことば 4れつ まで ふやせる)
-      const extra = Math.max(0, Math.min(4, Math.floor((aw - per * gw - (per - 1) * g2) / per / (B + g1))));
-      const kinds2 = kinds.concat(Array(extra).fill("blank"));
+      // よこに あまった はばには「書く」ますの れつを 右はしまで ふやす(その だんの ことばの 数で わる)
+      const kindsFor = (n) => kinds.concat(Array(Math.max(0, Math.floor((aw - n * gw - (n - 1) * g2) / n / (B + g1)))).fill("blank"));
       const groups = [];
       for (const w of (lines.length ? lines : [""])) {
         const cs = w ? w.split("") : Array(5).fill("");
@@ -3101,17 +3100,27 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         const src = g.first ? ypicSrc(g.w) : "";
         return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;${s.land ? "margin-right" : "margin-bottom"}:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
       };
-      const band = (gs) => `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((g) =>
+      const band = (gs) => { const kinds2 = kindsFor(gs.length); return `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((g) =>
         (s.pic ? `<div class="kk-wp${s.land ? " side" : ""}">${picBox(g)}` : "") +
         `<div class="kk-grp" style="gap:${g1.toFixed(1)}mm">` + kinds2.map((k) =>
-          `<div class="kk-col">${g.cs.map((ch) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>` + (s.pic ? `</div>` : "")).join("") + `</div>`;
+          `<div class="kk-col">${g.cs.map((ch) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>` + (s.pic ? `</div>` : "")).join("") + `</div>`; };
       // 1だんに per こ ずつ。だんの 高さは その だんで いちばん 長い ことばに あわせ、入るだけ 上下に つめる
       let cur = [], used = 0;
+      const bandNeed = (gs) => { const len = Math.max(...gs.map((g) => g.cs.length)); return s.land ? Math.max(len * B, PH) : len * B + PH + PG; };
       for (let i = 0; i < groups.length;) {
-        const gs = groups.slice(i, i + per), len = Math.max(...gs.map((g) => g.cs.length));
-        const need = (cur.length ? gb : 0) + (s.land ? Math.max(len * B, PH) : len * B + PH + PG);
+        const gs = groups.slice(i, i + per), need = (cur.length ? gb : 0) + bandNeed(gs);
         if (cur.length && used + need > (pagesOut.length ? ah2 : ah1)) { pagesOut.push(cur.map(band).join("")); cur = []; used = 0; continue; }
         cur.push(gs); used += need; i += per;
+      }
+      // さいごの ページが あまったら、ことばを はじめから くりかえして 下まで うめる(ことばが 入って いる ときだけ)
+      if (lines.length) {
+        const n = Math.min(per, groups.length);
+        for (let i = 0, k = 0; k < 200; k++) {
+          const gs = Array.from({ length: n }, (_, j) => groups[(i + j) % groups.length]);
+          const need = (cur.length ? gb : 0) + bandNeed(gs);
+          if (used + need > (pagesOut.length ? ah2 : ah1)) break;
+          cur.push(gs); used += need; i = (i + n) % groups.length;
+        }
       }
       if (cur.length) pagesOut.push(cur.map(band).join(""));
     } else {
