@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="第58版(2026-12-02)">
+<meta name="app-version" content="第59版(2026-12-03)">
 <title>国語プリント</title>
 <link rel="icon" type="image/png" sizes="32x32" href="{{ICON:32}}">
 <link rel="icon" type="image/png" sizes="64x64" href="{{ICON:64}}">
@@ -951,6 +951,25 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .line-svg { width: 172mm; height: 38mm; flex: none; }
 .yj-rows.unp { justify-content: space-evenly; }
 /* かきかた(たて書き。右から) */
+.kk-wp { display: flex; flex-direction: column; align-items: center; }
+.kk-pic { display: flex; align-items: center; justify-content: center; border: 1.2px solid #777; border-radius: 2mm; box-sizing: border-box; overflow: hidden; background: #fff; }
+.kk-pic.empty { border-style: dashed; border-color: #bbb; }
+.kk-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.yp-box { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.yp-head { font-weight: bold; color: var(--ui-ink); }
+.yp-head small { display: block; font-weight: normal; color: var(--ui-sub); font-size: 12.5px; line-height: 1.5; margin-top: 2px; }
+.yp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.yp-row { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border: 1.5px solid var(--ui-line); border-radius: 10px; background: #fff; min-width: 0; }
+.yp-row .yp-th { flex: none; width: 46px; height: 46px; border-radius: 6px; border: 1px solid var(--ui-line); display: grid; place-items: center; overflow: hidden; color: var(--light); font-size: 11px; background: #fafafa; }
+.yp-row .yp-th img { width: 100%; height: 100%; object-fit: contain; }
+.yp-row .yp-w { flex: 1; min-width: 0; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.yp-row .yp-w small { display: block; font-weight: normal; font-size: 11.5px; color: var(--ui-sub); }
+.yp-row .yp-pick { flex: none; font-size: 12.5px; font-weight: bold; padding: 5px 8px; border-radius: 8px; border: 1.5px solid var(--gc); color: var(--gc); background: #fff; cursor: pointer; white-space: nowrap; }
+.yp-row .yp-pick:focus-within { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
+.yp-row .yp-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.yp-row .yp-x { flex: none; width: 28px; height: 28px; padding: 0; border-radius: 8px; border: 1.5px solid #b8455f; color: #b8455f; background: #fff; font: inherit; font-weight: bold; cursor: pointer; }
+.yp-msg { font-size: 12.5px; color: #8a2d4a; }
+.yp-msg:empty { display: none; }
 .kk-area { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
 .kk-top { height: 4mm; }
 .kk-band { display: flex; flex-direction: row-reverse; justify-content: center; }
@@ -1151,6 +1170,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="sheet-only yj-only">ならべ方
     <select id="f-ylayout"><option value="char">1字ずつ(お手本→なぞり→かく)</option><option value="word">ことばごと(書き順つき)</option><option value="otehon">お手本つき(うすい 字を なぞる)</option><option value="trace">なぞりだけ</option><option value="anaume">あなうめ([ ]の 字が □ に なる)</option></select>
   </label>
+  <label class="sheet-only yj-only">絵・写真
+    <select id="f-ypic"><option value="none">つけない</option><option value="on">つける(ことばの 上に 絵を 出す)</option></select>
+  </label>
+  <div class="sheet-only yj-only yp-box" id="yp-box" hidden>
+    <div class="yp-head">ことばごとの 絵・写真 <small>入って いる 絵が ある ことばは、その 絵が 出ます。「写真を えらぶ」で スマホの 写真や すきな 絵に かえられます。</small></div>
+    <div class="yp-list" id="yp-list"></div>
+  </div>
   <label class="sheet-only yj-only">字の 大きさ
     <select id="f-ysize"><option value="s">小</option><option value="m">中</option><option value="l">大</option></select>
   </label>
@@ -2784,7 +2810,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return shuffled(((YD.pics || {})[script] || []).filter((x) => YPICS[x.pic]), rng)
       .filter((x) => !seenW.has(x.w) && !seenP.has(x.pic) && seenW.add(x.w) && seenP.add(x.pic)).slice(0, n);
   }
-  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ykn, ypn, ytate, yapos, yans, seed, no }) {
+  function buildYoujiSheet({ ykind, yrow, ytheme, yplay, yscript, ycat, yhint, ymatch, ystep, yname, ylimit, ywn, ylstyle, ycorner, ytrace, yn, ythick, yarr, ymid, ysdot, yedot, ytext, ylayout, ysize, ynum, ydir, ypos, ykn, ypic, ypn, ytate, yapos, yans, seed, no }) {
     const rng = makeRng(seed * 7919 + 4243);
     // ylstyle: なぞる 線の 種類 / ycorner: かどに 点 / ytrace: font(うすい 字)・lines(線で なぞる)・order(書き順)
     const s = { youji: true, ykind, seed, no, lstyle: ylstyle || "dash", corner: !!ycorner, trace: ytrace || "font" };
@@ -2802,6 +2828,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.dir = ydir === "h" ? "h" : "v";
       s.pos = ypos === "r" ? "r" : "l";
       s.kn = ykn === "2" ? "2" : "full";
+      s.pic = ypic === "on" && ["word", "otehon"].includes(s.layout);
       s.size = ["s", "m", "l"].includes(ysize) ? ysize : "m";
       s.lstyle = ylstyle && ylstyle !== "none" ? ylstyle : "fukuro";
       s.mk = { num: ynum !== false, arr: yarr !== false, mid: !!ymid, sdot: ysdot !== false, edot: !!yedot };
@@ -3041,18 +3068,26 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     } else if (s.layout === "word" || s.layout === "otehon") {
       // ことばごとに 4れつ(右から お手本・書き順(お手本つきは うすい 字)・うすい 字・書く)。長い ことばは つづきの れつへ
       const kinds = s.layout === "word" ? ["bare", "order", "light", "blank"] : ["bare", "light", "light", "blank"];
-      const rows = fit(Math.floor(AH / B)), g1 = B * 0.18, g2 = B * 0.7, gw = 4 * B + 3 * g1;
+      const g1 = B * 0.18, g2 = B * 0.7, gw = 4 * B + 3 * g1;
+      // 絵・写真を つける ときは、ことばの 上に 絵の わく(高さ PH)を 出す
+      const PH = s.pic ? Math.min(42, Math.max(26, B * 1.45)) : 0, PG = s.pic ? 2.5 : 0, PW = Math.min(gw, PH * 1.5);
+      const rows = fit(Math.floor((AH - PH - PG) / B));
       const per = fit(Math.floor((AW + g2) / (gw + g2)));
       const groups = [];
       for (const w of (lines.length ? lines : [""])) {
         const cs = w ? w.split("") : Array(5).fill("");
-        for (let k = 0; k < cs.length; k += rows) groups.push(cs.slice(k, k + rows));
+        for (let k = 0; k < cs.length; k += rows) groups.push({ cs: cs.slice(k, k + rows), w, first: k === 0 });
       }
       // みじかい ことばは 上下 2だん・3だんに ならべる
-      const colLen = Math.max(...groups.map((g) => g.length)), bands = fit(Math.floor((AH + B * 0.6) / (colLen * B + B * 0.6)));
-      const band = (gs) => `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((cs) =>
+      const colLen = Math.max(...groups.map((g) => g.cs.length)), bands = fit(Math.floor((AH + B * 0.6) / (colLen * B + PH + PG + B * 0.6)));
+      const picBox = (g) => {
+        const src = g.first ? ypicSrc(g.w) : "";
+        return `<div class="kk-pic${src ? "" : " empty"}" style="width:${PW.toFixed(1)}mm;height:${PH.toFixed(1)}mm;margin-bottom:${PG}mm${g.first ? "" : ";visibility:hidden"}">${src ? `<img src="${src}" alt="">` : ""}</div>`;
+      };
+      const band = (gs) => `<div class="kk-band" style="gap:${g2.toFixed(1)}mm">` + gs.map((g) =>
+        (s.pic ? `<div class="kk-wp">${picBox(g)}` : "") +
         `<div class="kk-grp" style="gap:${g1.toFixed(1)}mm">` + kinds.map((k) =>
-          `<div class="kk-col">${cs.map((ch) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>`).join("") + `</div>`;
+          `<div class="kk-col">${g.cs.map((ch) => kakiCell(ch, k, s, B)).join("")}</div>`).join("") + `</div>` + (s.pic ? `</div>` : "")).join("") + `</div>`;
       for (let p = 0; p < groups.length; p += per * bands) {
         let h = "";
         for (let q = p; q < Math.min(groups.length, p + per * bands); q += per) h += band(groups.slice(q, q + per));
@@ -3343,7 +3378,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
-                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
+                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
   const gradeLabel = (g) => (g === 0 ? "ようじ" : BANKS[g - 1].label);
 
@@ -3404,6 +3439,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.ydir = $("f-ydir").value || "v";
       state.ypos = $("f-ypos").value || "l";
       state.ykn = $("f-ykn").value || "full";
+      state.ypic = $("f-ypic").value === "on" ? "on" : "none";
       if (state.ykind !== "unpitsu" && state.ystep > 3) state.ystep = 3;
       if (!picCats(state.yscript).includes(state.ycat)) state.ycat = "all";
       if (changedId === "f-ykind") state.yrow = "auto";
@@ -3576,6 +3612,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-ypos").value = state.ypos;
       $("f-ypos").closest("label").hidden = state.ykind !== "kakikata" || anK;
       $("f-ykn").value = state.ykn;
+      $("f-ypic").value = state.ypic || "none";
+      const picOk = state.ykind === "kakikata" && ["word", "otehon"].includes(state.ylayout);
+      $("f-ypic").closest("label").hidden = !picOk;
+      $("yp-box").hidden = !picOk || state.ypic !== "on";
+      if (!$("yp-box").hidden) ypRender();
       // 書く ますの かずは「1字ずつ」で お手本が 左の ときだけ
       $("f-ykn").closest("label").hidden = state.ykind !== "kakikata" || state.ylayout !== "char" || state.ypos !== "l";
       $("f-ydir").closest("label").hidden = !anK;
@@ -4362,6 +4403,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/03", t: "かきかた:ことばごとに 絵・写真を つけられる(入って いる 絵か、すきな 写真を えらぶ)", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご", ylayout: "word", ypic: "on" } },
     { d: "26/12/02", t: "まとめて宿題:右はしの「まとめて宿題」から、えらんだ プリントを 1つの 宿題に まとめて 印刷・PDF(どの ページも「題 ①②…」に なる)", tag: "まとめて宿題", hw: true },
     { d: "26/12/02", t: "ローマ字:パソコンで 打つ ときと 同じ 書き方(kinou・tenninn)も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "kana" } },
     { d: "26/12/02", t: "ことばの きまり:どの 単元も 問題を 8まいぶん 以上に ふやし(約2,800問)、続けて 8まい 作っても ぜんぶ ちがう 問題に", g: 4, sel: '.km-card[data-topic="keigo"]' },
@@ -4484,7 +4526,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   let THUMB_OBS = null;
   function thumbKey() {
-    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.ykn, state.tk, state.stage, state.domain].join("|");
+    return [state.grade, state.level, state.gRead, state.gWrite, state.gStory, state.furi, state.ytext, state.ylayout, state.ypos, state.ykn, state.ypic, state.tk, state.stage, state.domain].join("|");
   }
   function makeThumb(b) {
     const key = thumbKey();
@@ -5043,7 +5085,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);
@@ -5153,6 +5195,83 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       stateEl.textContent = "できました。";
       fitWidth();
     }
+  }
+
+  /* ===== かきかた の 絵・写真 =====
+     ことば → 入って いる 絵(ようじの 絵カード)。写真を えらぶと その ことばは 写真に なる。
+     写真は 小さく して この 端末(ブラウザ)に ほぞん(kokugo-ypics)。 */
+  const YWPIC = {};
+  for (const sc of ["hira", "kata"]) for (const x of ((YD.pics || {})[sc] || [])) if (YPICS[x.pic] && !YWPIC[x.w]) YWPIC[x.w] = x.pic;
+  let YPHOTO = {};
+  try { YPHOTO = JSON.parse(store.get("ypics") || "{}") || {}; } catch (e) { YPHOTO = {}; }
+  const ypKey = (w) => String(w || "").replace(/[\s　]+/g, "");
+  function ypicSrc(w) {
+    const k = ypKey(w);
+    return YPHOTO[k] || (YWPIC[k] ? YPICS[YWPIC[k]] : "");
+  }
+  function ypSave() {
+    try { store.set("ypics", JSON.stringify(YPHOTO)); return true; } catch (e) { return false; }
+  }
+  function ypWords() {
+    const seen = new Set();
+    return String(state.ytext || "").split("\n").map(ypKey).filter((w) => w && !seen.has(w) && seen.add(w));
+  }
+  function ypRender(msg) {
+    const ws = ypWords();
+    $("yp-list").innerHTML = (ws.length ? ws.map((w, i) => {
+      const src = ypicSrc(w), own = !!YPHOTO[w];
+      return `<div class="yp-row"><span class="yp-th">${src ? `<img src="${src}" alt="">` : "なし"}</span>` +
+        `<span class="yp-w">${esc(w)}<small>${own ? "えらんだ 写真" : src ? "入って いる 絵" : "絵なし(わくだけ)"}</small></span>` +
+        `<label class="yp-pick">${own || src ? "かえる" : "写真を えらぶ"}<input type="file" accept="image/*" data-yw="${i}"></label>` +
+        (own ? `<button type="button" class="yp-x" data-yx="${i}" aria-label="${esc(w)}の 写真を はずす">×</button>` : "") + `</div>`;
+    }).join("") : `<small>「かく ことば」に ことばを 1行に 1つずつ 入れると、ここで 絵・写真を えらべます。</small>`) +
+      `<div class="yp-msg">${msg ? esc(msg) : ""}</div>`;
+    $("yp-list").dataset.words = JSON.stringify(ws);
+  }
+  // 写真を 小さく(長い 辺 600px)して JPEG に する。すける 絵は 白で うめる
+  function ypShrink(file) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onerror = () => rej(new Error("よみこめません"));
+      fr.onload = () => {
+        const im = new Image();
+        im.onerror = () => rej(new Error("画像を ひらけません"));
+        im.onload = () => {
+          const k = Math.min(1, 600 / Math.max(im.width, im.height));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+          const g = c.getContext("2d");
+          g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/jpeg", 0.82));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function ypBind() {
+    const list = $("yp-list");
+    const word = (i) => (JSON.parse(list.dataset.words || "[]"))[+i];
+    list.addEventListener("change", async (e) => {
+      const inp = e.target.closest("input[type=file]");
+      if (!inp || !inp.files || !inp.files[0]) return;
+      const w = word(inp.dataset.yw);
+      try {
+        const url = await ypShrink(inp.files[0]);
+        YPHOTO[w] = url;
+        ypRender(ypSave() ? "" : "写真が 多くて ほぞん できませんでした。この 画面を とじるまでは つかえます。");
+      } catch (err) { ypRender("写真を 入れられませんでした: " + err.message); }
+      if (document.body.dataset.view === "sheet") show(1, state.seed);
+    });
+    list.addEventListener("click", (e) => {
+      const x = e.target.closest("[data-yx]");
+      if (!x) return;
+      delete YPHOTO[word(x.dataset.yx)];
+      ypSave(); ypRender();
+      if (document.body.dataset.view === "sheet") show(1, state.seed);
+    });
+    $("f-ytext").addEventListener("input", () => { if (!$("yp-box").hidden) { state.ytext = $("f-ytext").value; ypRender(); } });
   }
 
   /* ===== まとめて宿題 =====
@@ -5419,6 +5538,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   renderHome();
   bind();
   hwBind();
+  ypBind();
   noticeBind();
 
 })();
