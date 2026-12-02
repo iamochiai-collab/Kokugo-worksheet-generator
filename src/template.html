@@ -58,6 +58,9 @@ body { background: var(--ui-bg); }
 .chara-idea { background-image: url({{CHARA:idea}}); }
 .chara-think { background-image: url({{CHARA:think}}); }
 .chara-banzai { background-image: url({{CHARA:banzai}}); }
+.chara-hwhold { background-image: url({{CHARA:hwhold}}); }
+.chara-hwput { background-image: url({{CHARA:hwput}}); }
+.chara-hwdone { background-image: url({{CHARA:hwdone}}); }
 @keyframes chara-pop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-10px) scale(1.04); } 100% { transform: translateY(0) scale(1); } }
 .chara.pop { animation: chara-pop .45s ease; }
 @media (prefers-reduced-motion: reduce) { .chara.pop { animation: none; } }
@@ -462,14 +465,19 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 /* ===== 宿題作り(画面の 右はしの つまみ → 何まい 作るか きめる → ふつうに プリントを えらんで「入れる」→ まとめて 印刷・PDF) ===== */
 .hw-tab { position: fixed; right: 0; top: 38%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 7px 12px 9px; border: 2px solid var(--gc); border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: var(--gc);
-  font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); writing-mode: vertical-rl; letter-spacing: 0.12em; }
+  font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); line-height: 1.25; }
+.hw-tab .hw-tab-t { writing-mode: vertical-rl; letter-spacing: 0.12em; }
 .hw-tab:hover { background: var(--gc-soft); }
 .hw-tab:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
-.hw-tab svg { width: 20px; height: 20px; flex: none; }
-.hw-tab .hw-tab-n { writing-mode: horizontal-tb; font-size: 12px; letter-spacing: 0; background: var(--gc); color: #fff; border-radius: 999px; padding: 1px 7px; }
+.hw-tab .hw-tab-chara { width: 40px; height: 64px; flex: none; }
+.hw-tab .hw-tab-n { font-size: 12px; letter-spacing: 0; background: var(--gc); color: #fff; border-radius: 999px; padding: 1px 7px; }
 .hw-tab .hw-tab-n:empty { display: none; }
-.hw-bar { position: fixed; right: 12px; bottom: 12px; z-index: 41; width: min(340px, calc(100% - 24px)); background: #fff; color: var(--ui-ink);
-  border: 2px solid var(--gc); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); padding: 10px 12px; font-size: 14px; }
+.hw-bar { position: fixed; right: 12px; bottom: 12px; z-index: 41; width: min(400px, calc(100% - 24px)); background: #fff; color: var(--ui-ink);
+  border: 2px solid var(--gc); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); padding: 10px 12px 10px 74px; font-size: 14px; }
+.hw-bar-chara { position: absolute; left: 6px; bottom: 8px; width: 62px; height: 84px; transform-origin: 50% 100%; }
+.hw-bar-chara.pop { animation: hwpop .5s ease-out; }
+@keyframes hwpop { 0% { transform: scale(0.7) translateY(6px); } 60% { transform: scale(1.12) translateY(-4px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hw-bar-chara.pop { animation: none; } }
 .hw-bar-top { display: flex; align-items: baseline; gap: 8px; }
 .hw-bar-top b { font-size: 15px; color: var(--gc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
 .hw-bar-top span { font-weight: bold; white-space: nowrap; }
@@ -477,7 +485,8 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .hw-meter i { display: block; height: 100%; width: 0; background: var(--gc); border-radius: 999px; transition: width .25s; }
 .hw-bar-btns { display: flex; gap: 6px; }
 .hw-bar button, .hw-items button { font: inherit; font-weight: bold; border-radius: 10px; border: 2px solid var(--gc); background: var(--gc); color: #fff; cursor: pointer; }
-.hw-bar-btns button { flex: 1 1 auto; font-size: 14px; padding: 6px 8px; }
+.hw-bar-btns button { flex: 1 1 auto; font-size: 14px; padding: 6px 8px; white-space: nowrap; }
+.hw-bar-btns button#hw-open { flex: 0 0 auto; }
 .hw-bar button.secondary { background: #fff; color: var(--gc); }
 .hw-bar button:disabled { opacity: 0.4; cursor: default; }
 .hw-bar button:focus-visible, .hw-items button:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
@@ -505,7 +514,8 @@ body[data-hw="1"] #sheets { padding-bottom: 150px; }
 @media (max-width: 760px) {
   .hw-tab { top: auto; bottom: 120px; padding: 10px 5px 10px 7px; font-size: 13px; }
   body[data-hw="1"] .hw-tab { display: none; }
-  .hw-bar { right: 8px; left: 8px; bottom: 8px; width: auto; }
+  .hw-bar { right: 8px; left: 8px; bottom: 8px; width: auto; padding-left: 64px; }
+  .hw-bar-chara { width: 52px; height: 72px; }
 }
 @media print { .hw-tab, .hw-bar { display: none !important; } body[data-hw="1"] #sheets { padding-bottom: 0; } }
 
@@ -1422,10 +1432,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 </dialog>
 
 <button type="button" class="hw-tab" id="hw-tab" aria-haspopup="dialog" title="何まいかの プリントを えらんで、1つの 宿題に まとめます">
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
-  <span>宿題作り</span><span class="hw-tab-n" id="hw-tab-n"></span>
+  <span class="chara chara-hwhold hw-tab-chara" aria-hidden="true"></span>
+  <span class="hw-tab-t">宿題作り</span><span class="hw-tab-n" id="hw-tab-n"></span>
 </button>
 <div class="hw-bar" id="hw-bar" hidden role="region" aria-label="宿題作り">
+  <span class="chara chara-hwhold hw-bar-chara" id="hw-bar-chara" aria-hidden="true"></span>
   <div class="hw-bar-top"><b id="hw-bar-title"></b><span id="hw-bar-count"></span></div>
   <div class="hw-meter" aria-hidden="true"><i id="hw-meter"></i></div>
   <div class="hw-bar-btns">
@@ -1437,7 +1448,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <dialog class="batch hw-dlg" id="hw-start">
   <form class="batch-form" method="dialog">
-    <h2><span class="chara chara-idea" aria-hidden="true"></span>宿題作り</h2>
+    <h2><span class="chara chara-hwhold" aria-hidden="true"></span>宿題作り</h2>
     <p class="hint">何まいかの プリントを えらんで、1つの 宿題に まとめます。<br>
       ① 題と まい数を きめる → ② いつもの ように プリントを 出して <b>「＋ この プリントを 入れる」</b>を おす → ③ そろったら <b>「一覧・印刷」</b>から まとめて 印刷・PDF。</p>
     <label>題(どの ページの 上にも 出ます)
@@ -1457,7 +1468,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <dialog class="batch hw-dlg" id="hw-list">
   <form class="batch-form" method="dialog">
-    <h2><span class="chara chara-cheer" aria-hidden="true"></span>宿題作り の 一覧</h2>
+    <h2><span class="chara chara-hwhold" id="hw-list-chara" aria-hidden="true"></span>宿題作り の 一覧</h2>
     <div class="row">
       <label style="flex:1;min-width:180px">題
         <input type="text" id="hw-title2" maxlength="20">
@@ -5114,7 +5125,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     el.textContent = t || "";
     el.className = "hw-bar-msg" + (cls ? " " + cls : "");
     clearTimeout(hwMsgTimer);
-    if (t && cls === "ok") hwMsgTimer = setTimeout(() => hwRender(), 4000);
+    if (t && cls === "ok") hwMsgTimer = setTimeout(() => { hwMsg(""); hwRender(); }, 4000);
+  }
+  // 右下の キャラ:ふだんは かかえる、入れた ときは 入れる、そろったら バンザイ
+  function hwChara(kind, pop) {
+    const c = $("hw-bar-chara"), cls = "chara-hw" + kind;
+    if (!c.classList.contains(cls)) {
+      c.classList.remove("chara-hwhold", "chara-hwput", "chara-hwdone");
+      c.classList.add(cls);
+    }
+    if (pop) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
   }
   function hwRender() {
     document.body.dataset.hw = hw ? "1" : "";
@@ -5125,6 +5145,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     $("hw-bar-title").textContent = hw.title || "宿題";
     $("hw-bar-count").textContent = `${k} / ${hw.n} まい`;
     $("hw-meter").style.width = `${Math.min(100, (k / hw.n) * 100)}%`;
+    if (full) hwChara("done");
+    else if (!$("hw-bar-msg").classList.contains("ok")) hwChara("hold");
     const add = $("hw-add");
     add.disabled = full || !onSheet;
     add.textContent = full ? "そろいました" : "＋ この プリントを 入れる";
@@ -5152,9 +5174,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const k = hw.items.length;
     hwRender();
     hwMsg(k >= hw.n ? `${k}まいめに 入れました。${hw.n}まい そろいました！` : `${k}まいめに 入れました。あと ${hw.n - k}まい。`, "ok");
+    hwChara(k >= hw.n ? "done" : "put", true);
     if (k >= hw.n) setTimeout(hwListOpen, 500);
   }
   function hwListRender() {
+    const lc = $("hw-list-chara");
+    lc.classList.toggle("chara-hwdone", hw.items.length >= hw.n);
+    lc.classList.toggle("chara-hwhold", hw.items.length < hw.n);
     $("hw-title2").value = hw.title;
     $("hw-n2").value = String(hw.n);
     $("hw-n2").min = String(Math.max(1, hw.items.length));
