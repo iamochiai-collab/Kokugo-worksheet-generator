@@ -2639,10 +2639,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (pic) {
       const gap = 5;
       const pw = land ? Math.round(AW * 0.47) : AW, ph = land ? AH : Math.round(AH * 0.43);
-      const ins = 6.4;
-      svg += g <= 4 ? nkScallop(ins, ins, pw - 2 * ins, ph - 2 * ins)
-        : `<rect x="1" y="1" width="${pw - 2}" height="${ph - 2}" rx="4" fill="none" stroke="#333" stroke-width="0.9"/>`;
-      if (land) { wx = pw + gap; ww = AW - pw - gap; } else { wy = ph + gap; wh = AH - ph - gap; }
+      const ins = 6.4, px = land ? AW - pw : 0; // A4 よこは 絵が 右、文が 左
+      svg += g <= 4 ? nkScallop(px + ins, ins, pw - 2 * ins, ph - 2 * ins)
+        : `<rect x="${px + 1}" y="1" width="${pw - 2}" height="${ph - 2}" rx="4" fill="none" stroke="#333" stroke-width="0.9"/>`;
+      if (land) { wx = 0; ww = AW - pw - gap; } else { wy = ph + gap; wh = AH - ph - gap; }
     }
     // 書く ところ。外わく・見出しの くぎりは 同じ 太い 線、見出しは 灰色の 地で そろえる
     const OUT = 'stroke="#333" stroke-width="0.9"', SEP = 'stroke="#333" stroke-width="0.6"', THIN = 'stroke="#333" stroke-width="0.4"';
