@@ -4,16 +4,36 @@
 
 src/template.html の つぎの ところを おきかえる。
   {{DATA}}            src/data/words*.tsv を JavaScript の データに して 入れる
+  {{VERSION}}         「第N版(新しく した 日)」(src/update-days.txt から)
   {{CHARA:名前}}      assets/chara/名前.webp を data URI で 入れる
   {{ICON:大きさ}}      assets/icon/icon-大きさ.png を data URI で 入れる
   {{UI:名前}}         assets/ui/名前.webp を data URI で 入れる
   {{VENDOR:ファイル}} vendor/ の ファイルを そのまま 入れる
   {{FONT:ファイル}}   vendor/ の フォント(woff2)を data URI で 入れる
 """
-import base64, json, pathlib, re, sys
+import base64, datetime, json, os, pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 tpl = (root / 'src' / 'template.html').read_text(encoding='utf-8')
+
+# --- 版(ばん):「第N版(新しく した 日)」を 自動で つける ---
+# src/update-days.txt に 新しく した 日を ためて おく。src や tools を かえて ビルド すると、今日(日本時間)を 書きたす。
+# 「あたらしく なったこと」(CHANGES)の 日づけも 入れる。N = 日の 数 + 39(第59版 = 2026-12-03 に つなげる)。
+DAYS_FILE = root / 'src' / 'update-days.txt'
+days = {l.strip() for l in DAYS_FILE.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')}
+for y, m, d in re.findall(r'\{ d: "(\d\d)/(\d\d)/(\d\d)"', tpl):
+    days.add(f'20{y}-{m}-{d}')
+try:
+    dirty = subprocess.run(['git', 'status', '--porcelain', '--', 'src', 'tools', ':!src/update-days.txt'], cwd=root,
+                           capture_output=True, text=True).stdout.strip()
+except Exception:
+    dirty = ''
+if dirty:
+    days.add(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d'))
+head_line = DAYS_FILE.read_text(encoding='utf-8').splitlines()[0]
+DAYS_FILE.write_text(head_line + '\n' + '\n'.join(sorted(days)) + '\n', encoding='utf-8')
+VERSION = f'第{len(days) + 39}版({max(days)})'
+tpl = tpl.replace('{{VERSION}}', VERSION)
 
 LABELS = {1: '小1', 2: '小2', 3: '小3', 4: '小4', 5: '小5', 6: '小6', 7: '中学'}
 
