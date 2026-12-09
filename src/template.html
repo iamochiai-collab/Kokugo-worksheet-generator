@@ -1525,7 +1525,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <button class="kind-card kk-card" data-kind="yobi">
       <span class="name"><span class="n">10</span>べつの よびかたを かんがえよう</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
-      <span class="desc">絵を 見て、ひらがなと カタカナの 2つの よびかたを 書く(ほうちょう・ナイフ、かがみ・ミラー など 44こ)。</span>
+      <span class="desc">絵を 見て、ひらがなと カタカナの 2つの よびかたを 書く(ほうちょう・ナイフ、かがみ・ミラー など)。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -2854,17 +2854,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
 
   // べつの よびかたを かんがえよう:絵を 見て、ひらがな(和語)と カタカナ(外来語)の 2つの よびかたを 書く
-  const YOBI = [["ほうちょう", "ナイフ", "kitchen-knife"], ["かみ", "ペーパー", "paper"], ["かがみ", "ミラー", "mirror"], ["あかり", "ライト", "lamp"],
-    ["たべもの", "フード", "food"], ["いす", "チェア", "chair"], ["ぼうし", "ハット", "hat"], ["うでどけい", "ウォッチ", "watch"],
-    ["のみもの", "ドリンク", "drink"], ["はこ", "ボックス", "box"], ["さら", "プレート", "plate"], ["ひも", "ロープ", "rope"],
+  // ようちえんでも ふだん つかう カタカナの よびかた だけ(クロック・ドッグ などの ただの 英語は 入れない)
+  const YOBI = [["ほうちょう", "ナイフ", "kitchen-knife"], ["かみ", "ペーパー", "paper"], ["かがみ", "ミラー", "mirror"], ["あかり", "ランプ", "lamp"],
+    ["たべもの", "フード", "food"], ["のみもの", "ドリンク", "drink"], ["はこ", "ボックス", "box"], ["つな", "ロープ", "rope"],
     ["くつ", "シューズ", "running-shoe"], ["かぎ", "キー", "key"], ["ちず", "マップ", "map"], ["ゆびわ", "リング", "ring"],
-    ["つくえ", "デスク", "desk"], ["ほし", "スター", "star"], ["たま", "ボール", "soccer-ball"], ["りんご", "アップル", "red-apple"],
-    ["くつした", "ソックス", "socks"], ["てぶくろ", "グローブ", "gloves"], ["ねこ", "キャット", "cat-face"], ["いぬ", "ドッグ", "dog-face"],
-    ["くるま", "カー", "automobile"], ["ふね", "ボート", "sailboat"], ["ほん", "ブック", "open-book"], ["いえ", "ハウス", "house"],
-    ["すず", "ベル", "bell"], ["たまご", "エッグ", "egg"], ["ぎゅうにゅう", "ミルク", "glass-of-milk"], ["にじ", "レインボー", "rainbow"],
-    ["ゆき", "スノー", "snowflake"], ["つき", "ムーン", "crescent-moon"], ["いちご", "ストロベリー", "strawberry"], ["ぶどう", "グレープ", "grapes"],
-    ["もも", "ピーチ", "peach"], ["じゃがいも", "ポテト", "potato"], ["たまねぎ", "オニオン", "onion"], ["たいこ", "ドラム", "drum"],
-    ["とけい", "クロック", "alarm-clock"], ["かばん", "バッグ", "backpack"], ["はな", "フラワー", "tulip"], ["かさ", "アンブレラ", "umbrella"]];
+    ["たま", "ボール", "soccer-ball"], ["くつした", "ソックス", "socks"], ["ふね", "ボート", "sailboat"], ["すず", "ベル", "bell"],
+    ["ぎゅうにゅう", "ミルク", "glass-of-milk"], ["じゃがいも", "ポテト", "potato"], ["たいこ", "ドラム", "drum"], ["かばん", "バッグ", "backpack"],
+    ["あめ", "キャンディー", "candy"], ["ろうそく", "キャンドル", "candle"], ["ふうせん", "バルーン", "balloon"],
+    ["ぼうし", "キャップ", "cap"], ["くだもの", "フルーツ", "fruits"], ["だいどころ", "キッチン", "kitchen"], ["ねまき", "パジャマ", "pajamas"],
+    ["てぬぐい", "タオル", "towel"], ["うわぎ", "ジャケット", "jacket"]];
   function yobiSheetHtml(st, no, opt) {
     const ans = !!(opt && opt.answer);
     const rng = makeRng((st.seed + no - 1) * 7919 + 6151);
