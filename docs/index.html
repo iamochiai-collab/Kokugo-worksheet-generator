@@ -1238,6 +1238,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="sheet-only kk-only nk-c">日記の 形
     <select id="f-npic"><option value="0">日記(文だけ)</option><option value="1">絵日記(絵と 文)</option></select>
   </label>
+  <label class="sheet-only kk-only nk-c">絵の わく
+    <select id="f-nframe"><option value="rect">四角(角が まるい)</option><option value="cloud">雲の 形</option></select>
+  </label>
   <label class="sheet-only kk-only nk-c">紙の むき
     <select id="f-npaper"><option value="p">A4 たて</option><option value="l">A4 よこ</option></select>
   </label>
@@ -3880,7 +3883,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const gap = 5;
       const pw = land ? Math.round(AW * 0.47) : AW, ph = land ? AH : Math.round(AH * 0.43);
       const ins = 6.4, px = land ? AW - pw : 0; // A4 よこは 絵が 右、文が 左
-      svg += g <= 4 ? nkScallop(px + ins, ins, pw - 2 * ins, ph - 2 * ins)
+      svg += st.nframe === "cloud" ? nkScallop(px + ins, ins, pw - 2 * ins, ph - 2 * ins)
         : `<rect x="${px + 1}" y="1" width="${pw - 2}" height="${ph - 2}" rx="4" fill="none" stroke="#333" stroke-width="0.9"/>`;
       if (land) { wx = 0; ww = AW - pw - gap; } else { wy = ph + gap; wh = AH - ph - gap; }
     }
@@ -4808,7 +4811,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const $ = (id) => document.getElementById(id);
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
-                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false,
+                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect",
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
                   ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
@@ -4904,6 +4907,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.nline = ["line", "solid", "grid", "gridc"].includes($("f-nline").value) ? $("f-nline").value : "line";
       state.nsize = ["l", "m", "s", "g8", "g7"].includes($("f-nsize").value) ? $("f-nsize").value : "auto";
       state.ntitle = $("f-ntitle").checked;
+      state.nframe = $("f-nframe").value === "cloud" ? "cloud" : "rect";
       setMsg("");
       return;
     }
@@ -5097,6 +5101,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-nline").value = state.nline;
       $("f-nsize").value = state.nsize;
       $("f-ntitle").checked = !!state.ntitle;
+      $("f-nframe").value = state.nframe || "rect";
+      $("f-nframe").closest("label").hidden = !state.npic;
       for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ans", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                         "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
       $("f-seed").value = String(state.seed);
@@ -6051,7 +6057,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const keys = st.grade === 0 ? ["grade", ...FAV_Y]
       : st.kind === "kimari" ? ["grade", "kind", "ktopic", "rcase", "rstyle", "kfuri", "klearn"]
       : st.kind === "renshu" ? ["grade", "kind", "rn", "rtext"]
-      : st.kind === "nikki" ? ["grade", "kind", "npic", "npaper", "ndir", "nline", "nsize", "ntitle"]
+      : st.kind === "nikki" ? ["grade", "kind", "npic", "npaper", "ndir", "nline", "nsize", "ntitle", "nframe"]
       : ["grade", "gRead", "gWrite", "gStory", "furi", "genre", "vmode", "kind", "level", "nRead", "nWrite", "tk", "big", "stdir"];
     const o = {};
     for (const k of keys) o[k] = st[k];
@@ -6568,7 +6574,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);
