@@ -1248,7 +1248,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="sheet-only kk-only nk-c">気持ちの カード
     <select id="f-nfeel"><option value="6">6まい(よい 気持ち 5 + 自分で 書く)</option><option value="12">12まい(いろいろな 気持ち)</option></select>
   </label>
-  <label class="check sheet-only kk-only nk-c"><input id="f-nmemo2" type="checkbox"> 日記を 書く ページも つける</label>
+  <label class="sheet-only kk-only nk-c">2まいめ
+    <select id="f-nmemo2"><option value="nikki">日記を 書く ページ</option><option value="enikki">絵日記を かく ページ(絵の わくつき)</option><option value="none">なし(メモだけ)</option></select>
+  </label>
   <label class="sheet-only kk-only nk-c">絵の わく
     <select id="f-nframe"><option value="rect">四角(角が まるい)</option><option value="cloud">雲の 形</option></select>
   </label>
@@ -1522,8 +1524,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="desc">いつ・だれ・どこ・何を した・気持ち(絵カードに ○)を メモして から、日記を 書く。2まい 1組。</span>
       <span class="go">作る ▶</span>
     </button>
+    <button class="kind-card kk-card" data-kind="nikki" data-npic="2" data-nm2="enikki">
+      <span class="name"><span class="n">10</span>日記メモで 絵日記を かこう</span>
+      <span class="chara chara-cheer" aria-hidden="true"></span>
+      <span class="desc">日記メモを 書いて から、2まいめに 絵と 文で 絵日記を かく(よこの 紙は 右に 絵の わく)。</span>
+      <span class="go">作る ▶</span>
+    </button>
     <button class="kind-card kk-card" data-kind="yobi">
-      <span class="name"><span class="n">10</span>べつの よびかたを かんがえよう</span>
+      <span class="name"><span class="n">11</span>べつの よびかたを かんがえよう</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
       <span class="desc">絵を 見て、ひらがなと カタカナの 2つの よびかたを 書く(ほうちょう・ナイフ、かがみ・ミラー など)。</span>
       <span class="go">作る ▶</span>
@@ -2759,6 +2767,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const FEELS = [["ureshii", "うれしかった"], ["tanoshii", "たのしかった"], ["omoshiroi", "おもしろかった"], ["ganbatta", "がんばった"],
     ["oishii", "おいしかった"], ["bikkuri", "びっくりした"], ["kanashii", "かなしかった"], ["kuyashii", "くやしかった"],
     ["kowai", "こわかった"], ["tsukareta", "つかれた"], ["dokidoki", "どきどきした"], ["kimochiii", "きもちよかった"]];
+  // 日記メモの 2まいめ(むかしの ほぞんは true / false)
+  const memo2 = (st) => st.nmemo2 === false || st.nmemo2 === "none" ? "none" : st.nmemo2 === "enikki" ? "enikki" : "nikki";
   function nikkiMemoHtml(st, no) {
     const g = st.grade, land = st.npaper === "l", vert = st.ndir !== "h", kana = g <= 2;
     const L = kana ? { m: "がつ", d: "にち", w: "ようび", who: "だれ", where: "どこ", what: "なにを した" }
@@ -3747,7 +3757,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const $ = (id) => document.getElementById(id);
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
-                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: true, ybhint: "first", ybn: 5,
+                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
                   ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
@@ -3846,7 +3856,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.kind = "nikki";
       state.npic = $("f-npic").value === "2" ? 2 : $("f-npic").value === "1" ? 1 : 0;
       state.nfeel = $("f-nfeel").value === "12" ? "12" : "6";
-      state.nmemo2 = $("f-nmemo2").checked;
+      state.nmemo2 = ["enikki", "none"].includes($("f-nmemo2").value) ? $("f-nmemo2").value : "nikki";
       state.npaper = $("f-npaper").value === "l" ? "l" : "p";
       state.ndir = $("f-ndir").value === "h" ? "h" : "v";
       state.nline = ["line", "solid", "grid", "gridc"].includes($("f-nline").value) ? $("f-nline").value : "line";
@@ -4053,7 +4063,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-kind").value = "nikki";
       $("f-npic").value = String(state.npic || 0);
       $("f-nfeel").value = state.nfeel || "6";
-      $("f-nmemo2").checked = state.nmemo2 !== false;
+      $("f-nmemo2").value = memo2(state);
       $("f-nfeel").closest("label").hidden = $("f-nmemo2").closest("label").hidden = state.npic !== 2;
       $("f-npaper").value = state.npaper;
       $("f-ndir").value = state.ndir;
@@ -4061,7 +4071,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-nsize").value = state.nsize;
       $("f-ntitle").checked = !!state.ntitle;
       $("f-nframe").value = state.nframe || "rect";
-      $("f-nframe").closest("label").hidden = state.npic !== 1;
+      $("f-nframe").closest("label").hidden = !(state.npic === 1 || (state.npic === 2 && memo2(state) === "enikki"));
       for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ans", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                         "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
       $("f-seed").value = String(state.seed);
@@ -4162,7 +4172,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       return out;
     }
     if (state.kind === "nikki") return state.npic === 2
-      ? Array.from({ length: n }, (_, i) => [nikkiMemoHtml(state, i + 1), ...(state.nmemo2 !== false ? [nikkiSheetHtml({ ...state, npic: 0 }, i + 1)] : [])]).flat()
+      ? Array.from({ length: n }, (_, i) => [nikkiMemoHtml(state, i + 1), ...(memo2(state) !== "none" ? [nikkiSheetHtml({ ...state, npic: memo2(state) === "enikki" ? 1 : 0 }, i + 1)] : [])]).flat()
       : Array.from({ length: n }, (_, i) => nikkiSheetHtml(state, i + 1));
     if (state.kind === "renshu") {
       const out = [];
@@ -4844,8 +4854,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/09", t: "日記メモで 絵日記を かこう:メモの あと 2まいめに 絵日記", g: 1, sel: '.kk-card[data-nm2="enikki"]' },
     { d: "26/12/09", t: "べつの よびかたを かんがえよう:絵を 見て ひらがなと カタカナで 書く", g: 1, sel: '.kk-card[data-kind="yobi"]' },
-    { d: "26/12/09", t: "日記メモを 書こう:だれ・どこ・何を した・気持ち(絵カード)を メモして から 日記を 書く", g: 1, sel: '.kk-card[data-npic="2"]' },
+    { d: "26/12/09", t: "日記メモを 書こう:だれ・どこ・何を した・気持ち(絵カード)を メモして から 日記を 書く", g: 1, sel: '.kk-card[data-npic="2"]:not([data-nm2])' },
     { d: "26/12/09", t: "日記を 書こう・絵日記を かこう:A4 たて・よこ、たて書き・よこ書き、線・ます目を えらべる", g: 1, sel: '.kk-card[data-kind="nikki"][data-npic]' },
     { d: "26/12/03", t: "かきかた:右きき(お手本が 左)・左きき(お手本が 右)を えらべる。ページの 下まで くりかえして うめる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ", ypos: "rr" } },
     { d: "26/12/03", t: "かきかた(ことばごと):よはくを せまく して 1まいに 入る ことばを ふやし、あまった はばに 書く ますを たす。A4 よこ(絵は 左はし)も えらべる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ\nりんご\nみかん", ylayout: "word", ypic: "on", ypaper: "l", ysize: "s" } },
@@ -5052,7 +5063,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     if (st.kind === "long") return !st.nRead && !st.nWrite ? "文章読解" : "漢字 ＋ 長文読解";
     if (st.kind === "yobi") return "べつの よびかた";
-    if (st.kind === "nikki") return (st.npic === 2 ? "日記メモ" : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
+    if (st.kind === "nikki") return (st.npic === 2 ? (memo2(st) === "enikki" ? "日記メモ(絵日記)" : "日記メモ") : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
     return ((KANJI_CARDS.find((c) => c.kind === st.kind) || {}).name || "漢字") + (st.tk ? "(大きい 字)" : "");
   }
   const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
@@ -5474,7 +5485,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (b.dataset.kind === "nikki") {
         state.kind = "nikki";
         state.npic = +(b.dataset.npic || 0);
-        if (state.npic === 2) { state.npaper = "l"; state.ndir = "v"; }
+        if (state.npic === 2) { state.npaper = "l"; state.ndir = "v"; state.nmemo2 = b.dataset.nm2 || "nikki"; }
         writeControls();
         setMsg("");
         show(1, state.seed);
