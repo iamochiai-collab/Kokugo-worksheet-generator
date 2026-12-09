@@ -1248,7 +1248,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <select id="f-nline"><option value="line">点線の 行</option><option value="solid">実線の 行</option><option value="grid">ます目(原稿用紙)</option><option value="gridc">ます目(十字の 点線つき)</option></select>
   </label>
   <label class="sheet-only kk-only nk-c">行の はば
-    <select id="f-nsize"><option value="auto">学年に あわせる</option><option value="l">ひろい(16mm)</option><option value="m">ふつう(12.5mm)</option><option value="s">せまい(9.5mm)</option></select>
+    <select id="f-nsize"><option value="auto">学年に あわせる</option><option value="l">ひろい(16mm)</option><option value="m">ふつう(12.5mm)</option><option value="s">せまい(9.5mm)</option><option value="g8">原稿用紙くらい(8mm)</option><option value="g7">小さい 原稿用紙(7mm)</option></select>
   </label>
   <label class="check sheet-only kk-only nk-c"><input id="f-ntitle" type="checkbox"> 題(だい)を 書く ところを つける</label>
   <label class="sheet-only kk-only">1まいの 字の 数
@@ -3866,7 +3866,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const L = kana ? { m: "がつ", d: "にち", w: "ようび", t: "てんき", n: "なまえ", ti: "だい" }
       : { m: "月", d: "日", w: "曜日", t: "天気", n: "名前", ti: "題" };
     const size = st.nsize === "auto" ? (g <= 2 ? "l" : g <= 4 ? "m" : "s") : st.nsize;
-    const P = { l: 16, m: 12.5, s: 9.5 }[size] || 12.5;
+    const P = { l: 16, m: 12.5, s: 9.5, g8: 8, g7: 7 }[size] || 12.5;
     const AW = land ? 271 : 186, AH = land ? 166 : 250;
     const DOT = 'stroke="#666" stroke-width="0.45" stroke-dasharray="0.7 1.1" stroke-linecap="round"';
     const SOL = 'stroke="#666" stroke-width="0.45"';
@@ -3901,39 +3901,43 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     let fs0 = 5;
     if (vert) {
       const labelCols = 2 + (st.ntitle ? 1 : 0);
-      const n = Math.max(labelCols + 2, Math.floor(ww / P)), pw = ww / n;
-      const fs = fs0 = Math.min(5.2, pw * 0.42);
-      const R = wx + ww, colX = (i) => R - (i + 1) * pw;
+      // 見出しの 行は 9.5mm より せまく しない。書く 行は えらんだ はば
+      const HB = Math.max(P, 9.5), n = Math.max(2, Math.floor((ww - labelCols * HB) / P));
+      const hw = P >= 9.5 ? ww / (n + labelCols) : HB, pw = (ww - labelCols * hw) / n;
+      const fs = fs0 = Math.min(5.2, hw * 0.42);
+      const R = wx + ww, colX = (i) => i < labelCols ? R - (i + 1) * hw : R - labelCols * hw - (i - labelCols + 1) * pw;
       // 1行め(右はし):月・日・曜日・天気
       const hs = dates.map(chip), ys = spread(wh, hs);
       dates.forEach((t, k) => {
         const y = wy + ys[k];
-        svg += GRAY(colX(0), y, pw, hs[k]) + LN(colX(0), y, R, y, THIN) + LN(colX(0), y + hs[k], R, y + hs[k], THIN);
-        svg += BOLD(VL(colX(0) + pw / 2, y + 1.5 + fs / 2, t, fs));
+        svg += GRAY(colX(0), y, hw, hs[k]) + LN(colX(0), y, R, y, THIN) + LN(colX(0), y + hs[k], R, y + hs[k], THIN);
+        svg += BOLD(VL(colX(0) + hw / 2, y + 1.5 + fs / 2, t, fs));
       });
       // 2行め:名前、3行め:題(上に 見出し)
       [[1, L.n], ...(st.ntitle ? [[2, L.ti]] : [])].forEach(([i, t]) => {
         const h = chip(t);
-        svg += GRAY(colX(i), wy, pw, h) + LN(colX(i), wy + h, colX(i) + pw, wy + h, SEP);
-        svg += BOLD(VL(colX(i) + pw / 2, wy + 1.5 + fs / 2, t, fs));
+        svg += GRAY(colX(i), wy, hw, h) + LN(colX(i), wy + h, colX(i) + hw, wy + h, SEP);
+        svg += BOLD(VL(colX(i) + hw / 2, wy + 1.5 + fs / 2, t, fs));
       });
       // 書く 行
-      for (let i = labelCols + 1; i < n; i++) svg += LN(R - i * pw, wy, R - i * pw, wy + wh, WL);
+      for (let i = labelCols + 1; i < labelCols + n; i++) svg += LN(colX(i - 1), wy, colX(i - 1), wy + wh, WL);
       if (st.nline.startsWith("grid")) {
         const rows = Math.max(1, Math.floor(wh / pw)), rh = wh / rows;
-        for (let i = labelCols; i < n; i++) {
+        for (let i = labelCols; i < labelCols + n; i++) {
           const x1 = colX(i);
           for (let r = 0; r < rows; r++) { if (r) svg += LN(x1, wy + r * rh, x1 + pw, wy + r * rh, 'stroke="#999" stroke-width="0.3"'); svg += cell(x1, wy + r * rh, pw, rh); }
         }
       }
-      for (let i = 1; i <= labelCols; i++) svg += LN(R - i * pw, wy, R - i * pw, wy + wh, SEP);
+      for (let i = 1; i <= labelCols; i++) svg += LN(R - i * hw, wy, R - i * hw, wy + wh, SEP);
     } else {
       // はばが ひろい ときは 名前も 1行めに。せまい ときは 2行めに 名前(と 題)
       const wide = ww >= 170;
       const headRows = wide ? (st.ntitle ? 2 : 1) : 2;
-      const n = Math.max(headRows + 2, Math.floor(wh / P)), ph = wh / n;
-      const fs = fs0 = Math.min(5.2, ph * 0.42);
-      const rowY = (r) => wy + r * ph;
+      const HB = Math.max(P, 9.5), n = Math.max(2, Math.floor((wh - headRows * HB) / P));
+      const hh = P >= 9.5 ? wh / (n + headRows) : HB, rp = (wh - headRows * hh) / n;
+      const ph = hh;
+      const fs = fs0 = Math.min(5.2, hh * 0.42);
+      const rowY = (r) => r <= headRows ? wy + r * hh : wy + headRows * hh + (r - headRows) * rp;
       const field = (x, y, w, t) => { const cw = chip(t); svg += GRAY(x, y, cw, ph) + LN(x + cw, y, x + cw, y + ph, THIN) + BOLD(LBL(x + cw / 2, y + ph / 2, t, fs)); };
       // 1行め:月・日・曜日・天気(+ 名前)
       const dw = wide ? ww * 0.6 : ww;
@@ -3947,10 +3951,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       else if (st.ntitle) { const nx = wx + ww * 0.5; field(wx, rowY(1), ww * 0.5, L.ti); svg += LN(nx, rowY(1), nx, rowY(2), SEP); field(nx, rowY(1), ww * 0.5, L.n); }
       else field(wx, rowY(1), ww, L.n);
       // 書く 行
-      for (let r = headRows + 1; r < n; r++) svg += LN(wx, rowY(r), wx + ww, rowY(r), WL);
+      for (let r = headRows + 1; r < headRows + n; r++) svg += LN(wx, rowY(r), wx + ww, rowY(r), WL);
       if (st.nline.startsWith("grid")) {
-        const cols = Math.max(1, Math.floor(ww / ph)), cw = ww / cols;
-        for (let r = headRows; r < n; r++) for (let c = 0; c < cols; c++) { if (c) svg += LN(wx + c * cw, rowY(r), wx + c * cw, rowY(r + 1), 'stroke="#999" stroke-width="0.3"'); svg += cell(wx + c * cw, rowY(r), cw, ph); }
+        const cols = Math.max(1, Math.floor(ww / rp)), cw = ww / cols;
+        for (let r = headRows; r < headRows + n; r++) for (let c = 0; c < cols; c++) { if (c) svg += LN(wx + c * cw, rowY(r), wx + c * cw, rowY(r + 1), 'stroke="#999" stroke-width="0.3"'); svg += cell(wx + c * cw, rowY(r), cw, rp); }
       }
       for (let r = 1; r <= headRows; r++) svg += LN(wx, rowY(r), wx + ww, rowY(r), SEP);
     }
@@ -4898,7 +4902,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.npaper = $("f-npaper").value === "l" ? "l" : "p";
       state.ndir = $("f-ndir").value === "h" ? "h" : "v";
       state.nline = ["line", "solid", "grid", "gridc"].includes($("f-nline").value) ? $("f-nline").value : "line";
-      state.nsize = ["l", "m", "s"].includes($("f-nsize").value) ? $("f-nsize").value : "auto";
+      state.nsize = ["l", "m", "s", "g8", "g7"].includes($("f-nsize").value) ? $("f-nsize").value : "auto";
       state.ntitle = $("f-ntitle").checked;
       setMsg("");
       return;
