@@ -1233,7 +1233,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <option value="kimari">ことばの きまり</option>
       <option value="renshu">漢字練習帳(1字ずつ)</option>
       <option value="nikki">日記・絵日記</option>
+      <option value="yobi">べつの よびかた(ひらがな・カタカナ)</option>
     </select>
+  </label>
+  <label class="sheet-only kk-only yb-c">書く ところ
+    <select id="f-ybhint"><option value="first">1字めだけ 書いて ある</option><option value="trace">うすい 字を なぞる</option><option value="none">ます だけ(ヒント なし)</option><option value="hira">ひらがなを 見て カタカナを 書く</option><option value="kata">カタカナを 見て ひらがなを 書く</option></select>
+  </label>
+  <label class="sheet-only kk-only yb-c">1まいの 数
+    <select id="f-ybn"><option value="4">4こ</option><option value="5">5こ</option><option value="6">6こ</option></select>
   </label>
   <label class="sheet-only kk-only nk-c">日記の 形
     <select id="f-npic"><option value="0">日記(文だけ)</option><option value="1">絵日記(絵と 文)</option><option value="2">日記メモ(気持ちの 絵カードつき)</option></select>
@@ -1513,6 +1520,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="name"><span class="n">9</span>日記メモを 書こう</span>
       <span class="chara chara-think" aria-hidden="true"></span>
       <span class="desc">いつ・だれ・どこ・何を した・気持ち(絵カードに ○)を メモして から、日記を 書く。2まい 1組。</span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="yobi">
+      <span class="name"><span class="n">10</span>べつの よびかたを かんがえよう</span>
+      <span class="chara chara-guide" aria-hidden="true"></span>
+      <span class="desc">絵を 見て、ひらがなと カタカナの 2つの よびかたを 書く(ほうちょう・ナイフ、かがみ・ミラー など 44こ)。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -2840,6 +2853,62 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       `<div class="sheet-foot"></div></div>`;
   }
 
+  // べつの よびかたを かんがえよう:絵を 見て、ひらがな(和語)と カタカナ(外来語)の 2つの よびかたを 書く
+  const YOBI = [["ほうちょう", "ナイフ", "kitchen-knife"], ["かみ", "ペーパー", "paper"], ["かがみ", "ミラー", "mirror"], ["あかり", "ライト", "lamp"],
+    ["たべもの", "フード", "food"], ["いす", "チェア", "chair"], ["ぼうし", "ハット", "hat"], ["うでどけい", "ウォッチ", "watch"],
+    ["のみもの", "ドリンク", "drink"], ["はこ", "ボックス", "box"], ["さら", "プレート", "plate"], ["ひも", "ロープ", "rope"],
+    ["くつ", "シューズ", "running-shoe"], ["かぎ", "キー", "key"], ["ちず", "マップ", "map"], ["ゆびわ", "リング", "ring"],
+    ["つくえ", "デスク", "desk"], ["ほし", "スター", "star"], ["たま", "ボール", "soccer-ball"], ["りんご", "アップル", "red-apple"],
+    ["くつした", "ソックス", "socks"], ["てぶくろ", "グローブ", "gloves"], ["ねこ", "キャット", "cat-face"], ["いぬ", "ドッグ", "dog-face"],
+    ["くるま", "カー", "automobile"], ["ふね", "ボート", "sailboat"], ["ほん", "ブック", "open-book"], ["いえ", "ハウス", "house"],
+    ["すず", "ベル", "bell"], ["たまご", "エッグ", "egg"], ["ぎゅうにゅう", "ミルク", "glass-of-milk"], ["にじ", "レインボー", "rainbow"],
+    ["ゆき", "スノー", "snowflake"], ["つき", "ムーン", "crescent-moon"], ["いちご", "ストロベリー", "strawberry"], ["ぶどう", "グレープ", "grapes"],
+    ["もも", "ピーチ", "peach"], ["じゃがいも", "ポテト", "potato"], ["たまねぎ", "オニオン", "onion"], ["たいこ", "ドラム", "drum"],
+    ["とけい", "クロック", "alarm-clock"], ["かばん", "バッグ", "backpack"], ["はな", "フラワー", "tulip"], ["かさ", "アンブレラ", "umbrella"]];
+  function yobiSheetHtml(st, no, opt) {
+    const ans = !!(opt && opt.answer);
+    const rng = makeRng((st.seed + no - 1) * 7919 + 6151);
+    const n = Math.max(3, Math.min(6, Number(st.ybn) || 5));
+    const items = shuffled(YOBI.filter((x) => YPICS[x[2]]), rng).slice(0, n);
+    const AW = 186, AH = 250, top = 13, f2 = (v) => v.toFixed(2);
+    const hint = st.ybhint || "first";
+    const SMALLK = /[ぁぃぅぇぉゃゅょっゎァィゥェォャュョッヮ]/;
+    const T = (x, y, t, fs, fill, b) => `<text x="${f2(x)}" y="${f2(y)}" font-size="${f2(fs)}" fill="${fill || "#222"}"${b ? ' font-weight="bold"' : ""} text-anchor="middle" dominant-baseline="central">${esc(t)}</text>`;
+    let svg = "";
+    // 日づけ・名前
+    const fsH = 4.6;
+    svg += T(40, 5, "月", fsH) + T(58, 5, "日(", fsH) + T(76, 5, ")", fsH) + T(102, 5, "名前(", fsH) + T(184, 5, ")", fsH);
+    const gap = 6, H = (AH - top - gap * (n - 1)) / n;
+    const lw = 15, maxLen = Math.max(...items.map((x) => Math.max(x[0].length, x[1].length)));
+    const ch = H / 2, cw = Math.min(ch * 1.2, (AW - H - lw - 3) / Math.max(5, maxLen));
+    items.forEach((it, i) => {
+      const y = top + i * (H + gap);
+      svg += `<rect x="0" y="${f2(y)}" width="${f2(H)}" height="${f2(H)}" fill="none" stroke="#333" stroke-width="0.6"/>`;
+      svg += `<image href="${YPICS[it[2]]}" x="${f2(H * 0.1)}" y="${f2(y + H * 0.1)}" width="${f2(H * 0.8)}" height="${f2(H * 0.8)}"/>`;
+      [[it[0], "ひらがな", "hira"], [it[1], "カタカナ", "kata"]].forEach(([w, lab, kind], r) => {
+        const ry = y + r * ch, x0 = H + 3, cs = [...w];
+        svg += `<rect x="${f2(x0)}" y="${f2(ry)}" width="${f2(lw)}" height="${f2(ch)}" fill="#e6e6e6"/>` + T(x0 + lw / 2, ry + ch / 2, lab, 3.2, "#222", true);
+        const cx0 = x0 + lw;
+        svg += `<rect x="${f2(x0)}" y="${f2(ry)}" width="${f2(lw + cs.length * cw)}" height="${f2(ch)}" fill="none" stroke="#333" stroke-width="0.8"/>`;
+        svg += `<line x1="${f2(cx0)}" y1="${f2(ry)}" x2="${f2(cx0)}" y2="${f2(ry + ch)}" stroke="#333" stroke-width="0.6"/>`;
+        for (let k = 1; k < cs.length; k++) svg += `<line x1="${f2(cx0 + k * cw)}" y1="${f2(ry)}" x2="${f2(cx0 + k * cw)}" y2="${f2(ry + ch)}" stroke="#888" stroke-width="0.4" stroke-dasharray="0.8 1"/>`;
+        const fs = Math.min(cw, ch) * 0.62;
+        cs.forEach((c, k) => {
+          const show = ans || hint === "trace" || hint === kind || (hint === "first" && k === 0);
+          if (!show) return;
+          const fill = ans ? "#000" : hint === "trace" ? "#bbb" : "#222";
+          const sm = SMALLK.test(c), cx = cx0 + (k + 0.5) * cw, cy = ry + ch / 2;
+          svg += `<g font-family="KleeKana, BIZ UDPGothic, sans-serif">` + (sm ? T(cx - fs * 0.12, cy + fs * 0.12, c, fs * 0.72, fill) : T(cx, cy, c, fs, fill)) + `</g>`;
+        });
+      });
+    });
+    const how = hint === "hira" ? "◎ひらがなを 見て、カタカナで かこう。" : hint === "kata" ? "◎カタカナを 見て、ひらがなで かこう。" : "◎カタカナと ひらがなで かこう。";
+    return `<div class="sheet nk yb">` +
+      `<div class="sheet-head"><span class="label">べつの よびかたを かんがえよう${ans ? "(こたえ)" : ""}</span><span class="no">${no}</span><span class="nk-how">${how}</span></div>` +
+      `<svg class="nk-svg yb-svg" viewBox="0 0 ${AW} ${AH}" style="width:${AW}mm;height:${AH}mm" aria-hidden="true">${svg}</svg>` +
+      `<div class="sheet-foot"></div></div>`;
+  }
+
   function kanaSvg(ch, done, style) {
     const st = KST[ch];
     if (!st) return null;
@@ -3680,7 +3749,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const $ = (id) => document.getElementById(id);
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
-                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: true,
+                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: true, ybhint: "first", ybn: 5,
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
                   ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
@@ -3768,6 +3837,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     state.level = Number($("f-level").value);
     state.seed = Math.max(1, Math.min(999999, Number($("f-seed").value) || 1));
     let kind = $("f-kind").value;
+    if (kind === "yobi") {
+      state.kind = "yobi";
+      state.ybhint = ["first", "trace", "none", "hira", "kata"].includes($("f-ybhint").value) ? $("f-ybhint").value : "first";
+      state.ybn = Number($("f-ybn").value) || 5;
+      setMsg("");
+      return;
+    }
     if (kind === "nikki") {
       state.kind = "nikki";
       state.npic = $("f-npic").value === "2" ? 2 : $("f-npic").value === "1" ? 1 : 0;
@@ -3964,6 +4040,17 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     $("f-ans").closest("label").hidden = false;
     const isNk = state.kind === "nikki";
     for (const el of document.querySelectorAll(".nk-c")) el.hidden = !isNk;
+    for (const el of document.querySelectorAll(".yb-c")) el.hidden = state.kind !== "yobi";
+    if (state.kind === "yobi") {
+      $("f-kind").value = "yobi";
+      $("f-ybhint").value = state.ybhint || "first";
+      $("f-ybn").value = String(state.ybn || 5);
+      $("f-ans").closest("label").hidden = false;
+      for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+                        "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
+      $("f-seed").value = String(state.seed);
+      return;
+    }
     if (isNk) {
       $("f-kind").value = "nikki";
       $("f-npic").value = String(state.npic || 0);
@@ -4065,6 +4152,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         const s = buildYoujiSheet(Object.assign({}, state, { seed: startSeed + i, no: i + 1 }));
         out.push(youjiSheetHtml(s, {}));
         if (withAns && (YANS.includes(s.ykind) || (s.ykind === "kakikata" && s.layout === "anaume"))) out.push(youjiSheetHtml(s, { answer: true }));
+      }
+      return out;
+    }
+    if (state.kind === "yobi") {
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        out.push(yobiSheetHtml(state, i + 1, {}));
+        if (withAns && state.ybhint !== "trace") out.push(yobiSheetHtml(state, i + 1, { answer: true }));
       }
       return out;
     }
@@ -4751,6 +4846,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/09", t: "べつの よびかたを かんがえよう:絵を 見て ひらがなと カタカナで 書く", g: 1, sel: '.kk-card[data-kind="yobi"]' },
     { d: "26/12/09", t: "日記メモを 書こう:だれ・どこ・何を した・気持ち(絵カード)を メモして から 日記を 書く", g: 1, sel: '.kk-card[data-npic="2"]' },
     { d: "26/12/09", t: "日記を 書こう・絵日記を かこう:A4 たて・よこ、たて書き・よこ書き、線・ます目を えらべる", g: 1, sel: '.kk-card[data-kind="nikki"][data-npic]' },
     { d: "26/12/03", t: "かきかた:右きき(お手本が 左)・左きき(お手本が 右)を えらべる。ページの 下まで くりかえして うめる", g: 0, sel: '.yj-card[data-ykind="kakikata"]', opts: { ytext: "いぬ\nねこ", ypos: "rr" } },
@@ -4864,6 +4960,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         st.kind = "kimari"; st.ktopic = b.dataset.topic || "auto";
         return kimariSheetHtml(buildKimariSheet(st), {});
       }
+      if (b.dataset.kind === "yobi") { st.kind = "yobi"; return yobiSheetHtml(st, 1, {}); }
       if (b.dataset.kind === "nikki") {
         st.kind = "nikki"; st.npic = +(b.dataset.npic || 0); st.npaper = "p";
         return st.npic === 2 ? nikkiMemoHtml(st, 1) : nikkiSheetHtml(st, 1);
@@ -4934,6 +5031,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const keys = st.grade === 0 ? ["grade", ...FAV_Y]
       : st.kind === "kimari" ? ["grade", "kind", "ktopic", "rcase", "rstyle", "kfuri", "klearn"]
       : st.kind === "renshu" ? ["grade", "kind", "rn", "rtext"]
+      : st.kind === "yobi" ? ["grade", "kind", "ybhint", "ybn"]
       : st.kind === "nikki" ? ["grade", "kind", "npic", "npaper", "ndir", "nline", "nsize", "ntitle", "nframe", "nfeel", "nmemo2"]
       : ["grade", "gRead", "gWrite", "gStory", "furi", "genre", "vmode", "kind", "level", "nRead", "nWrite", "tk", "big", "stdir"];
     const o = {};
@@ -4955,10 +5053,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       return t ? rubyBase(t.name) : "ことばの きまり";
     }
     if (st.kind === "long") return !st.nRead && !st.nWrite ? "文章読解" : "漢字 ＋ 長文読解";
+    if (st.kind === "yobi") return "べつの よびかた";
     if (st.kind === "nikki") return (st.npic === 2 ? "日記メモ" : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
     return ((KANJI_CARDS.find((c) => c.kind === st.kind) || {}).name || "漢字") + (st.tk ? "(大きい 字)" : "");
   }
-  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
+  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
   function favList() {
     try {
       const a = JSON.parse(store.get("favs") || "[]");
@@ -5367,6 +5466,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         show(1, state.seed);
         return;
       }
+      if (b.dataset.kind === "yobi") {
+        state.kind = "yobi";
+        writeControls();
+        setMsg("");
+        show(1, state.seed);
+        return;
+      }
       if (b.dataset.kind === "nikki") {
         state.kind = "nikki";
         state.npic = +(b.dataset.npic || 0);
@@ -5452,7 +5558,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-ybhint", "f-ybn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                       "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
       $(id).addEventListener("change", () => {
         readControls(id);
