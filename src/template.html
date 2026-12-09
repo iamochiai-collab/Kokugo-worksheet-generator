@@ -2661,14 +2661,21 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       // 右から 1行め:日づけ・天気、2行め:名前、(3行め:題)
       const cx = (i) => wx + ww - (i + 0.5) * pw;
       [[L.m, 0.17], [L.d, 0.38], [L.w, 0.58], [L.t, 0.8]].forEach(([t, f]) => { svg += VL(cx(0) + pw * 0.18, wy + wh * f, t, fs); });
-      svg += VL(cx(1) + pw * 0.18, wy + 4 + fs, L.n, fs);
+      // 名前の らん:太い わくで かこみ、上に 灰色の 見出し
+      {
+        const x1 = wx + ww - 2 * pw, lh = [...L.n].length * fs * 1.05 + 4;
+        svg += `<rect x="${x1.toFixed(2)}" y="${wy}" width="${pw.toFixed(2)}" height="${lh.toFixed(2)}" fill="#e6e6e6"/>` +
+          `<line x1="${x1.toFixed(2)}" y1="${(wy + lh).toFixed(2)}" x2="${(x1 + pw).toFixed(2)}" y2="${(wy + lh).toFixed(2)}" stroke="#333" stroke-width="0.6"/>` +
+          `<rect x="${x1.toFixed(2)}" y="${wy}" width="${pw.toFixed(2)}" height="${wh}" fill="none" stroke="#333" stroke-width="0.9"/>`;
+        svg += VL(x1 + pw / 2, wy + 2 + fs / 2, L.n, fs).replace(/fill="#555"/g, 'fill="#222" font-weight="bold"');
+      }
       if (st.ntitle) svg += VL(cx(2) + pw * 0.18, wy + 4 + fs, L.ti, fs);
     } else {
       const n = Math.max(labelCols + 2, Math.floor(wh / P)), ph = wh / n;
       const fs = Math.min(5.2, ph * 0.42);
       svg += `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="none" ${grid ? SOL : DOT}/>`;
       for (let i = 1; i < n; i++) { const y = wy + i * ph; svg += `<line x1="${wx}" y1="${y.toFixed(2)}" x2="${wx + ww}" y2="${y.toFixed(2)}" ${grid ? SOL : DOT}/>`; }
-      const lc = st.ntitle ? 2 : 1;
+      const lc = 2;
       if (grid) {
         const cols = Math.max(1, Math.floor(ww / ph)), cw = ww / cols;
         for (let r = lc; r < n; r++) for (let c = 1; c < cols; c++) {
@@ -2677,7 +2684,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       // 1行め:日づけ・天気・名前、(2行め:題)
       const cy = wy + ph / 2, step = ww / 100;
-      [[L.m, 13], [L.d, 27], [L.w, 43], [L.t, 56], [L.n, 78]].forEach(([t, f]) => { svg += LBL(wx + step * f, cy, t, fs); });
+      [[L.m, 13], [L.d, 31], [L.w, 51], [L.t, 70]].forEach(([t, f]) => { svg += LBL(wx + step * f, cy, t, fs); });
+      // 2行めの 右:名前の らん(太い わくで かこみ、左に 灰色の 見出し)
+      {
+        const cy = wy + ph * 1.5, x1 = wx + ww * (st.ntitle ? 0.55 : 0.45), lw = [...L.n].length * fs * 1.05 + 4;
+        svg += `<rect x="${x1.toFixed(2)}" y="${(wy + ph).toFixed(2)}" width="${lw.toFixed(2)}" height="${ph.toFixed(2)}" fill="#e6e6e6"/>` +
+          `<line x1="${(x1 + lw).toFixed(2)}" y1="${(wy + ph).toFixed(2)}" x2="${(x1 + lw).toFixed(2)}" y2="${(wy + 2 * ph).toFixed(2)}" stroke="#333" stroke-width="0.6"/>` +
+          `<rect x="${x1.toFixed(2)}" y="${(wy + ph).toFixed(2)}" width="${(wx + ww - x1).toFixed(2)}" height="${ph.toFixed(2)}" fill="none" stroke="#333" stroke-width="0.9"/>`;
+        svg += LBL(x1 + lw / 2, cy, L.n, fs).replace('fill="#555"', 'fill="#222" font-weight="bold"');
+      }
       if (st.ntitle) svg += LBL(wx + 5 + fs, wy + ph * 1.5, L.ti, fs);
     }
     const title = pic ? (kana ? "えにっき" : "絵日記") : (kana ? "にっき" : "日記");
