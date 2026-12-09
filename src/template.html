@@ -1338,8 +1338,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="sheet-only kk-only" for="f-write">書きの 数
     <span class="stepper"><button type="button" class="st-btn" data-for="f-write" data-step="-1" aria-label="1つ へらす">−</button><select id="f-write"></select><button type="button" class="st-btn" data-for="f-write" data-step="1" aria-label="1つ ふやす">＋</button></span>
   </label>
-  <label class="sheet-only">シード
-    <input id="f-seed" type="number" min="1" max="999999" value="1">
+  <label class="sheet-only seed-l">番号
+    <input id="f-seed" type="text" inputmode="numeric" autocomplete="off" value="1" title="プリントの 右下の 番号を 入れると、その プリントに なります">
   </label>
   <label class="check sheet-only kk-only"><input id="f-model" type="checkbox"> お手本（うすい字）</label>
   <label class="check sheet-only kk-only"><input id="f-tk" type="checkbox"> 大きい 字(1れつ)</label>
@@ -1537,7 +1537,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="go">作る ▶</span>
     </button>
   </div>
-  <p class="note">プリントの 右下に シードが 小さく 入ります。同じ シードで もう一度 作ると、同じ プリントに なります。答えの ページも いっしょに できます。</p>
+  <p class="note">プリントの 右下に 番号が 小さく 入ります。せっていの「番号」に その 番号を 入れると、どの プリントを ひらいて いても 同じ プリントに なります(ほかの パソコンでも)。答えの ページも いっしょに できます。</p>
 
   <div class="home-cheer">
     <div class="chara chara-banzai" aria-hidden="true"></div>
@@ -2760,7 +2760,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return `<div class="sheet nk g${g}${land ? " tate" : ""}">` +
       `<div class="sheet-head"><span class="label">${title}</span><span class="no">${no}</span><span class="nk-how">${how}${vert ? (kana ? " ぶんは みぎから たてに かきます。" : " 文は 右から たてに 書きます。") : ""}</span></div>` +
       `<svg class="nk-svg" viewBox="0 0 ${AW} ${AH}" style="width:${AW}mm;height:${AH}mm" aria-hidden="true">${svg}</svg>` +
-      `<div class="sheet-foot"></div></div>`;
+      `<div class="sheet-foot"><span class="seed">シード ${st.seed + no - 1}</span></div></div>`;
   }
 
   // 日記メモ:日づけ・だれ・どこ・何を した・気持ち(絵カードに ○)を 書いて から、日記を 書く
@@ -2860,7 +2860,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return `<div class="sheet nk nkm g${g}${land ? " tate" : ""}">` +
       `<div class="sheet-head"><span class="label">${title}</span><span class="no">${no}</span><span class="nk-how">${how}</span></div>` +
       `<svg class="nk-svg" viewBox="0 0 ${AW} ${AH}" style="width:${AW}mm;height:${AH}mm" aria-hidden="true">${svg}</svg>` +
-      `<div class="sheet-foot"></div></div>`;
+      `<div class="sheet-foot"><span class="seed">シード ${st.seed + no - 1}</span></div></div>`;
   }
 
   // べつの よびかたを かんがえよう:絵を 見て、ひらがな(和語)と カタカナ(外来語)の 2つの よびかたを 書く
@@ -2914,7 +2914,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return `<div class="sheet nk yb">` +
       `<div class="sheet-head"><span class="label">べつの よびかたを かんがえよう${ans ? "(こたえ)" : ""}</span><span class="no">${no}</span><span class="nk-how">${how}</span></div>` +
       `<svg class="nk-svg yb-svg" viewBox="0 0 ${AW} ${AH}" style="width:${AW}mm;height:${AH}mm" aria-hidden="true">${svg}</svg>` +
-      `<div class="sheet-foot"></div></div>`;
+      `<div class="sheet-foot"><span class="seed">シード ${st.seed + no - 1}</span></div></div>`;
   }
 
   function kanaSvg(ch, done, style) {
@@ -3392,7 +3392,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       `<span class="fields"><span class="field name"><i>なまえ</i><b></b></span></span></div>` +
       (k === 0 ? `<h3 class="yj-h"><span class="yj-badge">${an ? "あなうめ" : "かきかた"}</span>${ans ? `<span class="ans-mark">こたえ</span>` : ""}</h3>` +
         `<p class="yj-inst">${inst}</p>` : `<div class="kk-top"></div>`);
-    const foot = `<div class="sheet-foot"><span class="seed"></span></div></div>`;
+    const foot = `<div class="sheet-foot"><span class="seed">シード ${s.seed}</span></div></div>`;
     if (an) return anaumeSheets(s, ans, head, foot);
     const lines = s.text.split("\n").map((l) => l.replace(/[\s\u3000]+/g, "")).filter(Boolean);
     const pagesOut = [];
@@ -3825,7 +3825,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (state.ykind !== "unpitsu" && state.ystep > 3) state.ystep = 3;
       if (!picCats(state.yscript).includes(state.ycat)) state.ycat = "all";
       if (changedId === "f-ykind") state.yrow = "auto";
-      state.seed = Math.max(1, Math.min(999999, Number($("f-seed").value) || 1));
+      { const sv = $("f-seed").value.replace(/\D/g, ""); if (sv && sv.length <= 6) state.seed = Math.max(1, Math.min(999999, Number(sv))); }
       setMsg("");
       return;
     }
@@ -3843,7 +3843,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     // 長文の 学年に ない ジャンルなら 「すべて」に もどす
     state.genre = genreFor(state.gStory, changedId === "f-grade" ? state.genre : ($("f-genre").value || state.genre));
     state.level = Number($("f-level").value);
-    state.seed = Math.max(1, Math.min(999999, Number($("f-seed").value) || 1));
+    { const sv = $("f-seed").value.replace(/\D/g, ""); if (sv && sv.length <= 6) state.seed = Math.max(1, Math.min(999999, Number(sv))); }
     let kind = $("f-kind").value;
     if (kind === "yobi") {
       state.kind = "yobi";
@@ -4223,11 +4223,131 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     } else if (document.body.dataset.view === "sheet") goHome(true);
   });
 
+  /* ===== プリント番号(シード + せってい を 1つの 数に。どの 端末でも 同じ プリントに なる) =====
+     数 = (せってい の 数 × 2 + 自分で 入れた 字が あるか) × 1000000 + シード。さいごに 2けたの たしかめ(÷97 の あまり)を つける。
+     せってい は 画面の えらぶ ところ(CODE_IDS の じゅん。見えて いる ものだけ)を、ふつうの えらびを 0 に して ならべる。
+     ふつうの まま なら 0 なので、番号は みじかい。じぶんで 入れた 字(ことば・名前)は 番号に 入らない(この 端末に だけ おぼえる)。 */
+  const CTRL_IDS = ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-ybhint", "f-ybn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+                    "f-read", "f-write", "f-model", "f-ans", "f-anslist"];
+  // 見える・見えないを きめる もの(学年・種類)を さきに。あとは 新しい ものを うしろに 足して いく(前の 番号が かわらない ように)
+  const CODE_FIRST = ["f-grade", "f-kind", "f-ykind", "f-yscript", "f-ylayout", "f-npic", "f-nmemo2",
+                      "f-gread", "f-gwrite", "f-gstory", "f-furi", "f-genre", "f-tk", "f-big", "f-read", "f-write", "f-level"];
+  const CODE_IDS = CODE_FIRST.concat(CTRL_IDS.filter((id) => !CODE_FIRST.includes(id)));
+  const CODE_DEF = {};
+  // 読み・書き・長文の 学年は かくれて いても プリントに きく ので いつも 入れる(ふつうは 子どもの 学年)
+  const CODE_G = ["f-gread", "f-gwrite", "f-gstory"];
+  const codeDefIdx = (el) => {
+    if (el.type === "checkbox") return CODE_DEF[el.id] ? 1 : 0;
+    let dv = CODE_G.includes(el.id) ? String(state.grade) : CODE_DEF[el.id];
+    if (el.id === "f-grade") dv = "3";
+    if (el.id === "f-read" || el.id === "f-write") { try { dv = String(defaultCounts(state.kind, state.gStory, state.furi, state.genre)[el.id === "f-read" ? 0 : 1]); } catch (e) { /* そのまま */ } }
+    const i = [...el.options].findIndex((o) => o.value === dv);
+    return i < 0 ? 0 : i;
+  };
+  function codeInit() {
+    for (const id of CODE_IDS) {
+      const el = $(id);
+      if (!el) continue;
+      if (el.type === "checkbox") CODE_DEF[id] = el.defaultChecked;
+      else if (el.tagName === "SELECT") { const o = [...el.options].find((x) => x.defaultSelected); CODE_DEF[id] = o ? o.value : null; }
+    }
+  }
+  const codeOn = (el) => {
+    if (el && CODE_G.includes(el.id)) return state.grade > 0;
+    if (!el || el.closest("[hidden]")) return false;
+    const yj = state.grade === 0;
+    return !(yj && el.closest(".kk-only")) && !(!yj && el.closest(".yj-only"));
+  };
+  const codeRadix = (el) => el.type === "checkbox" ? 2 : el.tagName === "SELECT" ? el.options.length : 0;
+  const codeTexts = () => CODE_IDS.map($).filter((el) => el && codeOn(el) && !codeRadix(el) && el.value.trim());
+  // 画面の せってい → 数
+  function codeBase() {
+    const ds = [];
+    for (const id of CODE_IDS) {
+      const el = $(id);
+      if (!codeOn(el)) continue;
+      const r = codeRadix(el);
+      if (r < 2) continue;
+      const i = el.type === "checkbox" ? (el.checked ? 1 : 0) : Math.max(0, el.selectedIndex);
+      ds.push([(i - codeDefIdx(el) + r) % r, r, id]);
+    }
+    let P = 0n;
+    for (let k = ds.length - 1; k >= 0; k--) P = P * BigInt(ds[k][1]) + BigInt(ds[k][0]);
+    const texts = codeTexts();
+    return { P, ds, text: texts.length > 0, texts: Object.fromEntries(texts.map((el) => [el.id, el.value])) };
+  }
+  function codeOf(base, seed) {
+    const V = (base.P * 2n + (base.text ? 1n : 0n)) * 1000000n + BigInt(Math.max(1, Math.min(999999, seed)));
+    const s = String(V * 100n + V % 97n).padStart(8, "0");
+    if (base.text) codeTextSave(s, base.texts);
+    return s;
+  }
+  const codeFmt = (s) => s.match(/.{1,4}/g).join("-");
+  function codeTextSave(code, texts) {
+    try {
+      const m = JSON.parse(store.get("codeText") || "{}");
+      delete m[code]; m[code] = texts;
+      const ks = Object.keys(m);
+      for (const k of ks.slice(0, Math.max(0, ks.length - 300))) delete m[k];
+      store.set("codeText", JSON.stringify(m));
+    } catch (e) { /* ほぞん できなくても よい */ }
+  }
+  // 番号 → 画面の せってい。うまく いかない ときは 理由の 文を かえす
+  function codeApply(str) {
+    const s = String(str).replace(/\D/g, "");
+    const c = BigInt(s);
+    let V = c / 100n;
+    if (s.length < 7 || V % 97n !== c % 100n) return "番号が ちがう ようです。もう一度 たしかめて ください。";
+    const seed = Number(V % 1000000n) || 1;
+    V /= 1000000n;
+    const text = V % 2n === 1n;
+    V /= 2n;
+    const save = JSON.parse(JSON.stringify(state));
+    for (const id of CODE_IDS) {
+      const el = $(id);
+      if (!codeOn(el)) continue;
+      const r = codeRadix(el);
+      if (r < 2) continue;
+      const i = (Number(V % BigInt(r)) + codeDefIdx(el)) % r;
+      V /= BigInt(r);
+      if (el.type === "checkbox") el.checked = i === 1; else el.selectedIndex = i;
+      readControls(id);
+      writeControls();
+    }
+    if (V !== 0n) {
+      Object.assign(state, save);
+      writeControls();
+      return "この 番号の プリントは 見つかりません(番号が ちがうか、プリントの しゅるいが かわった かも しれません)。";
+    }
+    let msg = "";
+    if (text) {
+      let t = null;
+      try { t = (JSON.parse(store.get("codeText") || "{}"))[s]; } catch (e) { t = null; }
+      if (t) { for (const [id, v] of Object.entries(t)) if ($(id)) { $(id).value = v; readControls(id); } writeControls(); }
+      else msg = "この プリントは 自分で 入れた 字を つかって います。字は 番号に 入らないので、入れなおして ください。";
+    }
+    state.seed = seed;
+    writeControls();
+    return { seed, msg };
+  }
+  // 出した プリントの「シード N」を 番号に かえる
+  function stampCodes(root) {
+    const base = codeBase(), memo = {};
+    for (const sp of root.querySelectorAll(".sheet-foot .seed")) {
+      const m = /シード\s*(\d+)/.exec(sp.textContent);
+      if (!m) continue;
+      sp.textContent = "番号 " + codeFmt(memo[m[1]] || (memo[m[1]] = codeOf(base, Number(m[1]))));
+    }
+    return base;
+  }
+
   function show(n, startSeed) {
     setOrient();
     const html = pages(n, startSeed).join("");
     $("sheets").innerHTML = html;
     goSheet();
+    stampCodes($("sheets"));
+    if (n === 1) $("f-seed").value = codeFmt(codeOf(codeBase(), startSeed));
     applyOrient($("sheets"));
     fixZoom($("sheets"));
     fillSheets($("sheets"));
@@ -4854,6 +4974,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/09", t: "プリント番号:右下の 番号を「番号」に 入れると、どの 端末でも 同じ プリントに なる", g: 3 },
     { d: "26/12/09", t: "日記メモで 絵日記を かこう:メモの あと 2まいめに 絵日記", g: 1, sel: '.kk-card[data-nm2="enikki"]' },
     { d: "26/12/09", t: "べつの よびかたを かんがえよう:絵を 見て ひらがなと カタカナで 書く", g: 1, sel: '.kk-card[data-kind="yobi"]' },
     { d: "26/12/09", t: "日記メモを 書こう:だれ・どこ・何を した・気持ち(絵カード)を メモして から 日記を 書く", g: 1, sel: '.kk-card[data-npic="2"]:not([data-nm2])' },
@@ -5567,8 +5688,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       clearTimeout(ytTimer);
       ytTimer = setTimeout(() => { readControls("f-ytext"); if (document.body.dataset.view === "sheet") show(1, state.seed); }, 700);
     });
-    for (const id of ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-ybhint", "f-ybn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
-                      "f-read", "f-write", "f-seed", "f-model", "f-ans", "f-anslist"]) {
+    // 番号(シード)を 入れたら、その プリントに する(6けた までは シードだけ かえる)
+    $("f-seed").addEventListener("change", () => {
+      const v = $("f-seed").value.replace(/\D/g, "");
+      if (!v) { writeControls(); show(1, state.seed); return; }
+      if (v.length <= 6) { readControls("f-seed"); writeControls(); paintGrade(); show(1, state.seed); return; }
+      const r = codeApply(v);
+      if (typeof r === "string") { setMsg(r); return; }
+      paintGrade();
+      show(1, r.seed);
+      if (r.msg) setMsg(r.msg);
+    });
+    for (const id of CTRL_IDS) {
       $(id).addEventListener("change", () => {
         readControls(id);
         writeControls();
@@ -5878,12 +6009,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     try {
       hw.items.forEach((it, i) => {
         el.m.checked = !!it.model; el.a.checked = !!withAns; el.l.checked = !!it.anslist;
-        const ps = withState(() => { Object.assign(state, it.st); return pages(1, it.st.seed); }) || [];
+        const ps = withState(() => {
+          Object.assign(state, it.st);
+          writeControls();
+          const base = codeBase();
+          return pages(1, it.st.seed).map((h) => h.replace(/シード\s*(\d+)/g, (m0, sd) => "番号 " + codeFmt(codeOf(base, Number(sd)))));
+        }) || [];
         if (ps[0]) probs.push(hwRetitle(ps[0], i + 1));
         ps.slice(1).forEach((h) => anss.push(hwRetitle(h, i + 1)));
       });
     } finally {
       el.m.checked = keep.m; el.a.checked = keep.a; el.l.checked = keep.l;
+      writeControls();
     }
     return probs.concat(anss);
   }
@@ -6017,11 +6154,17 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     setTimeout(() => showNotice(force), 700);
   }
 
+  codeInit();
   renderHome();
   bind();
   hwBind();
   ypBind();
   noticeBind();
+  // ?p=番号 で ひらくと その プリントを 出す
+  try {
+    const p0 = new URLSearchParams(location.search).get("p");
+    if (p0) { const r = codeApply(p0); if (typeof r === "object") { paintGrade(); show(1, r.seed); if (r.msg) setMsg(r.msg); } }
+  } catch (e) { /* なし */ }
 
 })();
 
