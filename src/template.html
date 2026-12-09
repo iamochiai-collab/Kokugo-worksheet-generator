@@ -500,7 +500,8 @@ body:not([data-stage="1"]) .tk-only, body[data-stage="1"] .no-tk { display: none
 .hw-tab { position: fixed; right: 0; top: 38%; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 7px 12px 9px; border: 2px solid var(--gc); border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: var(--gc);
   font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); line-height: 1.25; }
-.hw-tab .hw-tab-t { writing-mode: vertical-rl; letter-spacing: 0.12em; }
+.hw-tab .hw-tab-t, .hw-tab .hw-tab-s { writing-mode: vertical-rl; letter-spacing: 0.12em; }
+.hw-tab .hw-tab-s { display: none; }
 .hw-tab:hover { background: var(--gc-soft); }
 .hw-tab:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
 .hw-tab .hw-tab-chara { width: 40px; height: 64px; flex: none; }
@@ -546,7 +547,11 @@ body[data-hw="1"] #sheets { padding-bottom: 150px; }
 .hw-dlg .check input { width: 16px !important; height: 16px; accent-color: var(--gc); }
 .batch-form button.hw-stop { background: #fff; border-color: #b8455f; color: #b8455f; margin-right: auto; }
 @media (max-width: 760px) {
-  .hw-tab { top: auto; bottom: 120px; padding: 10px 5px 10px 7px; font-size: 13px; }
+  /* スマホは 小さく:絵なし、「まと宿」 */
+  .hw-tab { top: auto; bottom: 120px; padding: 7px 3px 7px 4px; font-size: 12px; gap: 3px; border-width: 1.5px; border-radius: 9px 0 0 9px; }
+  .hw-tab .hw-tab-chara, .hw-tab .hw-tab-t { display: none; }
+  .hw-tab .hw-tab-s { display: inline; letter-spacing: 0.05em; }
+  .hw-tab .hw-tab-n { font-size: 10px; padding: 0 5px; }
   body[data-hw="1"] .hw-tab { display: none; }
   .hw-bar { right: 8px; left: 8px; bottom: 8px; width: auto; padding-left: 64px; }
   .hw-bar-chara { width: 52px; height: 72px; }
@@ -1570,7 +1575,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
 <button type="button" class="hw-tab" id="hw-tab" aria-haspopup="dialog" title="何まいかの プリントを えらんで、1つの 宿題に まとめます">
   <span class="chara chara-hwhold hw-tab-chara" aria-hidden="true"></span>
-  <span class="hw-tab-t">まとめて宿題</span><span class="hw-tab-n" id="hw-tab-n"></span>
+  <span class="hw-tab-t">まとめて宿題</span><span class="hw-tab-s" aria-hidden="true">まと宿</span><span class="hw-tab-n" id="hw-tab-n"></span>
 </button>
 <div class="hw-bar" id="hw-bar" hidden role="region" aria-label="まとめて宿題">
   <span class="chara chara-hwhold hw-bar-chara" id="hw-bar-chara" aria-hidden="true"></span>
@@ -4974,6 +4979,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/10", t: "スマホでは 右はしの「まとめて宿題」の つまみを 小さく、「まと宿」に しました", tag: "まとめて宿題", hw: true },
     { d: "26/12/09", t: "プリント番号:右下の 番号を「番号」に 入れると、どの 端末でも 同じ プリントに なる", g: 3 },
     { d: "26/12/09", t: "日記メモで 絵日記を かこう:メモの あと 2まいめに 絵日記", g: 1, sel: '.kk-card[data-nm2="enikki"]' },
     { d: "26/12/09", t: "べつの よびかたを かんがえよう:絵を 見て ひらがなと カタカナで 書く", g: 1, sel: '.kk-card[data-kind="yobi"]' },
