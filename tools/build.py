@@ -109,6 +109,9 @@ for f in line:
     pics[f.stem] = 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode()
 print(f'  絵: {len(pics)} まい(うち 線画 {len(line)})')
 blocks.append(f'  var youjiPics = {json.dumps(pics)};')
+# 日記メモの 気持ちカードの 絵(assets/feel/*.png。ChatGPT の 白黒 線画)
+feel = {f.stem: 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((root / 'assets' / 'feel').glob('*.png'))}
+blocks.append(f'  var feelPics = {json.dumps(feel)};')
 
 assert tpl.count('{{DATA}}') == 1
 out = tpl.replace('{{DATA}}', '\n'.join(blocks).strip())
