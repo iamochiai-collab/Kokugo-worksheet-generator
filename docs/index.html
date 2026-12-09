@@ -3895,16 +3895,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const BOLD = (s) => s.replace(/fill="#555"/g, 'fill="#222" font-weight="bold"');
     const cell = (x, y, w, h) => (cross ? LN(x + w / 2, y, x + w / 2, y + h, CRS) + LN(x, y + h / 2, x + w, y + h / 2, CRS) : "");
     // 見出しを ならべて、前と うしろに 同じ はばの 書く すきまを とる
-    const spread = (len, sizes) => { const gap = (len - sizes.reduce((a, b) => a + b, 0)) / (sizes.length + 1); let p = gap; return sizes.map((s) => { const at = p; p += s + gap; return at; }); };
+    // すきまの 広さの わりあい:[月の 前, 日の 前, 曜日の 前, 天気の 前, 天気の あと]。天気の 前は 書かないので せまく
+    const GW = [1, 1, 0.8, 0.25, 1.7];
+    const spread = (len, sizes) => { const unit = (len - sizes.reduce((a, b) => a + b, 0)) / GW.reduce((a, b) => a + b, 0); let p = GW[0] * unit; return sizes.map((s, k) => { const at = p; p += s + GW[k + 1] * unit; return at; }); };
     const dates = [L.m, L.d, L.w, L.t];
     const chip = (t) => [...t].length * fs0 * 1.05 + 3;
     let fs0 = 5;
     if (vert) {
       const labelCols = 2 + (st.ntitle ? 1 : 0);
-      // 見出しの 行は 9.5mm より せまく しない。書く 行は えらんだ はば
-      const HB = Math.max(P, 9.5), n = Math.max(2, Math.floor((ww - labelCols * HB) / P));
-      const hw = P >= 9.5 ? ww / (n + labelCols) : HB, pw = (ww - labelCols * hw) / n;
-      const fs = fs0 = Math.min(5.2, hw * 0.42);
+      // 見出しの 行(月・日・名前)は 14mm より せまく しない。書く 行は えらんだ はば
+      const HB = Math.max(P, 14), n = Math.max(2, Math.floor((ww - labelCols * HB) / P));
+      const hw = P >= 14 ? ww / (n + labelCols) : HB, pw = (ww - labelCols * hw) / n;
+      const fs = fs0 = Math.min(5.2, hw * 0.36);
       const R = wx + ww, colX = (i) => i < labelCols ? R - (i + 1) * hw : R - labelCols * hw - (i - labelCols + 1) * pw;
       // 1行め(右はし):月・日・曜日・天気
       const hs = dates.map(chip), ys = spread(wh, hs);
@@ -3930,25 +3932,23 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       for (let i = 1; i <= labelCols; i++) svg += LN(R - i * hw, wy, R - i * hw, wy + wh, SEP);
     } else {
-      // はばが ひろい ときは 名前も 1行めに。せまい ときは 2行めに 名前(と 題)
-      const wide = ww >= 170;
-      const headRows = wide ? (st.ntitle ? 2 : 1) : 2;
-      const HB = Math.max(P, 9.5), n = Math.max(2, Math.floor((wh - headRows * HB) / P));
-      const hh = P >= 9.5 ? wh / (n + headRows) : HB, rp = (wh - headRows * hh) / n;
+      // 1行め:月・日・曜日・天気(はば いっぱい)、2行め:名前(と 題)。見出しの 行は 13mm より ひくく しない
+      const headRows = 2;
+      const HB = Math.max(P, 13), n = Math.max(2, Math.floor((wh - headRows * HB) / P));
+      const hh = P >= 13 ? wh / (n + headRows) : HB, rp = (wh - headRows * hh) / n;
       const ph = hh;
-      const fs = fs0 = Math.min(5.2, hh * 0.42);
+      const fs = fs0 = Math.min(5.2, hh * 0.38);
       const rowY = (r) => r <= headRows ? wy + r * hh : wy + headRows * hh + (r - headRows) * rp;
       const field = (x, y, w, t) => { const cw = chip(t); svg += GRAY(x, y, cw, ph) + LN(x + cw, y, x + cw, y + ph, THIN) + BOLD(LBL(x + cw / 2, y + ph / 2, t, fs)); };
       // 1行め:月・日・曜日・天気(+ 名前)
-      const dw = wide ? ww * 0.6 : ww;
+      const dw = ww;
       const ws = dates.map(chip), xs = spread(dw, ws);
       dates.forEach((t, k) => {
         const x = wx + xs[k];
         svg += GRAY(x, wy, ws[k], ph) + LN(x, wy, x, wy + ph, THIN) + LN(x + ws[k], wy, x + ws[k], wy + ph, THIN);
         svg += BOLD(LBL(x + ws[k] / 2, wy + ph / 2, t, fs));
       });
-      if (wide) { svg += LN(wx + dw, wy, wx + dw, wy + ph, SEP); field(wx + dw, wy, ww - dw, L.n); if (st.ntitle) field(wx, rowY(1), ww, L.ti); }
-      else if (st.ntitle) { const nx = wx + ww * 0.5; field(wx, rowY(1), ww * 0.5, L.ti); svg += LN(nx, rowY(1), nx, rowY(2), SEP); field(nx, rowY(1), ww * 0.5, L.n); }
+      if (st.ntitle) { const nx = wx + ww * 0.5; field(wx, rowY(1), ww * 0.5, L.ti); svg += LN(nx, rowY(1), nx, rowY(2), SEP); field(nx, rowY(1), ww * 0.5, L.n); }
       else field(wx, rowY(1), ww, L.n);
       // 書く 行
       for (let r = headRows + 1; r < headRows + n; r++) svg += LN(wx, rowY(r), wx + ww, rowY(r), WL);
