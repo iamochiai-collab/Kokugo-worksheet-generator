@@ -5050,9 +5050,21 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/11", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いの 文章(約110話)と、書きぬき・○×・じゅんばん・自分の 考えを 書く 問いを 足しました", g: 3, sel: '.kk-card[data-story]' },
+    { d: "26/12/11", t: "文章読解:詩(し)を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "poem" } },
+    { d: "26/12/11", t: "文章読解:手紙を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "letter" } },
+    { d: "26/12/11", t: "文章読解:日記を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "diary" } },
+    { d: "26/12/11", t: "文章読解:昔話を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "folk" } },
+    { d: "26/12/11", t: "文章読解:説明書(作り方)を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "howto" } },
+    { d: "26/12/11", t: "文章読解:記録文(かんさつ・実験・調査)を 読む 問題を 足しました(小2〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "record" } },
+    { d: "26/12/11", t: "文章読解:伝記を 読む 問題を 足しました(小3〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "bio" } },
+    { d: "26/12/11", t: "文章読解:新聞記事を 読む 問題を 足しました(小3〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "news" } },
+    { d: "26/12/11", t: "文章読解:話し合い・インタビューを 読む 問題を 足しました(小3〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "talk" } },
+    { d: "26/12/11", t: "文章読解:書きぬきの 問い(字の 数だけ ますに 書く)を 足しました", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "record" } },
+    { d: "26/12/11", t: "文章読解:○×の 問い(文章に 合う・合わない)を 足しました", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "news" } },
+    { d: "26/12/11", t: "文章読解:じゅんばんの 問い(番号を 書いて ならべる)を 足しました", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "howto" } },
+    { d: "26/12/11", t: "文章読解:自分の 考えを 書く 問い(答えの ページに れい)を 足しました", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "poem" } },
     { d: "26/12/10", t: "スマホでは 右はしの「まとめて宿題」の つまみを 小さく、「まと宿」に しました", tag: "まとめて宿題", hw: true },
-    { d: "26/12/09", t: "プリント番号:右下の 番号を「番号」に 入れると、どの 端末でも 同じ プリントに なる", g: 3 },
+    { d: "26/12/09", t: "プリント番号:右下の 番号を「番号」に 入れると、どの 端末でも 同じ プリントに なる", tag: "すべて", g: 3 },
     { d: "26/12/09", t: "日記メモで 絵日記を かこう:メモの あと 2まいめに 絵日記", g: 1, sel: '.kk-card[data-nm2="enikki"]' },
     { d: "26/12/09", t: "べつの よびかたを かんがえよう:絵を 見て ひらがなと カタカナで 書く", g: 1, sel: '.kk-card[data-kind="yobi"]' },
     { d: "26/12/09", t: "日記メモを 書こう:だれ・どこ・何を した・気持ち(絵カード)を メモして から 日記を 書く", g: 1, sel: '.kk-card[data-npic="2"]:not([data-nm2])' },
@@ -5100,13 +5112,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     { d: "26/11/12", t: "ようじ:うんぴつ(線の れんしゅう)", g: 0, sel: '.yj-card[data-ykind="unpitsu"]' },
     { d: "26/11/12", t: "メニューの カードに プリントの 見本", tag: "ホーム" },
     { d: "26/11/11", t: "ローマ字:のばす 音を ハイフンで 書く 形も えらべる", g: 3, sel: '.km-card[data-topic="romaji12"]', opts: { rstyle: "hyp" } }
-  ].slice(0, 10);
+  ].slice(0, 30);
   function renderNews() {
     const box = $("home-news");
     $("home-news-n").textContent = String(CHANGES.length);
     box.innerHTML = `<div class="nw-head"><span><img src="{{UI:bell}}" alt="">あたらしく なったこと</span>${CHANGES.length > 3 ? `<small>スクロールで ${CHANGES.length}こ 見られます</small>` : ""}</div><ul class="nw-list">${CHANGES.map((c, i) => {
       const tag = c.tag || (c.tab === "domain" ? "分野べつ" : c.g === 0 ? "ようじ" : c.g ? BANKS[c.g - 1].label : "");
-      const tc = c.tab === "domain" ? "#2f67b1" : c.g != null ? GRADE_COLORS[c.g] : "";
+      // 学年を こえた もの(tag: "すべて")は 学年の 色を つけない
+      const tc = c.tag === "すべて" ? "#4a5563" : c.tab === "domain" ? "#2f67b1" : c.g != null ? GRADE_COLORS[c.g] : "";
       const inner = `<span class="nw-date">${esc(c.d)}</span>${tag ? `<span class="nw-tag"${tc ? ` style="--tc:${tc}"` : ""}>${esc(tag)}</span>` : ""}<span class="nw-text">${esc(c.t)}</span>`;
       const link = c.sel || c.tab || c.hw;
       return `<li>${link ? `<button type="button" class="nw-row" data-ci="${i}">${inner}<span class="nw-go">${c.tab || c.hw ? "ひらく" : "つくる"} ›</span></button>` : `<div class="nw-row">${inner}</div>`}</li>`;
