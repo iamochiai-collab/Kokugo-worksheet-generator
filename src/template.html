@@ -671,17 +671,18 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .sheet.long.g1 .reading-box, .sheet.long.g2 .reading-box { font-size: 12.5pt; line-height: 2; padding: 3.5mm 5mm; letter-spacing: 0.03em; }
 .sheet.long.g1 .q-read, .sheet.long.g2 .q-read { gap: 2.6mm; margin-top: 3mm; }
 .sheet.long.g1 .q-read .q, .sheet.long.g2 .q-read .q { font-size: 11pt; line-height: 1.6; }
+.sheet.long.g1 .q-read .q-list, .sheet.long.g2 .q-read .q-list { font-size: 10.5pt; line-height: 1.75; }
 .sheet.long.g1 .q-read .choices, .sheet.long.g2 .q-read .choices { font-size: 10.5pt; line-height: 1.75; gap: 1mm 6mm; }
 .sheet.long.g1 .q-read .mark, .sheet.long.g2 .q-read .mark { font-size: 9pt; }
 .sheet.long.g3 .reading-box { font-size: 10.5pt; line-height: 1.8; padding: 3mm 4mm; }
 .sheet.long.g4 .reading-box { font-size: 9.5pt; line-height: 1.65; padding: 2.6mm 3.6mm; }
 .sheet.long.g3 .q-read .q, .sheet.long.g4 .q-read .q { font-size: 10pt; line-height: 1.5; }
-.sheet.long.g3 .q-read .choices, .sheet.long.g4 .q-read .choices { font-size: 9.5pt; line-height: 1.55; }
+.sheet.long.g3 .q-read .choices, .sheet.long.g4 .q-read .choices, .sheet.long.g3 .q-read .q-list, .sheet.long.g4 .q-read .q-list { font-size: 9.5pt; line-height: 1.55; }
 /* 中学は 本文が 長い(〜980字)ので すこし 小さく */
 .sheet.long.g7 .reading-box { font-size: 8pt; line-height: 1.5; padding: 2.2mm 3mm; }
 .sheet.long.g7 .q-read { gap: 0.6mm; }
 .sheet.long.g7 .q-read .q { font-size: 9pt; line-height: 1.4; }
-.sheet.long.g7 .q-read .choices { font-size: 8pt; line-height: 1.45; }
+.sheet.long.g7 .q-read .choices, .sheet.long.g7 .q-read .q-list { font-size: 8pt; line-height: 1.45; }
 /* 長文読解(1枚に 4つの 大問が 入るので 全体を つめる) */
 .sheet.long { padding: 8mm 11mm; }
 .sheet.long .q-group { margin-top: calc(3.4mm + var(--row-extra, 0mm)); }
@@ -704,6 +705,19 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .q-read .q .paren { margin-left: auto; min-width: 16mm; }
 .q-read .choices { display: flex; flex-wrap: wrap; gap: 0.6mm 4mm; padding-left: 2.4em; font-size: 8.5pt; line-height: 1.5; }
 .q-read .choice { display: flex; gap: 3px; align-items: baseline; }
+.reading-box { white-space: pre-line; }
+/* 三択 いがいの 問い */
+.q-read .nk-cells { display: flex; flex-wrap: wrap; padding-left: 2.4em; margin-top: 0.8mm; }
+.q-read .nk-cell { width: 1.75em; height: 1.75em; border: 1px solid #555; margin-left: -1px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05em; }
+.q-read .nk-cell:first-child { margin-left: 0; }
+.q-read .q-list { display: flex; flex-direction: column; gap: 0.4mm; padding-left: 2.4em; font-size: 8.5pt; line-height: 1.5; }
+.q-read .q-list .li { display: flex; gap: 3px; align-items: baseline; }
+.q-read .q-list .paren { flex: none; }
+.q-read .q-list .paren u { display: inline-block; min-width: 2.2em; text-align: center; text-decoration: none; }
+.q-read .free { padding-left: 2.4em; }
+.q-read .free .fl { border-bottom: 1px solid #888; height: 7.5mm; display: flex; align-items: flex-end; }
+.q-read .free .ans.ex { font-size: 0.85em; line-height: 1.25; }
+.sheet.long.g1 .q-read .free .fl, .sheet.long.g2 .q-read .free .fl { height: 9mm; }
 .q-read .mark {
   display: inline-block; background: var(--ink); color: #fff; font-size: 8pt; font-weight: bold;
   width: 1.7em; height: 1.7em; line-height: 1.7em; text-align: center; border-radius: 50%; flex: 0 0 auto;
@@ -1071,6 +1085,10 @@ body[data-orient="l"] { --paper-w: 297mm; --paper-h: 210mm; }
 .sheet.stv .paren u { width: auto; min-width: 0; inline-size: 3.2em; block-size: 2em; border: 1px solid #888; border-radius: 1mm; text-align: center; }
 .sheet.stv .q-read .choices { padding: 0; padding-inline-start: 2.2em; gap: 0.8mm 5mm; }
 .sheet.stv .vocab { display: flex; flex-direction: column; gap: 2mm; margin: 0; margin-block-start: 1mm; }
+.sheet.stv .q-read .nk-cells, .sheet.stv .q-read .q-list, .sheet.stv .q-read .free { padding: 0; padding-inline-start: 2.2em; }
+.sheet.stv .q-read .nk-cell { margin: 0; margin-block-start: -1px; }
+.sheet.stv .q-read .free { display: flex; flex-direction: row; }
+.sheet.stv .q-read .free .fl { height: auto; width: 7.5mm; border: 0; border-left: 1px solid #888; }
 .sheet.stv .vocab .v { align-items: flex-start; }
 .sheet.stv .vocab .v .word { min-width: 0; min-inline-size: 5em; }
 .sheet.stv .vocab .v .line { height: auto; width: auto; flex: 1; block-size: 7mm; border: 0; border-inline-start: 0; border-left: 1.2px solid var(--rule); }
@@ -1503,13 +1521,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <button class="kind-card kk-card" data-kind="long">
       <span class="name"><span class="n">4</span>漢字 ＋ 長文読解</span>
       <span class="chara chara-book" aria-hidden="true"></span>
-      <span class="desc">漢字の 読み・書きの あとに、長文(物語・説明文・評論)と 三択の 問い、言葉の 意味。1枚で ひととおり できます。<b class="only"></b></span>
+      <span class="desc">漢字の 読み・書きの あとに、長文(物語・説明文・詩・手紙・新聞 など)と 問い(三択・書きぬき・○× など)、言葉の 意味。1枚で ひととおり できます。<b class="only"></b></span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="long" data-story="1">
       <span class="name"><span class="n">5</span>文章読解</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
-      <span class="desc">漢字の 問題は なしで、文章(物語・説明文・評論)と 三択の 問い、言葉の 意味だけ。<b class="only"></b></span>
+      <span class="desc">漢字の 問題は なしで、文章(物語・説明文・詩・手紙・新聞 など)と 問い(三択・書きぬき・○× など)、言葉の 意味だけ。<b class="only"></b></span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="renshu">
@@ -1679,7 +1697,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   if (READS[5]) READS[6] = READS[5].concat(READS[6] || []);
   const hasLong = (g) => Boolean(READS[g] && READS[g].length);
   // ジャンル(物語・説明文・評論)。"all" は ぜんぶ
-  const GENRES = [["all", "すべて"], ["story", "物語"], ["expo", "説明文"], ["essay", "評論"]];
+  const GENRES = [["all", "すべて"], ["story", "物語"], ["expo", "説明文"], ["essay", "評論"], ["poem", "詩"], ["letter", "手紙"], ["diary", "日記"],
+                  ["folk", "昔話"], ["bio", "伝記"], ["record", "記録文"], ["howto", "説明書(作り方)"], ["news", "新聞"], ["talk", "話し合い"]];
   const storiesOf = (g, genre) => (READS[g] || []).filter((s) => !genre || genre === "all" || s.genre === genre);
   // その 学年に ある ジャンル(2つ いじょう あれば 「すべて」も)
   function genresOf(g) {
@@ -1841,8 +1860,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         passage: story.passage,
         vocab: story.vocab,
         // 選択肢を シードで 並べかえ、1枚の 中で 正解が ア・イ・ウに ばらける ように する
-        questions: ((pos) => story.questions.map((q, i) =>
-          Object.assign({ q: q.q }, placeAnswer(q.c, q.a, Math.min(pos[i], q.c.length - 1), rng))))(spreadAnswers(story.questions.length, 3, rng))
+        // 三択 いがいの 問い(書きぬき・○×・じゅんばん・自分の 考え)は prepQ で そのまま(じゅんばんは まぜる)
+        questions: ((pos) => { let k = 0; return story.questions.map((q) => q.t ? prepQ(q, rng) :
+          Object.assign({ q: q.q }, placeAnswer(q.c, q.a, Math.min(pos[k++], q.c.length - 1), rng))); })(spreadAnswers(story.questions.filter((q) => !q.t).length, 3, rng))
       };
       // 語句の 問題: えらぶ(3つの 意味から)か 書く(調べて 書く)
       sheet.vmode = ["choice", "none"].includes(vmode) ? vmode : "write";
@@ -1852,6 +1872,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     VM_OVERRIDE = null;
     return sheet;
+  }
+
+  /* ===== 三択 いがいの 読解の 問い =====
+     { t: "nuki", q, a }            書きぬき(a は 本文の 中の ことば。字の 数だけ ますを 出す)
+     { t: "tf", q, items: [[文, true/false], …] }   ○×
+     { t: "order", q, items: [文, …] }  じゅんばん(items は 正しい じゅん。プリントでは まぜて 出し、番号を 書く)
+     { t: "free", q, ex, lines }     自分の 考えを 書く(ex は 答えの ページに 出す れい) */
+  function prepQ(q, rng) {
+    if (q.t !== "order") return q;
+    const items = q.items.map((s, i) => ({ s, n: i + 1 }));
+    let mix = rng ? shuffled(items, rng) : items.slice().reverse();
+    for (let t = 0; rng && t < 10 && mix.every((x, i) => x.n === i + 1); t++) mix = shuffled(items, rng);
+    return Object.assign({}, q, { items: mix });
   }
 
   /* ===== 語句の 意味を えらぶ 問題 =====
@@ -2022,7 +2055,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function longSheetFor(grade, story, furi) {
     const s = buildSheet({ grade, kind: "long", level: 2, seed: 1, no: 1, nRead: 0, nWrite: 0, furi: furi || "none" });
     s.story = { passage: story.passage, vocab: story.vocab,
-                questions: story.questions.map((q) => ({ q: q.q, c: q.c, a: q.a })),
+                questions: story.questions.map((q) => q.t ? prepQ(q, null) : ({ q: q.q, c: q.c, a: q.a })),
                 vq: vocabQ(story.vocab, grade, null, true) };
     s.vmode = "choice";
     s.storyH = 0;
@@ -2063,11 +2096,39 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
   const MARK = ["ア", "イ", "ウ", "エ"];
 
+  // 三択 いがいの 問いの 形
+  function otherQHtml(q, num, opt, R) {
+    const head = `<div class="q"><span class="n">${num}</span><span>${R(q.q)}</span></div>`;
+    if (q.t === "nuki") {
+      const cells = [...q.a].map((ch) => `<span class="nk-cell">${opt.answer ? `<span class="ans">${esc(ch)}</span>` : ""}</span>`).join("");
+      return `<div class="q-item qt-nuki">${head}<div class="nk-cells">${cells}</div></div>`;
+    }
+    if (q.t === "tf" || q.t === "order") {
+      const items = q.items.map((x, j) => {
+        const it = Array.isArray(x) ? { s: x[0], v: x[1] ? "○" : "×" } : typeof x === "string" ? { s: x, v: String(j + 1) } : { s: x.s, v: String(x.n) };
+        return `<div class="li"><span class="paren">（<u>${opt.answer ? `<span class="ans">${it.v}</span>` : "&nbsp;"}</u>）</span><span>${R(it.s)}</span></div>`;
+      }).join("");
+      return `<div class="q-item qt-${q.t}">${head}<div class="q-list">${items}</div></div>`;
+    }
+    const lines = Array.from({ length: q.lines || 2 }, (_, j) =>
+      `<div class="fl">${opt.answer && j === 0 && q.ex ? `<span class="ans ex">（れい）${R(q.ex)}</span>` : ""}</div>`).join("");
+    return `<div class="q-item qt-free">${head}<div class="free">${lines}</div></div>`;
+  }
+  // 答えの 一覧の 1つ
+  function qAnswer(q) {
+    if (!q.t) return MARK[q.a];
+    if (q.t === "nuki") return esc(q.a);
+    if (q.t === "tf") return q.items.map((x) => (x[1] ? "○" : "×")).join(" ");
+    if (q.t === "order") return q.items.map((x) => (typeof x === "string" ? "" : x.n)).join("・");
+    return "(れい)" + esc(q.ex || "");
+  }
+
   function storyHtml(story, n, opt, lab, furi, grade, vmode, tate) {
     const R = (s) => rubyHtml(s, furi, grade);
     // たて書きの 番号は 数字を たてに 1つに まとめる
     const N = (k) => tate ? `（<span class="tcy">${k}</span>）` : `(${k})`;
     const qs = story.questions.map((q, i) => {
+      if (q.t) return otherQHtml(q, N(i + 1), opt, R);
       const choices = q.c.map((c, j) =>
         `<span class="choice"><span class="mark">${MARK[j]}</span><span>${R(c)}</span></span>`).join("");
       const inside = opt.answer ? `<span class="ans">${MARK[q.a]}</span>` : "&nbsp;";
@@ -2090,7 +2151,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         `<div class="v"><span class="n">${N(i + 1)}</span><span class="word">${R(w)}</span>` +
         `<span class="line">${opt.answer && VM[w] ? `<span class="ans vm">（れい）${R(VM[w])}</span>` : ""}</span></div>`).join("");
     const E = (k) => tate ? `<em><span class="tcy">${k}</span></em>` : `<em>${k}</em>`;
-    return `<section class="q-group"><h3>${E(n)}${lab.story}</h3>` +
+    // 詩・手紙は 見出しの「文章」を かえる
+    const title = story.genre === "poem" ? lab.story.replace(/文章|文しょう|ぶんしょう/, grade <= 2 ? "し" : "詩")
+      : story.genre === "letter" ? lab.story.replace(/文章|文しょう|ぶんしょう/, grade <= 1 ? "てがみ" : "手紙") : lab.story;
+    return `<section class="q-group${story.genre ? " sg-" + story.genre : ""}"><h3>${E(n)}${title}</h3>` +
       `<div class="reading-box">${R(story.passage)}</div>` +
       `<div class="q-read">${qs}</div></section>` +
       (story.vocab.length && vmode !== "none"
@@ -2142,7 +2206,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function ansListHtml(sheet) {
     const all = sheet.groups.flatMap((g) =>
       g.items.map((it) => `<li>${esc(g.type === "read" ? it.r : it.w)}</li>`));
-    if (sheet.story) all.push(...sheet.story.questions.map((q) => `<li>${MARK[q.a]}</li>`));
+    if (sheet.story) all.push(...sheet.story.questions.map((q) => `<li>${qAnswer(q)}</li>`));
     return `<section class="ans-list"><h3>答え</h3><ol>${all.join("")}</ol></section>`;
   }
 
@@ -4534,7 +4598,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "え と ことばを むすぼう", tag: "読むこと", desc: "絵と ことばを 線で むすびます。むずかしさで 組の 数が かわります。", p: { grade: 0, y: { ykind: "match", ymatch: "word" } } },
         { name: "え を みて ことばを かこう", tag: "書くこと", desc: "絵の なまえを ますに 書きます(さいしょの 字は なぞり)。", p: { grade: 0, y: { ykind: "pic", yscript: "hira", ycat: "all", yhint: "first" } } },
         { name: "ことば あそび", tag: "言葉あそび", desc: "しりとり・ことば さがし・たりない 字・ならべかえ。", p: { grade: 0, y: { ykind: "play", yplay: "mix" } } },
-        { name: "みじかい おはなしを よもう", tag: "読むこと", desc: "ひらがな中心の 短い 文章と 三択の 問い。", p: { grade: 1, kind: "long", counts: [0, 0] } }
+        { name: "みじかい おはなしを よもう", tag: "読むこと", desc: "ひらがな中心の 短い 文章(お話・し・てがみ など)と 問い。", p: { grade: 1, kind: "long", counts: [0, 0] } }
       ] },
     { key: 24, part: "中学部", name: "中学部1段階", short: "1段階",
       note: "簡単な 語句、文、文章を 正しく 読む。身近な 漢字や 片仮名を 読み、書く。",
@@ -4543,7 +4607,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "漢字を かこう", tag: "漢字", desc: "小1の 漢字。大きな ますに 書きます。", p: { grade: 1, kind: "write", tk: true } },
         { name: "え を みて カタカナを かこう", tag: "書くこと", desc: "絵の なまえを カタカナで 書きます。", p: { grade: 0, y: { ykind: "pic", yscript: "kata", ycat: "all", yhint: "first" } } },
         { name: "ことば あそび", tag: "言葉あそび", desc: "しりとり・ことば さがし・たりない 字・ならべかえ。", p: { grade: 0, y: { ykind: "play", yplay: "mix" } } },
-        { name: "文章を よもう", tag: "読むこと", desc: "小1の 文章(物語・説明文)と 三択の 問い。漢字の 読み書きも 少し。", p: { grade: 1, kind: "long", counts: [2, 2] } },
+        { name: "文章を よもう", tag: "読むこと", desc: "小1の 文章(物語・説明文・詩 など)と 問い。漢字の 読み書きも 少し。", p: { grade: 1, kind: "long", counts: [2, 2] } },
         { name: "「は」「を」「へ」", tag: "言葉", desc: "わたしは・ほんを・えきへ。正しい ほうを ○で かこみます。", p: { grade: 1, kind: "kimari", ktopic: "wo" } },
         { name: "ちいさい「っ」「ゃ」「ゅ」「ょ」", tag: "言葉", desc: "きって・でんしゃ など、正しい 書き方を ○で えらびます。", p: { grade: 1, kind: "kimari", ktopic: "chiisai" } }
       ] },
@@ -4553,7 +4617,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "漢字の 読み書き", tag: "漢字", desc: "小2の 漢字。読み 4問・書き 4問。大きい 字で 1れつに 1問。", p: { grade: 2, kind: "both", tk: true } },
         { name: "漢字を よもう", tag: "漢字", desc: "小2の 漢字の 読み。", p: { grade: 2, kind: "read", tk: true } },
         { name: "漢字を かこう", tag: "漢字", desc: "小2の 漢字の 書き。", p: { grade: 2, kind: "write", tk: true } },
-        { name: "文章を よもう", tag: "読むこと", desc: "小2の 文章と 三択の 問い。", p: { grade: 2, kind: "long", counts: [2, 2] } },
+        { name: "文章を よもう", tag: "読むこと", desc: "小2の 文章と 問い。", p: { grade: 2, kind: "long", counts: [2, 2] } },
         { name: "主語と 述語", tag: "言葉", desc: "「だれが(何が)」と「どうする・どんなだ」を 見つけます。", p: { grade: 2, kind: "kimari", ktopic: "shugo" } },
         { name: "ていねいな ことば", tag: "言葉", desc: "「いく」を「いきます」に。ていねいな 言い方に 直します。", p: { grade: 2, kind: "kimari", ktopic: "teinei" } }
       ] },
@@ -4563,7 +4627,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "漢字の 読み書き", tag: "漢字", desc: "小3の 漢字。大きい 字で 1れつに 1問。", p: { grade: 3, kind: "both", tk: true } },
         { name: "漢字を よもう", tag: "漢字", desc: "小3の 漢字の 読み。", p: { grade: 3, kind: "read", tk: true } },
         { name: "漢字を かこう", tag: "漢字", desc: "小3の 漢字の 書き。", p: { grade: 3, kind: "write", tk: true } },
-        { name: "文章を よもう", tag: "読むこと", desc: "小3の 文章と 三択の 問い。習っていない 漢字に ふりがな。", p: { grade: 3, kind: "long", counts: [2, 2], furi: "over" } },
+        { name: "文章を よもう", tag: "読むこと", desc: "小3の 文章と 問い。習っていない 漢字に ふりがな。", p: { grade: 3, kind: "long", counts: [2, 2], furi: "over" } },
         { name: "こそあど言葉", tag: "言葉", desc: "これ・それ・あれ・どれ。指す ものを 考えます。", p: { grade: 3, kind: "kimari", ktopic: "kosoado" } },
         { name: "つなぎ言葉", tag: "言葉", desc: "だから・しかし・それとも。文と 文を つなぎます。", p: { grade: 3, kind: "kimari", ktopic: "tsunagi" } }
       ] },
@@ -4573,7 +4637,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "漢字の 読み書き", tag: "漢字", desc: "小4の 漢字。大きい 字で 1れつに 1問。", p: { grade: 4, kind: "both", tk: true } },
         { name: "漢字を よもう", tag: "漢字", desc: "小4の 漢字の 読み。", p: { grade: 4, kind: "read", tk: true } },
         { name: "漢字を かこう", tag: "漢字", desc: "小4の 漢字の 書き。", p: { grade: 4, kind: "write", tk: true } },
-        { name: "文章を よもう", tag: "読むこと", desc: "小4の 文章と 三択の 問い。習っていない 漢字に ふりがな。", p: { grade: 4, kind: "long", counts: [2, 2], furi: "over" } },
+        { name: "文章を よもう", tag: "読むこと", desc: "小4の 文章と 問い。習っていない 漢字に ふりがな。", p: { grade: 4, kind: "long", counts: [2, 2], furi: "over" } },
         { name: "敬語の 使い方", tag: "言葉", desc: "相手や 場面に 合わせた 敬語を えらびます。", p: { grade: 5, kind: "kimari", ktopic: "keigo2" } },
         { name: "話し言葉と 書き言葉", tag: "言葉", desc: "「すごく」→「とても」。作文に ふさわしい 言葉を えらびます。", p: { grade: 5, kind: "kimari", ktopic: "hanashi" } }
       ] }
@@ -4741,8 +4805,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (d.id === "kanji") out.push({ g, sel: '.kk-card[data-kind="both"]', name: "漢字の 読み書き", desc: `${gl(g)}で 習う 漢字の 読みと 書き。`, ds: { kind: "both" } });
       if (d.id === "kanji" && hasRenshu(g)) out.push({ g, sel: '.kk-card[data-kind="renshu"]', name: "漢字練習帳(1字ずつ)", desc: `${gl(g)}の 漢字を 1字ずつ。書き順・音訓・画数。`, ds: { kind: "renshu" } });
       if (d.id === "read" && hasLong(g)) {
-        out.push({ g, sel: '.kk-card[data-kind="long"]:not([data-story])', name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 三択の 問い。", ds: { kind: "long" } });
-        out.push({ g, sel: '.kk-card[data-story]', name: "文章読解", desc: "文章と 三択の 問い、言葉の 意味だけ。", ds: { kind: "long", story: "1" } });
+        out.push({ g, sel: '.kk-card[data-kind="long"]:not([data-story])', name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 問い。", ds: { kind: "long" } });
+        out.push({ g, sel: '.kk-card[data-story]', name: "文章読解", desc: "文章と 問い、言葉の 意味だけ。", ds: { kind: "long", story: "1" } });
       }
       for (const t of kimariTopics(g)) {
         const ok = d.id === "romaji" ? /^romaji/.test(t.id) : d.km.includes(t.id);
@@ -4850,8 +4914,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     { kind: "both", name: "漢字の 読み書き", desc: "大問1が 読み、大問2が 書き。ふだんの 練習に いちばん 使いやすい 形です。", kw: "漢字 読み 書き 練習" },
     { kind: "read", name: "漢字の 読み", desc: "下線の 漢字の 読みがなを （　）に 書きます。", kw: "漢字 読み 読みがな" },
     { kind: "write", name: "漢字の 書き", desc: "かこみの 読み方に なるように、ますに 漢字を 書きます。", kw: "漢字 書き取り" },
-    { kind: "long", name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 三択の 問い、言葉の 意味。", kw: "文章 読解 物語 説明文 評論 長文 三択" },
-    { kind: "long", story: true, name: "文章読解", desc: "漢字の 問題は なしで、文章と 三択の 問い、言葉の 意味だけ。", kw: "文章 読解 物語 説明文 評論 長文 三択 読み取り" },
+    { kind: "long", name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 問い、言葉の 意味。", kw: "文章 読解 物語 説明文 評論 長文 三択 詩 手紙 日記 昔話 伝記 記録 説明書 新聞 話し合い 書きぬき" },
+    { kind: "long", story: true, name: "文章読解", desc: "漢字の 問題は なしで、文章と 問い、言葉の 意味だけ。", kw: "文章 読解 物語 説明文 評論 長文 三択 読み取り" },
     { kind: "renshu", name: "漢字練習帳(1字ずつ)", desc: "大きな お手本と 書き順、音・訓・画数・ことば。なぞってから 書きます。", kw: "漢字 練習帳 ドリル 書き順 筆順 画数 音読み 訓読み なぞり 漢字ノート" }
   ];
   const YJ_CARDS = [
@@ -4986,6 +5050,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/11", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いの 文章(約110話)と、書きぬき・○×・じゅんばん・自分の 考えを 書く 問いを 足しました", g: 3, sel: '.kk-card[data-story]' },
     { d: "26/12/10", t: "スマホでは 右はしの「まとめて宿題」の つまみを 小さく、「まと宿」に しました", tag: "まとめて宿題", hw: true },
     { d: "26/12/09", t: "プリント番号:右下の 番号を「番号」に 入れると、どの 端末でも 同じ プリントに なる", g: 3 },
     { d: "26/12/09", t: "日記メモで 絵日記を かこう:メモの あと 2まいめに 絵日記", g: 1, sel: '.kk-card[data-nm2="enikki"]' },

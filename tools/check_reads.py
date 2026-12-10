@@ -3,6 +3,7 @@
   python3 tools/check_reads.py
 
   - 形(ジャンル・本文・問い・選択肢3つ・正解の番号・語句)
+  - 三択 いがいの 問い(t: nuki 書きぬき / tf ○× / order じゅんばん / free 自分の 考え)の 形。書きぬきの 答えは 本文に ある ことば
   - 英字・ハングル・キリル文字・へんな 部首文字が まざっていないか
   - 小1〜小3 は、その 学年までに 習う 漢字だけで 書かれているか(学年別漢字配当表)
 """
@@ -23,7 +24,19 @@ KANJI = re.compile(r'[㐀-䶿一-鿿]')
 BAD = re.compile(r'[A-Za-zЀ-ӿ가-힣⺀-⿿‧]')
 QN = {1: (3, 3), 2: (4, 4), 3: (5, 5)}          # 学年ごとの 問いの 数(下限, 上限)
 # わざと 英字を 使っている ところ(地図記号の「H」、成績の「A」、磁石の「N極・S極」)
-LATIN_OK = {'g418': set('H'), 'g5610': set('A'), 'g5664': set('NS'), 'g56120': set('NS')}
+LATIN_OK = {'x7-r1': set('ABCD'), 'x4-b1': set('WATER'), 'x5-h2': set('AED'), 'x5-r2': set('ABCD'), 'g418': set('H'), 'g5610': set('A'), 'g5664': set('NS'), 'g56120': set('NS')}
+
+GENRES = ('story', 'expo', 'essay', 'poem', 'letter', 'diary', 'folk', 'bio', 'record', 'howto', 'news', 'talk')
+
+
+def qtexts(q):
+    t = q.get('t')
+    if t == 'nuki': return q['q'] + q['a']
+    if t == 'tf': return q['q'] + ''.join(x[0] for x in q['items'])
+    if t == 'order': return q['q'] + ''.join(q['items'])
+    if t == 'free': return q['q'] + q.get('ex', '')
+    return q['q'] + ''.join(q['c'])
+
 
 errors = []
 for path in sorted(root.glob('src/data/read*.json')):
@@ -33,12 +46,12 @@ for path in sorted(root.glob('src/data/read*.json')):
     lens = []
     for d in data:
         where = f'{path.name} {d.get("id")}'
-        if d.get('genre') not in ('story', 'expo', 'essay'):
-            errors.append(f'{where}: genre が story / expo / essay の どれでも ない -> {d.get("genre")!r}')
+        if d.get('genre') not in GENRES:
+            errors.append(f'{where}: genre が {"/".join(GENRES)} の どれでも ない -> {d.get("genre")!r}')
         if d['id'] in ids:
             errors.append(f'{where}: id が 重なっている')
         ids.add(d['id'])
-        text = d['passage'] + ''.join(q['q'] + ''.join(q['c']) for q in d['questions']) + ''.join(d['vocab'])
+        text = d['passage'] + ''.join(qtexts(q) for q in d['questions']) + ''.join(d['vocab'])
         odd = set(BAD.findall(text)) - LATIN_OK.get(d['id'], set())
         if odd:
             errors.append(f'{where}: へんな 文字 {sorted(odd)}')
@@ -46,6 +59,19 @@ for path in sorted(root.glob('src/data/read*.json')):
         if not lo <= len(d['questions']) <= hi:
             errors.append(f'{where}: 問いが {len(d["questions"])} 問')
         for i, q in enumerate(d['questions'], 1):
+            t = q.get('t')
+            if t:
+                if t not in ('nuki', 'tf', 'order', 'free'):
+                    errors.append(f'{where} ({i}): t が おかしい -> {t!r}')
+                elif t == 'nuki' and (not q.get('a') or q['a'] not in d['passage'] or len(q['a']) > 12 or ' ' in q['a']):
+                    errors.append(f'{where} ({i}): 書きぬきの 答え {q.get("a")!r} が 本文に ない(か 12字より 長い・すきまが ある)')
+                elif t == 'tf' and not (3 <= len(q.get('items', [])) <= 4 and all(isinstance(x[1], bool) for x in q['items']) and any(x[1] for x in q['items']) and not all(x[1] for x in q['items'])):
+                    errors.append(f'{where} ({i}): ○× の 文は 3〜4つ、○と ×の 両方を')
+                elif t == 'order' and not (3 <= len(q.get('items', [])) <= 5):
+                    errors.append(f'{where} ({i}): じゅんばんの 文は 3〜5つ')
+                elif t == 'free' and not q.get('ex'):
+                    errors.append(f'{where} ({i}): 自分の 考えの 問いに れい(ex)が ない')
+                continue
             if len(q['c']) != 3 or len(set(q['c'])) != 3:
                 errors.append(f'{where} ({i}): 選択肢が 3つ そろっていない')
             if not (isinstance(q['a'], int) and 0 <= q['a'] < len(q['c'])):

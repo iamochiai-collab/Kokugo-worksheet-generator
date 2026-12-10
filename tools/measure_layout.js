@@ -32,7 +32,7 @@ const path = require('path');
           PERMS.forEach((perm, k) => {
             const s = T.longSheetFor(g, st, furi);
             s.vmode = vm;
-            s.story.questions = st.questions.map((q) => ({ q: q.q, c: perm.map((i) => q.c[i]), a: perm.indexOf(q.a) }));
+            s.story.questions = st.questions.map((q) => q.t ? q : ({ q: q.q, c: perm.map((i) => q.c[i]), a: perm.indexOf(q.a) }));
             host.innerHTML = T.sheetHtml(s, { answer });
             const el = host.querySelector('.sheet');
             el.style.transform = '';
@@ -51,7 +51,9 @@ const path = require('path');
       }
       // 9割の 話が 入る 高さを、その 学年の 土台に する(長すぎる 話は、入らない ときだけ 使わない)
       const p90 = (xs) => { xs.sort((a, b) => a - b); return xs[Math.min(xs.length - 1, Math.ceil(xs.length * 0.9) - 1)]; };
-      longBase[g] = p90(hs);
+      // 学年の 土台は、もとからの ジャンル(物語・説明文・評論)だけで きめる(詩・手紙などは 入る ときだけ 使う)
+      const main = Object.entries(byGenre).filter(([k]) => ['story', 'expo', 'essay'].includes(k)).flatMap(([, xs]) => xs);
+      longBase[g] = p90(main.length ? main : hs);
       // ジャンルを しぼった ときの 土台(「学年:ジャンル」)
       for (const [genre, xs] of Object.entries(byGenre)) longBase[`${g}:${genre}`] = p90(xs);
     }

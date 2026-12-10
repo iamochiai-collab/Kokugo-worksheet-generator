@@ -175,7 +175,9 @@ table, lost = {}, []
 for path in sorted(root.glob('src/data/read*.json')):
     for d in json.loads(path.read_text(encoding='utf-8')):
         texts = [d['passage']] + [q['q'] for q in d['questions']] + \
-                [c for q in d['questions'] for c in q['c']] + d['vocab']
+                [c for q in d['questions'] if not q.get('t') for c in q['c']] + d['vocab'] + \
+                [x[0] if isinstance(x, list) else x for q in d['questions'] if q.get('t') in ('tf', 'order') for x in q['items']] + \
+                [q['ex'] for q in d['questions'] if q.get('t') == 'free' and q.get('ex')]
         for t in texts:
             if t in table or not HAS_KANJI.search(t):
                 continue
