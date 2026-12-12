@@ -6606,10 +6606,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/12", t: "マーク・ひょうしきを よもう:とまれ・ひじょうぐち・トイレ などの マークと ことばを 線で むすぶ(★3は 漢字の 表示)", tag: "すべて", g: 1, sel: '.kk-card[data-kind="mark"]' },
-    { d: "26/12/12", t: "はがきの あて名を 書こう:郵便番号・住所・名前・様を たて書きで(★1 なぞり・★3 さしだし人も)", tag: "すべて", g: 1, sel: '.kk-card[data-kind="hagaki"]' },
-    { d: "26/12/12", t: "ことばの おとの かず:絵を 見て、おとの かずだけ ○を ぬる(★3は っ・ゃ・ー の ある ことば)", tag: "すべて", g: 1, sel: '.kk-card[data-kind="onsu"]' },
-    { d: "26/12/12", t: "てんてん・まるを つけよう:絵を 見て ゛や ゜を 書きたす(★2は かき→かぎ)", tag: "すべて", g: 1, sel: '.kk-card[data-kind="dakuon"]' },
+    { d: "26/12/12", t: "マーク・ひょうしきを よもう:とまれ・ひじょうぐち・トイレ などの マークと ことばを 線で むすぶ(★3は 漢字の 表示)", g: 1, sel: '.kk-card[data-kind="mark"]' },
+    { d: "26/12/12", t: "はがきの あて名を 書こう:郵便番号・住所・名前・様を たて書きで(★1 なぞり・★3 さしだし人も)", g: 1, sel: '.kk-card[data-kind="hagaki"]' },
+    { d: "26/12/12", t: "ことばの おとの かず:絵を 見て、おとの かずだけ ○を ぬる(★3は っ・ゃ・ー の ある ことば)", g: 1, sel: '.kk-card[data-kind="onsu"]' },
+    { d: "26/12/12", t: "てんてん・まるを つけよう:絵を 見て ゛や ゜を 書きたす(★2は かき→かぎ)", g: 1, sel: '.kk-card[data-kind="dakuon"]' },
     { d: "26/12/11", t: "文章読解:詩(し)を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "poem" } },
     { d: "26/12/11", t: "文章読解:手紙を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "letter" } },
     { d: "26/12/11", t: "文章読解:日記を 読む 問題を 足しました(小1〜中学)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "diary" } },
