@@ -3159,7 +3159,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const yOf = (i) => top + i * rowH + rowH / 2;
     pics.forEach((m, i) => {
       const cy = yOf(i);
-      svg += pkR(lx, cy - S / 2, S, S, { sw: 0.5, stroke: "#777", rx: 2 }) + m.draw(lx + S / 2, cy, S * 0.9);
+      // チャッピーの 絵(assets/marks/<id>.png)。なければ 線で かいた マーク
+      const mp = typeof markPics !== "undefined" && markPics[m.id];
+      svg += pkR(lx, cy - S / 2, S, S, { sw: 0.5, stroke: "#777", rx: 2 }) + (mp ? `<image href="${mp}" x="${(lx + S * 0.08).toFixed(2)}" y="${(cy - S * 0.42).toFixed(2)}" width="${(S * 0.84).toFixed(2)}" height="${(S * 0.84).toFixed(2)}"/>` : m.draw(lx + S / 2, cy, S * 0.9));
       svg += pkC(dotL, cy, 1.6, { fill: "#111", sw: 0.1 });
     });
     words.forEach((m, i) => {
