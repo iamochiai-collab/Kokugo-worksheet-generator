@@ -1053,6 +1053,9 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .yj .wline.nm .gap { display: inline-block; width: calc(var(--mb) * 0.45); }
 
 @page { size: A4 portrait; margin: 0; }
+/* まとめて宿題で たて・よこが まざる ときは、よこの 1まいだけ よこ向きの ページに する */
+@page land { size: A4 landscape; margin: 0; }
+.sheet.land { --paper-w: 297mm; --paper-h: 210mm; page: land; }
 /* A4 よこ: 紙の 大きさを 入れかえる。中身は 2だんに ながす(ようじは 1だんの まま)。入らない ときは ちぢめる(fitLand) */
 body[data-orient="l"] { --paper-w: 297mm; --paper-h: 210mm; }
 .sheet.land { height: var(--paper-h); overflow: hidden; --row-extra: 0mm !important; }
@@ -4849,9 +4852,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   window.addEventListener("afterprint", afterPrint);
   function fitWidth() {
     const avail = document.documentElement.clientWidth - 24;
-    const paper = document.body.dataset.orient === "l" ? 1123 : 794; // 紙の はばを 96dpi に したときの ピクセル
-    const scale = Math.min(1, avail / paper);
     for (const el of document.querySelectorAll("#sheets .sheet")) {
+      // 紙の はばを 96dpi に したときの ピクセル(まとめて宿題では よこの 1まいだけ よこ向き)
+      const paper = document.body.dataset.orient === "l" || el.classList.contains("land") ? 1123 : 794;
+      const scale = Math.min(1, avail / paper);
       // 小さい 画面では 左上を 起点に ちぢめて、まん中に よせる
       el.style.transform = scale < 1 ? `scale(${scale})` : "";
       el.style.transformOrigin = scale < 1 ? "top left" : "";
@@ -5364,6 +5368,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/12", t: "まとめて宿題:A4 よこの プリント(日記・絵日記・日記メモ・たて書きの 文章・ようじの たて書き)も 入れられる。印刷・PDFでは その ページだけ よこ向きに なる", tag: "まとめて宿題", hw: true },
     { d: "26/12/12", t: "マーク・ひょうしきを よもう:とまれ・ひじょうぐち・トイレ などの マークと ことばを 線で むすぶ(★3は 漢字の 表示)", g: 1, sel: '.kk-card[data-kind="mark"]' },
     { d: "26/12/12", t: "はがきの あて名を 書こう:郵便番号・住所・名前・様を たて書きで(★1 なぞり・★3 さしだし人も)", g: 1, sel: '.kk-card[data-kind="hagaki"]' },
     { d: "26/12/12", t: "ことばの おとの かず:絵を 見て、おとの かずだけ ○を ぬる(★3は っ・ゃ・ー の ある ことば)", g: 1, sel: '.kk-card[data-kind="onsu"]' },
@@ -6205,10 +6210,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       if (format === "pdf") {
         const { jsPDF } = window.jspdf;
-        const land = document.body.dataset.orient === "l";
-        const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: land ? "landscape" : "portrait" });
+        // ページごとに たて・よこを きめる(まとめて宿題では まざる ことが ある)
+        const isL = (c) => c.width > c.height;
+        const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: isL(canvases[0]) ? "landscape" : "portrait" });
         canvases.forEach((c, i) => {
-          if (i) pdf.addPage();
+          const land = isL(c);
+          if (i) pdf.addPage("a4", land ? "landscape" : "portrait");
           pdf.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, land ? 297 : 210, land ? 210 : 297);
         });
         pdf.save(`${name}.pdf`);
@@ -6370,7 +6377,6 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (!hw || document.body.dataset.view !== "sheet") return;
     readControls();
     if (hw.items.length >= hw.n) { hwMsg(`もう ${hw.n}まい そろって います。まい数は「一覧・印刷」で ふやせます。`, "ng"); return; }
-    if (isLand(state)) { hwMsg("たて書き(よこ向きの 紙)の プリントは まとめて宿題に 入れられません。よこ書きに してから 入れて ください。", "ng"); return; }
     const st = JSON.parse(JSON.stringify(state));
     const key = JSON.stringify(st);
     if (hw.items.some((it) => JSON.stringify(it.st) === key)) { hwMsg("この プリントは もう 入って います。「べつの問題」で 問題を かえると 入れられます。", "ng"); return; }
@@ -6392,7 +6398,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const rows = hw.items.map((it, i) => {
       const g = it.st.grade, stars = favStars(it.st);
       return `<li><span class="hw-no">${i + 1}</span><span class="nw-tag" style="--tc:${GRADE_COLORS[g]}">${esc(gradeLabel(g))}</span>` +
-        `<button type="button" class="hw-name" data-hv="${i}" title="この プリントを 見る">${esc(favName(it.st))}<small>${stars ? stars + " ・ " : ""}シード ${it.st.seed}</small></button>` +
+        `<button type="button" class="hw-name" data-hv="${i}" title="この プリントを 見る">${esc(favName(it.st))}<small>${isLand(it.st) ? "よこ向き ・ " : ""}${stars ? stars + " ・ " : ""}シード ${it.st.seed}</small></button>` +
         `<button type="button" class="hw-mv" data-hu="${i}" aria-label="上へ" ${i ? "" : "disabled"}>▲</button>` +
         `<button type="button" class="hw-mv" data-hd="${i}" aria-label="下へ" ${i < hw.items.length - 1 ? "" : "disabled"}>▼</button>` +
         `<button type="button" class="hw-mv hw-x" data-hx="${i}" aria-label="はずす">×</button></li>`;
@@ -6449,6 +6455,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     PAGE_STYLE.textContent = "";
     $("sheets").innerHTML = hwPages($("hw-ans").checked).join("");
     goSheet();
+    applyOrient($("sheets"));
     fixZoom($("sheets"));
     fillSheets($("sheets"));
     fitWidth();
