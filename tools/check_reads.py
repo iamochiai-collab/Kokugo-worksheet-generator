@@ -24,7 +24,7 @@ KANJI = re.compile(r'[㐀-䶿一-鿿]')
 BAD = re.compile(r'[A-Za-zЀ-ӿ가-힣⺀-⿿‧]')
 QN = {1: (3, 3), 2: (4, 4), 3: (5, 5)}          # 学年ごとの 問いの 数(下限, 上限)
 # わざと 英字を 使っている ところ(地図記号の「H」、成績の「A」、磁石の「N極・S極」)
-LATIN_OK = {'x7-r1': set('ABCD'), 'x4-b1': set('WATER'), 'x5-h2': set('AED'), 'x5-r2': set('ABCD'), 'g418': set('H'), 'g5610': set('A'), 'g5664': set('NS'), 'g56120': set('NS')}
+LATIN_OK = {'x7-r3': set('AB'), 'x7-h4': set('SN'), 'x5-r4': set('COD'), 'x6-n3': set('AI'), 'x6-t3': set('AB'), 'x7-r1': set('ABCD'), 'x4-b1': set('WATER'), 'x5-h2': set('AED'), 'x5-r2': set('ABCD'), 'g418': set('H'), 'g5610': set('A'), 'g5664': set('NS'), 'g56120': set('NS')}
 
 GENRES = ('story', 'expo', 'essay', 'poem', 'letter', 'diary', 'folk', 'bio', 'record', 'howto', 'news', 'talk')
 
