@@ -1275,6 +1275,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="sheet-only kk-only pk-c" hidden><span id="f-pkopt-lab">せってい</span>
     <select id="f-pkopt"><option value="auto">★に合わせる</option></select>
   </label>
+  <label class="sheet-only kk-only ps-c" hidden>こたえかた
+    <select id="f-psform"><option value="order">じゅんばんに ならべる</option><option value="match">絵と 文を むすぶ</option><option value="write">一文を 書く</option></select>
+  </label>
   <label class="sheet-only kk-only yb-c">書く ところ
     <select id="f-ybhint"><option value="first">1字めだけ 書いて ある</option><option value="trace">うすい 字を なぞる</option><option value="none">ます だけ(ヒント なし)</option><option value="hira">ひらがなを 見て カタカナを 書く</option><option value="kata">カタカナを 見て ひらがなを 書く</option></select>
   </label>
@@ -1597,6 +1600,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="name"><span class="n">15</span>はがきの あて名を 書こう</span>
       <span class="chara chara-book" aria-hidden="true"></span>
       <span class="desc">メモを 見て、はがきに 郵便番号・住所・名前・様を たて書きで 書く(住所は つくりもの)。★1は なぞり。</span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="pictureStory">
+      <span class="name"><span class="n">16</span>お話の 3つの プリント</span>
+      <span class="chara chara-book" aria-hidden="true"></span>
+      <span class="desc">同じ 3場面の 絵で、じゅんばん・線むすび・一文を書く 練習が できます。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -4497,8 +4506,68 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return pkHead("pk pk-hg", "はがきの あて名を 書こう", no, how, ans) + pkSvg(svg);
   }
 
+
+  // 同じ 三つの 場面を、読み方・答え方だけ かえて 使う。
+  const PS_TITLE = "お話の 3つの プリント";
+  const PS_DESC = "同じ 3場面の 絵を、じゅんばん・線むすび・一文を書く、の 3種類で 作ります。";
+  const PS_STORIES = {
+    library: { title: "本を かりよう", frames: [["shelf", "ほんだなから 本を えらびました。"], ["desk", "うけつけで 本と カードを 出しました。"], ["read", "かりた 本を ひらいて 読みました。"]] },
+    garden: { title: "たねを まこう", frames: [["hole", "つちに あなを あけました。"], ["seed", "あなに たねを 入れました。"], ["water", "じょうろで 水を やりました。"]] }
+  };
+  const PS_OPT = Object.entries(PS_STORIES).map(([k, v]) => [k, v.title]);
+  const PS_FORMS = {
+    order: ["じゅんばんに ならべる", "じゅんばんに なるよう、□に 1・2・3を 書きましょう。"],
+    match: ["絵と 文を むすぶ", "絵に あう 文を、線で むすびましょう。"],
+    write: ["一文を 書く", "絵を 見て、なにを したか 一文ずつ 書きましょう。"]
+  };
+  const PS_ART = {
+  shelf:'<rect x="34" y="12" width="109" height="61" rx="2" fill="#fafafa"/><path d="M35 40h108m-108 29h108"/><path d="M46 22h8v17h-8zM56 19h9v20h-9zM69 24h8v15h-8zM50 49h9v19h-9zM63 52h8v16h-8zM109 23h11v16h-11zM122 18h8v21h-8z" fill="#d8d8d8"/><path d="M82 19h17v26H82Z" fill="#bfbfbf"/><path d="M85 25h10m-10 5h10"/><path d="M68 86 76 51q2-8 8-7l9 2q5 3 2 7l-8 2 2 15-6 19" fill="#fff"/>',
+  desk:'<path d="M10 48h140v26H10zm10 26v14m120-14v14" fill="#efefef"/><path d="M30 57h34l4 11H33z" fill="#bfbfbf"/><path d="M41 60h14"/><path d="M73 56h20v10H73z" fill="#fff"/><path d="M77 60h12"/><circle cx="118" cy="20" r="10" fill="#fff"/><path d="M100 48q3-17 17-17 13 0 18 17z" fill="#d5d5d5"/><path d="m107 38-16 11-8 7m34-14-5 10"/><path d="M110 15q8-10 16 0"/>',
+  read:'<path d="M12 58h136v19H12zm10 19v12m115-12v12" fill="#efefef"/><circle cx="80" cy="22" r="13" fill="#fff"/><path d="M67 18q12-13 25 1m-23 4v3m21-3v3m-14 5q4 4 8 0"/><path d="M52 58q5-22 27-22t29 22z" fill="#d5d5d5"/><path d="M52 48q17-5 28 7 10-12 28-7l-1 19q-14-4-27 5-14-9-29-5z" fill="white"/><path d="M80 55v17m-22-18 13 4m18 0 12-4"/>',
+  hole:'<path d="M20 58q60-14 120 0v18q-60 14-120 0z" fill="#efefef"/><ellipse cx="81" cy="61" rx="11" ry="5" fill="#999"/><path d="M113 11 85 52m25-45 7 5m-30 35-8-3-8 13q-2 6 4 8t12-3l6-10z" fill="#bfbfbf"/><path d="M46 65h8m56 2h8m-66 9h8"/>',
+  seed:'<path d="M20 58q60-14 120 0v18q-60 14-120 0z" fill="#efefef"/><path d="M63 64q9-7 21 0m23 3h8m-61 7h8"/><path d="M128 11 107 28l-13 2-13 11q-4 6 2 7l13-6 7 3 13-5 22-10" fill="#fff"/><ellipse cx="75" cy="47" rx="3.5" ry="5" transform="rotate(23 75 47)" fill="#555"/><path d="M73 53v5"/>',
+  water:'<path d="M20 58q60-14 120 0v18q-60 14-120 0z" fill="#efefef"/><path d="M99 13q10-10 21 0l7 19-29 11-10-17z" fill="#bfbfbf"/><path d="M122 13q22-8 19 5-3 10-13 10M89 23l-16 9-9 5 2 6 13-4 16-6" fill="none"/><path d="M64 43l-5 7m13-6-3 7m10-8-1 6" stroke="#333"/><path d="M51 66h9m16 2h5m30-4h7"/><path d="M51 58q16-5 30 0" fill="none" stroke="#555"/>'
+  };
+  function pictureStorySheetHtml(st, no, opt) {
+    const ans = !!(opt && opt.answer), form = Object.hasOwn(PS_FORMS, st.psform) ? st.psform : "order";
+    const story = Object.hasOwn(PS_STORIES, st.pkopt) ? PS_STORIES[st.pkopt] : PS_STORIES.library;
+    const perms = [[2, 0, 1], [1, 2, 0], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
+    const j = ((st.seed || 1) + no - 2) % perms.length;
+    const order = form === "order" ? perms[j] : [0, 1, 2];
+    const match = perms[(j + 1) % perms.length];
+    const W = 71, H = W * 90 / 160, x = 2, first = 34, step = 66, red = PK_RED;
+    const aria = PS_FORMS[form][0] + "。お話「" + story.title + "」。" + PS_FORMS[form][1];
+    const line = (x1, y1, x2, y2, color = "#333", w = .45) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}"/>`;
+    const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#222"/>`;
+    let svg = pkName() + pkT(2, 16, "お話「" + story.title + "」", 5.1, { anchor: "start", b: true }) +
+      pkT(2, 25, PS_FORMS[form][1], 4.35, { anchor: "start" });
+    if (ans && form === "match") for (let i = 0; i < 3; i++)
+      svg += line(79, first + step * i + H / 2, 112, first + step * match.indexOf(i) + H / 2, red, .9);
+    for (let i = 0; i < 3; i++) {
+      const [art, sentence] = story.frames[order[i]], y = first + step * i, mid = y + H / 2;
+      svg += pkR(x, y, W, H, { rx: 1.8 }) +
+        `<g data-scene="${art}" transform="translate(${x} ${y}) scale(${W / 160})" stroke="#252421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">${PS_ART[art]}</g>` +
+        pkT(x + 3, y + 6, String(i + 1), 4, { b: true, anchor: "start" });
+      if (form === "order") {
+        svg += pkT(104, mid, "じゅんばん", 5.1) + pkR(130, mid - 6, 13, 12, { sw: .65 });
+        if (ans) svg += pkT(136.5, mid, String(order[i] + 1), 6.2, { fill: red, b: true });
+      } else if (form === "match") {
+        const words = story.frames[match[i]][1], cut = words.indexOf(" ", 6);
+        svg += dot(79, mid) + dot(112, mid) + pkT(118, mid, ["ア", "イ", "ウ"][i], 4.1, { anchor: "start", b: true });
+        svg += cut < 0 ? pkT(127, mid, words, 3.7, { anchor: "start" })
+          : pkT(127, mid - 3.6, words.slice(0, cut), 4.15, { anchor: "start" }) + pkT(127, mid + 3.6, words.slice(cut + 1), 4.15, { anchor: "start" });
+      } else {
+        svg += line(82, mid - 1, 184, mid - 1) + line(82, mid + 12, 184, mid + 12);
+        if (ans) svg += pkT(82, mid - 4.5, sentence, 4.45, { fill: red, anchor: "start" });
+      }
+    }
+    return pkHead("pk pk-picture-story", PS_TITLE, no, PS_FORMS[form][0], ans) +
+      pkSvg(svg).replace('aria-hidden="true"', `role="img" aria-label="${esc(aria)}"`);
+  }
+
   // しゅるいの 一覧(画面の カード・せってい・お気に入りで つかう)
   const PK = {
+    pictureStory: { name: PS_TITLE, short: PS_TITLE, html: pictureStorySheetHtml, opt: PS_OPT, optLabel: "お話", ans: true, fixedLevel: true },
     dakuon: { name: "てんてん・まるを つけよう", short: "てんてん・まる", html: dakuonSheetHtml, opt: DK_OPT, optLabel: "つける 字", ans: true },
     onsu: { name: "ことばの おとの かず", short: "おとの かず", html: onsuSheetHtml, opt: ON_OPT, optLabel: "ことば", ans: true },
     mark: { name: "マーク・ひょうしきを よもう", short: "マーク・ひょうしき", html: markSheetHtml, opt: MK_OPT, optLabel: "ことばの 字", ans: true },
@@ -5346,7 +5415,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const $ = (id) => document.getElementById(id);
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
-                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5, pkopt: "auto",
+                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5, pkopt: "auto", psform: "order",
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
                   ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
@@ -5436,13 +5505,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (changedId === "f-pkkind") {
       const v = $("f-pkkind").value;
       state.kind = v;
-      if (isPK(v)) state.pkopt = "auto";
+      if (isPK(v)) state.pkopt = PK[v].opt[0][0];
       else { state.genre = genreFor(state.gStory, state.genre); [state.nRead, state.nWrite] = countsFor(v); }
       setMsg("");
       return;
     }
     if (isPK(state.kind) && changedId !== "f-kind") {
       state.pkopt = $("f-pkopt").value || "auto";
+      if (state.kind === "pictureStory") state.psform = Object.hasOwn(PS_FORMS, $("f-psform").value) ? $("f-psform").value : "order";
       setMsg("");
       return;
     }
@@ -5653,16 +5723,23 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     for (const el of document.querySelectorAll(".yb-c")) el.hidden = state.kind !== "yobi";
     for (const el of document.querySelectorAll(".pk-c")) el.hidden = !isPK(state.kind);
     $("f-kind").closest("label").hidden = isPK(state.kind);
+    const isPS = state.kind === "pictureStory";
+    $("f-psform").closest("label").hidden = !isPS;
+    const pkKind = $("f-pkkind"), psOption = pkKind.querySelector('option[value="pictureStory"]');
+    // 従来の 選択肢の 数と ならびは、従来の プリント番号の ため かえない。
+    if (isPS && !psOption) pkKind.add(new Option(PS_TITLE, "pictureStory"));
+    if (!isPS && psOption) psOption.remove();
+    if (isPS) $("f-psform").value = Object.hasOwn(PS_FORMS, state.psform) ? state.psform : "order";
     if (isPK(state.kind)) {
       const P = PK[state.kind];
       $("f-pkkind").value = state.kind;
       $("f-pkopt-lab").textContent = P.optLabel;
       $("f-pkopt").innerHTML = P.opt.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-      $("f-pkopt").value = P.opt.some((o) => o[0] === state.pkopt) ? state.pkopt : "auto";
+      $("f-pkopt").value = P.opt.some((o) => o[0] === state.pkopt) ? state.pkopt : P.opt[0][0];
       $("f-ans").closest("label").hidden = false;
       for (const id of ["f-rn", "f-rtext", "f-read", "f-write", "f-model", "f-anslist", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                         "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
-      $("f-level").closest("label").hidden = false;
+      $("f-level").closest("label").hidden = !!P.fixedLevel;
       $("f-level").value = String(state.level);
       $("f-seed").value = String(state.seed);
       return;
@@ -5781,6 +5858,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       return out;
     }
+    if (state.kind === "pictureStory") return Array.from({ length: n }, (_, i) => {
+      const st = { ...state, seed: startSeed };
+      return [pictureStorySheetHtml(st, i + 1), ...(withAns ? [pictureStorySheetHtml(st, i + 1, { answer: true })] : [])];
+    }).flat();
     if (isPK(state.kind)) {
       const out = [], P = PK[state.kind];
       for (let i = 0; i < n; i++) {
@@ -5854,7 +5935,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      せってい は 画面の えらぶ ところ(CODE_IDS の じゅん。見えて いる ものだけ)を、ふつうの えらびを 0 に して ならべる。
      ふつうの まま なら 0 なので、番号は みじかい。じぶんで 入れた 字(ことば・名前)は 番号に 入らない(この 端末に だけ おぼえる)。 */
   const CTRL_IDS = ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-ybhint", "f-ybn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
-                    "f-read", "f-write", "f-model", "f-ans", "f-anslist", "f-pkkind", "f-pkopt"];
+                    "f-read", "f-write", "f-model", "f-ans", "f-anslist", "f-pkkind", "f-pkopt", "f-psform"];
   // 見える・見えないを きめる もの(学年・種類)を さきに。あとは 新しい ものを うしろに 足して いく(前の 番号が かわらない ように)
   const CODE_FIRST = ["f-grade", "f-kind", "f-ykind", "f-yscript", "f-ylayout", "f-npic", "f-nmemo2",
                       "f-gread", "f-gwrite", "f-gstory", "f-furi", "f-genre", "f-tk", "f-big", "f-read", "f-write", "f-level"];
@@ -6188,6 +6269,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "文章を よもう", tag: "読むこと", desc: "小3の 文章と 問い。習っていない 漢字に ふりがな。", p: { grade: 3, kind: "long", counts: [2, 2], furi: "over" } },
         { name: "こそあど言葉", tag: "言葉", desc: "これ・それ・あれ・どれ。指す ものを 考えます。", p: { grade: 3, kind: "kimari", ktopic: "kosoado" } },
         { name: "つなぎ言葉", tag: "言葉", desc: "だから・しかし・それとも。文と 文を つなぎます。", p: { grade: 3, kind: "kimari", ktopic: "tsunagi" } },
+        { name: PS_TITLE, tag: "読むこと・書くこと", desc: PS_DESC, p: { grade: 3, kind: "pictureStory" } },
         { name: "マーク・ひょうしきを よもう", tag: "読むこと", desc: "非常口・立入禁止・禁煙 など、漢字の 表示と マークを むすびます。", p: { grade: 3, kind: "mark", pkopt: "kanji" } },
         { name: "はがきの あて名を 書こう", tag: "書くこと", desc: "あて名と、じぶんの 住所・名前(さしだし人)も 書きます。", p: { grade: 3, kind: "hagaki", pkopt: "blank" } },
       ] },
@@ -6213,9 +6295,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function applyPreset(it) {
     const p = it.p;
     if (isPK(p.kind)) {
+      if (p.kind === "pictureStory") state.psform = p.psform || "order";
       state.grade = state.gRead = state.gWrite = state.gStory = p.grade || 1;
       state.kind = p.kind;
-      state.pkopt = p.pkopt || "auto";
+      state.pkopt = p.pkopt || PK[p.kind].opt[0][0];
       state.tk = false;
       return;
     }
@@ -6334,7 +6417,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     ],
     read: [
       { id: "long", label: "漢字 ＋ 長文", f: (it) => it.ds && it.ds.kind === "long" && !it.ds.story },
-      { id: "story", label: "文章読解", f: (it) => it.ds && it.ds.story },
+      { id: "story", label: "文章読解", f: (it) => it.ds && (it.ds.story || it.ds.kind === "pictureStory") },
       { id: "riyuu", label: "考えと 理由", t: ["riyuu", "genin"] }
     ],
     bunpo: [
@@ -6372,6 +6455,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     for (let g = 1; g <= BANKS.length; g++) {
       if (d.id === "kanji") out.push({ g, sel: '.kk-card[data-kind="both"]', name: "漢字の 読み書き", desc: `${gl(g)}で 習う 漢字の 読みと 書き。`, ds: { kind: "both" } });
       if (d.id === "kanji" && hasRenshu(g)) out.push({ g, sel: '.kk-card[data-kind="renshu"]', name: "漢字練習帳(1字ずつ)", desc: `${gl(g)}の 漢字を 1字ずつ。書き順・音訓・画数。`, ds: { kind: "renshu" } });
+      if (d.id === "read" && g === 1) out.push({ g, sel: '.kk-card[data-kind="pictureStory"]', name: PS_TITLE, desc: PS_DESC, ds: { kind: "pictureStory" } });
       if (d.id === "read" && hasLong(g)) {
         out.push({ g, sel: '.kk-card[data-kind="long"]:not([data-story])', name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 問い。", ds: { kind: "long" } });
         out.push({ g, sel: '.kk-card[data-story]', name: "文章読解", desc: "文章と 問い、言葉の 意味だけ。", ds: { kind: "long", story: "1" } });
@@ -6502,7 +6586,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   let SEARCH_INDEX = null;
   function searchIndex() {
     if (SEARCH_INDEX) return SEARCH_INDEX;
-    const out = [];
+    const out = [{ stage: false, g: 1, gname: BANKS[0].label, name: PS_TITLE, desc: PS_DESC, kw: "読解 物語 絵 線結び 順序 作文 一文", p: { grade: 1, kind: "pictureStory" } }];
     for (const [yk, name, desc, kw] of YJ_CARDS)
       out.push({ stage: false, g: 0, gname: "ようじ", name, desc, kw, p: { grade: 0, y: { ykind: yk } } });
     BANKS.forEach((b, i) => {
@@ -6618,6 +6702,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/13", t: "お話の 3つの プリントを ついかしました。同じ 絵で、じゅんばん・線むすび・一文の 3つを えらべます。", g: 1, sel: '.kk-card[data-kind="pictureStory"]' },
     { d: "26/12/13", t: "右はしに「ご要望」を つけました。こまったこと・ほしい プリントを 制作者に 送れます(いま見ている プリントの 番号・設定も ボタン1つで 入ります)", tag: "ご要望" },
     { d: "26/12/12", t: "文章読解:詩(し)の 話を ふやしました(学年ごとに 4話)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "poem" } },
     { d: "26/12/12", t: "文章読解:手紙の 話を ふやしました(学年ごとに 4話)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "letter" } },
@@ -6838,6 +6923,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       : st.kind === "kimari" ? ["grade", "kind", "ktopic", "rcase", "rstyle", "kfuri", "klearn"]
       : st.kind === "renshu" ? ["grade", "kind", "rn", "rtext"]
       : st.kind === "yobi" ? ["grade", "kind", "ybhint", "ybn"]
+      : st.kind === "pictureStory" ? ["grade", "kind", "pkopt", "psform"]
       : isPK(st.kind) ? ["grade", "kind", "level", "pkopt"]
       : st.kind === "nikki" ? ["grade", "kind", "npic", "npaper", "ndir", "nline", "nsize", "ntitle", "nframe", "nfeel", "nmemo2"]
       : ["grade", "gRead", "gWrite", "gStory", "furi", "genre", "vmode", "kind", "level", "nRead", "nWrite", "tk", "big", "stdir"];
@@ -6861,11 +6947,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     if (st.kind === "long") return !st.nRead && !st.nWrite ? "文章読解" : "漢字 ＋ 長文読解";
     if (st.kind === "yobi") return "べつの よびかた";
+    if (st.kind === "pictureStory") return (PS_STORIES[st.pkopt] || PS_STORIES.library).title + "・" + (PS_FORMS[st.psform] || PS_FORMS.order)[0];
     if (isPK(st.kind)) return PK[st.kind].short;
     if (st.kind === "nikki") return (st.npic === 2 ? (memo2(st) === "enikki" ? "日記メモ(絵日記)" : "日記メモ") : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
     return ((KANJI_CARDS.find((c) => c.kind === st.kind) || {}).name || "漢字") + (st.tk ? "(大きい 字)" : "");
   }
-  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
+  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && st.kind !== "pictureStory" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
   function favList() {
     try {
       const a = JSON.parse(store.get("favs") || "[]");
@@ -7276,7 +7363,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       if (isPK(b.dataset.kind)) {
         state.kind = b.dataset.kind;
-        state.pkopt = "auto";
+        state.pkopt = PK[state.kind].opt[0][0];
+        if (state.kind === "pictureStory") state.psform = "order";
         writeControls();
         setMsg("");
         show(1, state.seed);
@@ -7324,7 +7412,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (!b) return;
       const it = FOUND[Number(b.dataset.i)];
       if (!it) return;
-      if (it.p.grade === 0 || it.p.kind === "kimari" || it.p.kind === "renshu" || it.stage) applyPreset(it);
+      if (it.p.grade === 0 || it.p.kind === "kimari" || it.p.kind === "renshu" || isPK(it.p.kind) || it.stage) applyPreset(it);
       else {
         // ふつうの 学年の 漢字・文章の カード
         const g = it.p.grade;
@@ -7872,7 +7960,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   noticeBind();
   // ?p=番号 で ひらくと その プリントを 出す
   try {
-    const p0 = new URLSearchParams(location.search).get("p");
+    const query = new URLSearchParams(location.search), p0 = query.get("p");
+    if (!p0 && query.get("picture-story") === "1") {
+      applyPreset({ p: { grade: 1, kind: "pictureStory" } });
+      writeControls(); paintGrade(); show(1, state.seed);
+    }
     if (p0) { const r = codeApply(p0); if (typeof r === "object") { paintGrade(); show(1, r.seed); if (r.msg) setMsg(r.msg); } }
   } catch (e) { /* なし */ }
 
