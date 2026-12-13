@@ -6616,5 +6616,245 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 <script type="text/x-lib" id="lib-jszip">{{VENDOR:jszip.min.js}}</script>
 <!-- 開かれた回数を数える(GoatCounter・クッキーなし) -->
 <script data-goatcounter="https://megane-print.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- ===== 先生の声（メガネプリント教材庫 共通。Googleフォームに送る） ===== -->
+<style>
+.xsite .mv-open { margin: 0 6px 0 2px; padding: 4px 12px; border: 2px solid #3A231C; border-radius: 999px; background: #fff; color: #3A231C; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.xsite .mv-open:hover { background: #3A231C; color: #fff; }
+.xsite .mv-open:focus-visible { outline: 3px solid #2B66AE; outline-offset: 2px; }
+.mv-dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 2px solid #3A231C; border-radius: 16px; background: #fff; color: #3A231C; font-family: "BIZ UDPGothic", system-ui, sans-serif; box-shadow: 0 18px 48px rgba(0,0,0,.25); }
+.mv-dlg::backdrop { background: rgba(30,20,15,.45); }
+.mv-in { padding: 20px 22px 22px; }
+.mv-head { display: flex; align-items: flex-start; gap: 12px; }
+.mv-head h2 { margin: 0; font-size: 19px; flex: 1; }
+.mv-x { border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: #6A5A52; padding: 2px 6px; border-radius: 8px; }
+.mv-x:focus-visible { outline: 3px solid #2B66AE; }
+.mv-lead { margin: 4px 0 0; color: #6A5A52; font-size: 13.5px; }
+.mv-q { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.mv-q legend, .mv-q > label { display: block; padding: 0; margin: 0 0 7px; font-weight: 700; font-size: 14.5px; }
+.mv-q small { font-weight: 400; color: #6A5A52; font-size: 12.5px; margin-left: .3em; }
+.mv-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.mv-chips button { padding: 6px 14px; border: 2px solid #C8D5DE; border-radius: 999px; background: #fff; color: #3A231C; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.mv-chips button:hover { border-color: #3A231C; }
+.mv-chips button[aria-pressed="true"] { background: #3A231C; border-color: #3A231C; color: #fff; }
+.mv-row { display: grid; grid-template-columns: 1fr 160px; gap: 10px; }
+.mv-dlg input[type=text], .mv-dlg textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 2px solid #C8D5DE; border-radius: 10px; background: #fff; color: #3A231C; font: inherit; font-size: 15px; }
+.mv-dlg textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+.mv-dlg button:focus-visible, .mv-dlg input:focus-visible, .mv-dlg textarea:focus-visible, .mv-file:focus-within { outline: 3px solid #2B66AE; outline-offset: 2px; }
+.mv-file { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mv-file label { padding: 6px 14px; border: 2px dashed #8A7A72; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13.5px; }
+.mv-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mv-file img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #C8D5DE; }
+.mv-file .mv-del { border: 0; background: transparent; color: #A33; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.mv-foot { margin: 18px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mv-send { padding: 10px 26px; border: 0; border-radius: 999px; background: #3A231C; color: #fff; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.mv-send:disabled { opacity: .4; cursor: not-allowed; }
+.mv-note { margin: 0; flex: 1; min-width: 180px; color: #6A5A52; font-size: 12.5px; }
+.mv-done { padding: 26px 22px; text-align: center; font-weight: 700; color: #1F5E37; }
+.mv-done button { margin-top: 14px; padding: 8px 20px; border: 2px solid currentColor; border-radius: 999px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.mv-hide { display: none !important; }
+@media (max-width: 440px) { .mv-row { grid-template-columns: 1fr; } }
+@media print { .mv-open, .mv-dlg { display: none !important; } }
+</style>
+<dialog class="mv-dlg" id="mv-dlg" aria-labelledby="mv-h">
+  <div class="mv-in" id="mv-form-wrap">
+    <div class="mv-head">
+      <h2 id="mv-h">先生の声をおしえてください</h2>
+      <button type="button" class="mv-x" id="mv-x" aria-label="とじる">×</button>
+    </div>
+    <p class="mv-lead">高：落合にとどきます。いま開いているプリントの 分野と番号は、自動で入っています。</p>
+    <form id="mv-form" novalidate>
+      <fieldset class="mv-q">
+        <legend>どんな声？</legend>
+        <div class="mv-chips" data-name="kind">
+          <button type="button" aria-pressed="false">ここを直してほしい</button>
+          <button type="button" aria-pressed="false">こんな機能がほしい</button>
+          <button type="button" aria-pressed="false">うまく動かない</button>
+          <button type="button" aria-pressed="false">よかった！</button>
+          <button type="button" aria-pressed="false">その他</button>
+        </div>
+      </fieldset>
+      <div class="mv-q mv-row">
+        <div><label for="mv-field" style="display:block;margin:0 0 7px;font-weight:700;font-size:14.5px">分野</label><input type="text" id="mv-field" maxlength="200"></div>
+        <div><label for="mv-no" style="display:block;margin:0 0 7px;font-weight:700;font-size:14.5px">番号（シード）</label><input type="text" id="mv-no" maxlength="40" inputmode="numeric"></div>
+      </div>
+      <fieldset class="mv-q">
+        <legend>どんな場面で？<small>えらばなくてもOK</small></legend>
+        <div class="mv-chips" data-name="scene">
+          <button type="button" aria-pressed="false">授業中</button>
+          <button type="button" aria-pressed="false">家庭学習</button>
+          <button type="button" aria-pressed="false">先生の準備</button>
+          <button type="button" aria-pressed="false">まだ使っていない</button>
+        </div>
+      </fieldset>
+      <div class="mv-q">
+        <label for="mv-msg">ひとこと<small>なくてもOK</small></label>
+        <textarea id="mv-msg" maxlength="2000" placeholder="例）この問題の答えがちがう／こんなプリントがほしい"></textarea>
+      </div>
+      <div class="mv-q mv-hide" id="mv-photo-q">
+        <span style="display:block;margin:0 0 7px;font-weight:700;font-size:14.5px">写真<small>なくてもOK・1まい</small></span>
+        <div class="mv-file">
+          <label for="mv-photo">写真をえらぶ</label>
+          <input type="file" id="mv-photo" accept="image/*">
+          <img id="mv-thumb" class="mv-hide" alt="えらんだ写真">
+          <button type="button" class="mv-del mv-hide" id="mv-del">とりけす</button>
+        </div>
+      </div>
+      <div class="mv-q">
+        <label for="mv-name">お名前<small>ニックネームOK・なくてもOK</small></label>
+        <input type="text" id="mv-name" maxlength="60" autocomplete="off" style="max-width:260px">
+      </div>
+      <div class="mv-foot">
+        <button type="submit" class="mv-send" id="mv-send" disabled>送る</button>
+        <p class="mv-note" id="mv-note">「どんな声？」をえらぶと送れます。児童・生徒の名前や顔は入れないでください。</p>
+      </div>
+    </form>
+  </div>
+  <div class="mv-done mv-hide" id="mv-done" role="status">
+    とどきました。ありがとうございます！<br>
+    <button type="button" id="mv-close">とじる</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  /* ★ 送り先。PHOTO_URL を入れると「写真」が出る（Apps Script のウェブアプリのURL） */
+  const MV = {
+    site: "国語プリント",
+    form: "https://docs.google.com/forms/d/e/1FAIpQLSflt80HD9R5AZDkp1j8vkbLERT4SYyDN1Ook-0SGQc_PZK7SQ/formResponse",
+    photoUrl: "",
+    e: { kind: "entry.1186640689", scene: "entry.779837097", msg: "entry.617000005", name: "entry.1561473104",
+         site: "entry.1534297251", field: "entry.1398535694", no: "entry.195500829", photo: "entry.1202070517" }
+  };
+  /* いま開いているプリントの 分野と番号 */
+  function selText(id) {
+    const s = document.getElementById(id);
+    return s && s.selectedIndex >= 0 && s.options[s.selectedIndex] ? s.options[s.selectedIndex].text.trim() : "";
+  }
+  function visible(id) { const w = document.getElementById(id); return !w || !w.hidden; }
+  function current() {
+    const m = (document.getElementById("mini-sum") || {}).textContent || "";
+    const field = m.split(" ・ ").filter(p => p && !/^シード/.test(p)).join("・") || [selText("f-grade"), selText("f-kind")].filter(Boolean).join("・");
+    return { field: field, no: (document.getElementById("f-seed") || {}).value || "" };
+  }
+
+  const dlg = document.getElementById("mv-dlg");
+  const nav = document.querySelector("nav.xsite");
+  if (!dlg || !nav || typeof dlg.showModal !== "function") return;
+  const openBtn = document.createElement("button");
+  openBtn.type = "button"; openBtn.className = "mv-open"; openBtn.textContent = "先生の声";
+  openBtn.title = "ご意見・ご要望を送る";
+  const br = nav.querySelector(".xsite-br");
+  if (br) nav.insertBefore(openBtn, br); else nav.appendChild(openBtn);
+
+  const form = document.getElementById("mv-form");
+  const send = document.getElementById("mv-send");
+  const note = document.getElementById("mv-note");
+  const NOTE = note.textContent;
+  const pick = { kind: "", scene: "" };
+  let photo = null;   // { type, data(base64) }
+
+  if (MV.photoUrl) document.getElementById("mv-photo-q").classList.remove("mv-hide");
+
+  function reset() {
+    form.reset();
+    form.querySelectorAll(".mv-chips button").forEach(b => b.setAttribute("aria-pressed", "false"));
+    pick.kind = pick.scene = ""; photo = null;
+    document.getElementById("mv-thumb").classList.add("mv-hide");
+    document.getElementById("mv-del").classList.add("mv-hide");
+    send.disabled = true; send.textContent = "送る"; note.textContent = NOTE;
+    document.getElementById("mv-form-wrap").classList.remove("mv-hide");
+    document.getElementById("mv-done").classList.add("mv-hide");
+  }
+  openBtn.addEventListener("click", () => {
+    if (!document.getElementById("mv-done").classList.contains("mv-hide")) reset();
+    let c = { field: "", no: "" };
+    try { c = current() || c; } catch (e) {}
+    document.getElementById("mv-field").value = c.field || "";
+    document.getElementById("mv-no").value = c.no || "";
+    dlg.showModal();
+  });
+  document.getElementById("mv-x").addEventListener("click", () => dlg.close());
+  document.getElementById("mv-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  form.querySelectorAll(".mv-chips").forEach(g => {
+    g.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const on = b.getAttribute("aria-pressed") !== "true";
+      g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", String(on));
+      pick[g.dataset.name] = on ? b.textContent.trim() : "";
+      send.disabled = !pick.kind;
+    });
+  });
+
+  /* 写真：大きいものは 長い辺 1600px に ちぢめて JPEG に */
+  document.getElementById("mv-photo").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const img = new Image();
+    const url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+      const g = cv.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+      g.drawImage(img, 0, 0, cv.width, cv.height);
+      const d = cv.toDataURL("image/jpeg", 0.85);
+      photo = { type: "image/jpeg", data: d.split(",")[1] };
+      const t = document.getElementById("mv-thumb");
+      t.src = d; t.classList.remove("mv-hide");
+      document.getElementById("mv-del").classList.remove("mv-hide");
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { note.textContent = "この写真は読みこめませんでした。べつの写真をえらんでください。"; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
+  document.getElementById("mv-del").addEventListener("click", () => {
+    photo = null; document.getElementById("mv-photo").value = "";
+    document.getElementById("mv-thumb").classList.add("mv-hide");
+    document.getElementById("mv-del").classList.add("mv-hide");
+  });
+
+  async function upload() {
+    if (!photo) return "";
+    try {
+      const r = await fetch(MV.photoUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: photo.type, data: photo.data, site: MV.site }) });
+      const j = await r.json();
+      return j.ok ? j.url : "（写真は送れませんでした）";
+    } catch (e) { return "（写真は送れませんでした）"; }
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!pick.kind || send.disabled) return;
+    send.disabled = true;
+    send.textContent = photo ? "写真を送っています…" : "送っています…";
+    const photoLink = await upload();
+    const v = id => document.getElementById(id).value.trim();
+    const body = new URLSearchParams();
+    body.append(MV.e.kind, pick.kind);
+    body.append(MV.e.scene, pick.scene);
+    body.append(MV.e.msg, v("mv-msg"));
+    body.append(MV.e.name, v("mv-name"));
+    body.append(MV.e.site, MV.site);
+    body.append(MV.e.field, v("mv-field"));
+    body.append(MV.e.no, v("mv-no"));
+    body.append(MV.e.photo, photoLink);
+    try {
+      await fetch(MV.form, { method: "POST", mode: "no-cors", body });
+      document.getElementById("mv-form-wrap").classList.add("mv-hide");
+      document.getElementById("mv-done").classList.remove("mv-hide");
+    } catch (err) {
+      note.textContent = "うまく送れませんでした。インターネットにつながっているか たしかめて、もう一度おしてください。";
+      send.disabled = false; send.textContent = "送る";
+    }
+  });
+})();
+</script>
+<!-- ===== /先生の声 ===== -->
+
 </body>
 </html>
