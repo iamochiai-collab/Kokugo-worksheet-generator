@@ -1692,19 +1692,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 <!-- おしらせ(アップデートの しょうかい)。NOTICE.until まで ホームを ひらいた ときに 出す。「今後 表示しない」で もう 出さない -->
 <dialog class="notice" id="noticeDlg" aria-labelledby="ntTitle">
   <div class="nt-head">
-    <div class="nt-htext"><span class="nt-badge">長期休み前に！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「まとめて宿題」が</span> <span>できました</span></h2></div>
-    <div class="nt-chara"><span class="nt-bubble">まとめて 作ろう！</span><span class="chara chara-hwhold" aria-hidden="true"></span></div>
+    <div class="nt-htext"><span class="nt-badge">新しく 追加！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「ご要望」が</span> <span>追加されました</span></h2></div>
+    <div class="nt-chara"><span class="nt-bubble">声を きかせてね！</span><span class="chara chara-idea" aria-hidden="true"></span></div>
   </div>
-  <p class="nt-lead">えらんだ プリントを 1つの 宿題に まとめて、印刷・PDF に できます。冬休みの 宿題づくりに どうぞ。</p>
+  <p class="nt-lead">右はしの「ご要望」から、こまったことや ほしい プリントを 制作者に 送れます。「このプリント、なんだか変…」というときも、ボタン1つで 番号（シード）と 設定が ぜんぶ 入ります。</p>
   <div class="nt-show" id="ntShow">
     <div class="nt-track">
-      <figure><img src="{{UI:how_hw1}}" alt="右はしの まとめて宿題と、題と まい数を きめる 画面"><figcaption><b>1</b>右はしの「まとめて宿題」を おして、題と まい数を きめる</figcaption></figure>
-      <figure><img src="{{UI:how_hw2}}" alt="プリントの 画面の「＋ この プリントを 入れる」"><figcaption><b>2</b>いつもの ように プリントを 出して「＋ この プリントを 入れる」を おす</figcaption></figure>
-      <figure><img src="{{UI:how_hw3}}" alt="まとめて宿題の 一覧"><figcaption><b>3</b>そろったら「一覧・印刷」から まとめて 印刷・PDF。どの ページも「冬休みの 宿題 ①②③…」に なる</figcaption></figure>
+      <figure><img src="{{UI:how_voice1}}" alt="右はしの「ご要望」の タブ"><figcaption><b>1</b>右はしの「ご要望」を おす</figcaption></figure>
+      <figure><img src="{{UI:how_voice2}}" alt="「いま見ているプリントを入れる」を おした 画面"><figcaption><b>2</b>「いま見ているプリントを入れる」を おすと、分野・番号・設定が ぜんぶ 入る</figcaption></figure>
+      <figure><img src="{{UI:how_voice3}}" alt="どんな声を えらんで 送る 画面"><figcaption><b>3</b>「どんな声？」を えらんで「送る」。写真も 1まい つけられる</figcaption></figure>
     </div>
   </div>
   <div class="nt-nav"><button type="button" class="nt-arr" data-d="-1" aria-label="まえ">‹</button><span class="nt-dots" id="ntDots"></span><button type="button" class="nt-arr" data-d="1" aria-label="つぎ">›</button></div>
-  <p class="nt-note">※ 入れた プリントは この 端末(ブラウザ)に ほぞん されます。たて書きの プリントは 入れられません。</p>
+  <p class="nt-note">※ お名前は なくても 送れます。児童・生徒の 名前や 顔は 入れないで ください。</p>
   <div class="nt-btns"><button type="button" class="secondary" id="ntHide">今後 表示しない</button><button type="button" id="ntClose" autofocus>とじる</button></div>
 </dialog>
 
@@ -5372,6 +5372,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/13", t: "右はしに「ご要望」を つけました。こまったこと・ほしい プリントを 制作者に 送れます(いま見ている プリントの 番号・設定も ボタン1つで 入ります)", tag: "ご要望" },
     { d: "26/12/12", t: "文章読解:詩(し)の 話を ふやしました(学年ごとに 4話)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "poem" } },
     { d: "26/12/12", t: "文章読解:手紙の 話を ふやしました(学年ごとに 4話)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "letter" } },
     { d: "26/12/12", t: "文章読解:日記の 話を ふやしました(学年ごとに 4話)", tag: "すべて", g: 3, sel: '.kk-card[data-story]', opts: { genre: "diary" } },
@@ -6542,7 +6543,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   /* ===== おしらせ(アップデートの しょうかい) =====
      NOTICE.until を すぎたら 出さない。「とじる」は この タブの あいだ だけ、「今後 表示しない」は ずっと 出さない。
      ?notice=1 を つけると いつでも 出せる(たしかめ用) */
-  const NOTICE = { id: "hw-2612", until: "2026-12-22T23:59:59+09:00" };
+  const NOTICE = { id: "voice-2612", until: "2027-01-31T23:59:59+09:00" };
   let ntIdx = 0, ntTimer = 0;
   function ntGo(i, user) {
     const d = $("noticeDlg"), n = d.querySelectorAll(".nt-track figure").length;
@@ -6618,9 +6619,30 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 <script data-goatcounter="https://megane-print.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- ===== 先生の声（メガネプリント教材庫 共通。Googleフォームに送る） ===== -->
 <style>
-.xsite .mv-open { margin: 0 6px 0 2px; padding: 4px 12px; border: 2px solid #3A231C; border-radius: 999px; background: #fff; color: #3A231C; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.xsite .mv-open:hover { background: #3A231C; color: #fff; }
-.xsite .mv-open:focus-visible { outline: 3px solid #2B66AE; outline-offset: 2px; }
+/* 右はしの「ご要望」タブ(まとめて宿題の タブの 上) */
+.mv-tab { position: fixed; right: 0; top: 38%; transform: translateY(calc(-100% - 12px)); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 12px 7px 12px 9px; border: 2px solid #B35F12; border-right: 0; border-radius: 12px 0 0 12px; background: #fff; color: #B35F12;
+  font: inherit; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: -2px 3px 12px rgba(0,0,0,0.12); line-height: 1.25; }
+.mv-tab:hover { background: #FFF3E6; }
+.mv-tab:focus-visible { outline: 3px solid #2B66AE; outline-offset: 2px; }
+.mv-tab .mv-tab-t, .mv-tab .mv-tab-s { writing-mode: vertical-rl; letter-spacing: 0.12em; }
+.mv-tab .mv-tab-s { display: none; }
+.mv-tab .mv-tab-chara { width: 40px; height: 58px; flex: none; }
+body[data-mode="tablet"] .mv-tab, body[data-view="solve"] .mv-tab { display: none !important; }
+@media (max-width: 760px) {
+  .mv-tab { top: auto; bottom: 188px; transform: none; padding: 7px 3px 7px 4px; font-size: 12px; gap: 3px; border-width: 1.5px; border-radius: 9px 0 0 9px; }
+  .mv-tab .mv-tab-chara, .mv-tab .mv-tab-t { display: none; }
+  .mv-tab .mv-tab-s { display: inline; letter-spacing: 0.05em; }
+}
+.mv-cur { margin: 16px 0 0; padding: 12px 14px; border: 2px dashed #B35F12; border-radius: 12px; background: #FFF8F0; }
+.mv-cur-btn { padding: 8px 16px; border: 2px solid #B35F12; border-radius: 999px; background: #B35F12; color: #fff; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.mv-cur-btn:hover { background: #8F4A0C; }
+.mv-cur-btn.on { background: #fff; color: #B35F12; }
+.mv-cur-btn:focus-visible { outline: 3px solid #2B66AE; outline-offset: 2px; }
+.mv-cur-msg { margin: 6px 0 0; font-size: 12.5px; color: #6A5A52; line-height: 1.5; }
+.mv-cur-msg.warn { color: #A33; font-weight: 700; }
+.mv-cur-box { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #E8D3BE; font-size: 12.5px; line-height: 1.6; max-height: 110px; overflow: auto; }
+.mv-cur-box b { display: block; font-size: 12px; color: #B35F12; }
 .mv-dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 2px solid #3A231C; border-radius: 16px; background: #fff; color: #3A231C; font-family: "BIZ UDPGothic", system-ui, sans-serif; box-shadow: 0 18px 48px rgba(0,0,0,.25); }
 .mv-dlg::backdrop { background: rgba(30,20,15,.45); }
 .mv-in { padding: 20px 22px 22px; }
@@ -6653,15 +6675,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 .mv-done button { margin-top: 14px; padding: 8px 20px; border: 2px solid currentColor; border-radius: 999px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
 .mv-hide { display: none !important; }
 @media (max-width: 440px) { .mv-row { grid-template-columns: 1fr; } }
-@media print { .mv-open, .mv-dlg { display: none !important; } }
+@media print { .mv-tab, .mv-dlg { display: none !important; } }
 </style>
+<button type="button" class="mv-tab" id="mv-tab" aria-label="ご要望(先生の声を おくる)" aria-haspopup="dialog" title="こまったこと・ほしいプリントを 制作者に 送れます">
+  <span class="chara chara-idea mv-tab-chara" aria-hidden="true"></span>
+  <span class="mv-tab-t">ご要望</span><span class="mv-tab-s" aria-hidden="true">要望</span>
+</button>
 <dialog class="mv-dlg" id="mv-dlg" aria-labelledby="mv-h">
   <div class="mv-in" id="mv-form-wrap">
     <div class="mv-head">
       <h2 id="mv-h">先生の声をおしえてください</h2>
       <button type="button" class="mv-x" id="mv-x" aria-label="とじる">×</button>
     </div>
-    <p class="mv-lead">制作者にとどきます。いま開いているプリントの 分野と番号は、自動で入っています。</p>
+    <p class="mv-lead">こまったこと・ほしいプリントなど、制作者にとどきます。</p>
     <form id="mv-form" novalidate>
       <fieldset class="mv-q">
         <legend>どんな声？</legend>
@@ -6673,6 +6699,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           <button type="button" aria-pressed="false">その他</button>
         </div>
       </fieldset>
+      <div class="mv-cur" id="mv-cur">
+        <button type="button" class="mv-cur-btn" id="mv-cur-btn" aria-pressed="false">いま見ているプリントを入れる</button>
+        <p class="mv-cur-msg" id="mv-cur-msg">「このプリント、なんだか変…」というときは おしてください。番号（シード）や 設定が ぜんぶ 入ります。</p>
+        <div class="mv-cur-box mv-hide" id="mv-cur-box"><b>入れた 設定</b><span id="mv-cur-text"></span></div>
+      </div>
       <div class="mv-q mv-row">
         <div><label for="mv-field" style="display:block;margin:0 0 7px;font-weight:700;font-size:14.5px">分野</label><input type="text" id="mv-field" maxlength="200"></div>
         <div><label for="mv-no" style="display:block;margin:0 0 7px;font-weight:700;font-size:14.5px">番号（シード）</label><input type="text" id="mv-no" maxlength="40" inputmode="numeric"></div>
@@ -6722,7 +6753,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     form: "https://docs.google.com/forms/d/e/1FAIpQLSflt80HD9R5AZDkp1j8vkbLERT4SYyDN1Ook-0SGQc_PZK7SQ/formResponse",
     photoUrl: "https://script.google.com/macros/s/AKfycbwe6zDOdmWSpfmCZHMXVj5OlbxnXDQPWs_wf87RHIU-QL5w2yS08Sg2ub0sZNRwRv7c/exec",
     e: { kind: "entry.1186640689", scene: "entry.779837097", msg: "entry.617000005", name: "entry.1561473104",
-         site: "entry.1534297251", field: "entry.1398535694", no: "entry.195500829", photo: "entry.1202070517" }
+         site: "entry.1534297251", field: "entry.1398535694", no: "entry.195500829", photo: "entry.1202070517",
+         conf: "entry.678015664" }
   };
   /* いま開いているプリントの 分野と番号 */
   function selText(id) {
@@ -6736,14 +6768,43 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return { field: field, no: (document.getElementById("f-seed") || {}).value || "" };
   }
 
+  /* いま見ている プリントの 設定を ぜんぶ 文に する(パネルの 見えている 項目) */
+  function shown() {
+    const p = document.querySelector(".panel");
+    return document.body.dataset.view !== "home" && !!p && getComputedStyle(p).display !== "none";
+  }
+  function settingsText() {
+    const panel = document.querySelector(".panel");
+    if (!panel) return "";
+    const out = [], body = document.body, savedOpts = body.dataset.opts, savedCls = panel.className;
+    // スマホで たたまれて いる 設定も 読めるように、いっしゅんだけ ひらく(すぐ もどす)
+    body.dataset.opts = "1"; panel.classList.add("show-set", "show-more"); panel.classList.remove("mini");
+    try {
+    panel.querySelectorAll("label").forEach(l => {
+      if (!l.getClientRects().length) return;
+      const ctl = l.querySelector("select, input:not([type=hidden]), textarea") || (l.htmlFor ? document.getElementById(l.htmlFor) : null);
+      if (!ctl || ctl.type === "search" || ctl.type === "file") return;
+      const c = l.cloneNode(true);
+      c.querySelectorAll("select, input, textarea, button, option").forEach(x => x.remove());
+      const name = c.textContent.replace(/\s+/g, " ").trim();
+      let val;
+      if (ctl.tagName === "SELECT") val = ctl.selectedIndex >= 0 && ctl.options[ctl.selectedIndex] ? ctl.options[ctl.selectedIndex].text.trim() : "";
+      else if (ctl.type === "checkbox" || ctl.type === "radio") val = ctl.checked ? "ON" : "OFF";
+      else val = String(ctl.value || "").replace(/\s+/g, " ").trim();
+      if (val.length > 200) val = val.slice(0, 200) + "…";
+      if (!name && !val) return;
+      out.push(name ? name + "：" + val : val);
+    });
+    } finally {
+      panel.className = savedCls;
+      if (savedOpts === undefined) delete body.dataset.opts; else body.dataset.opts = savedOpts;
+    }
+    return out.join(" / ");
+  }
+
   const dlg = document.getElementById("mv-dlg");
-  const nav = document.querySelector("nav.xsite");
-  if (!dlg || !nav || typeof dlg.showModal !== "function") return;
-  const openBtn = document.createElement("button");
-  openBtn.type = "button"; openBtn.className = "mv-open"; openBtn.textContent = "先生の声";
-  openBtn.title = "ご意見・ご要望を送る";
-  const br = nav.querySelector(".xsite-br");
-  if (br) nav.insertBefore(openBtn, br); else nav.appendChild(openBtn);
+  const openBtn = document.getElementById("mv-tab");
+  if (!dlg || !openBtn || typeof dlg.showModal !== "function") { if (openBtn) openBtn.remove(); return; }
 
   const form = document.getElementById("mv-form");
   const send = document.getElementById("mv-send");
@@ -6751,13 +6812,46 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const NOTE = note.textContent;
   const pick = { kind: "", scene: "" };
   let photo = null;   // { type, data(base64) }
+  let conf = "";      // いま見ている プリントの 設定
+  const curBtn = document.getElementById("mv-cur-btn"), curMsg = document.getElementById("mv-cur-msg");
+  const curBox = document.getElementById("mv-cur-box"), curText = document.getElementById("mv-cur-text");
+  const CURMSG = curMsg.textContent;
+  function clearCur() {
+    conf = ""; curBtn.classList.remove("on"); curBtn.setAttribute("aria-pressed", "false");
+    curBtn.textContent = "いま見ているプリントを入れる";
+    curMsg.textContent = CURMSG; curMsg.classList.remove("warn");
+    curBox.classList.add("mv-hide"); curText.textContent = "";
+  }
+  curBtn.addEventListener("click", () => {
+    if (curBtn.classList.contains("on")) {
+      clearCur();
+      document.getElementById("mv-field").value = ""; document.getElementById("mv-no").value = "";
+      return;
+    }
+    if (!shown()) {
+      curMsg.textContent = "いまは メニューの 画面です。プリントを ひらいてから おしてください。";
+      curMsg.classList.add("warn");
+      return;
+    }
+    let c = { field: "", no: "" };
+    try { c = current() || c; } catch (e) {}
+    try { conf = settingsText(); } catch (e) { conf = ""; }
+    document.getElementById("mv-field").value = c.field || "";
+    document.getElementById("mv-no").value = c.no || "";
+    curText.textContent = conf || "（設定を 読みとれませんでした。分野と 番号は 入っています）";
+    curBox.classList.remove("mv-hide");
+    curBtn.classList.add("on"); curBtn.setAttribute("aria-pressed", "true");
+    curBtn.textContent = "✓ 入れました（はずす）";
+    curMsg.textContent = "分野・番号（シード）・設定が 入りました。このまま 送れます。";
+    curMsg.classList.remove("warn");
+  });
 
   if (MV.photoUrl) document.getElementById("mv-photo-q").classList.remove("mv-hide");
 
   function reset() {
     form.reset();
     form.querySelectorAll(".mv-chips button").forEach(b => b.setAttribute("aria-pressed", "false"));
-    pick.kind = pick.scene = ""; photo = null;
+    pick.kind = pick.scene = ""; photo = null; clearCur();
     document.getElementById("mv-thumb").classList.add("mv-hide");
     document.getElementById("mv-del").classList.add("mv-hide");
     send.disabled = true; send.textContent = "送る"; note.textContent = NOTE;
@@ -6766,10 +6860,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   openBtn.addEventListener("click", () => {
     if (!document.getElementById("mv-done").classList.contains("mv-hide")) reset();
-    let c = { field: "", no: "" };
-    try { c = current() || c; } catch (e) {}
-    document.getElementById("mv-field").value = c.field || "";
-    document.getElementById("mv-no").value = c.no || "";
+    curMsg.classList.remove("warn"); if (!conf) curMsg.textContent = CURMSG;
     dlg.showModal();
   });
   document.getElementById("mv-x").addEventListener("click", () => dlg.close());
@@ -6843,6 +6934,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     body.append(MV.e.field, v("mv-field"));
     body.append(MV.e.no, v("mv-no"));
     body.append(MV.e.photo, photoLink);
+    body.append(MV.e.conf, conf);
     try {
       await fetch(MV.form, { method: "POST", mode: "no-cors", body });
       document.getElementById("mv-form-wrap").classList.add("mv-hide");
