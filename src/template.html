@@ -3053,7 +3053,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const PK_KANA = "KleeKana, BIZ UDPGothic, sans-serif";
   const pkHead = (cls, title, no, how, ans) => `<div class="sheet nk ${cls}">` +
     `<div class="sheet-head"><span class="label">${title}${ans ? "(こたえ)" : ""}</span><span class="no">${no}</span><span class="nk-how">${how}</span></div>`;
-  const pkSvg = (svg) => `<svg class="nk-svg pk-svg" viewBox="0 0 186 250" style="width:186mm;height:250mm" aria-hidden="true">${svg}</svg><div class="sheet-foot"></div></div>`;
+  const pkSvg = (svg, seed) => `<svg class="nk-svg pk-svg" viewBox="0 0 186 250" style="width:186mm;height:250mm" aria-hidden="true">${svg}</svg><div class="sheet-foot">${seed ? `<span class="seed">シード ${seed}</span>` : ""}</div></div>`;
   const pkName = () => pkT(40, 5, "月", 4.6) + pkT(58, 5, "日(", 4.6) + pkT(76, 5, ")", 4.6) + pkT(102, 5, "名前(", 4.6) + pkT(184, 5, ")", 4.6);
   const pkRng = (st, no, salt) => makeRng((st.seed + no - 1) * 7919 + salt);
 
@@ -3339,7 +3339,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const ans = !!(opt && opt.answer), form = Object.hasOwn(PS_FORMS, st.psform) ? st.psform : "order";
     const story = Object.hasOwn(PS_STORIES, st.pkopt) ? PS_STORIES[st.pkopt] : PS_STORIES.library;
     const perms = [[2, 0, 1], [1, 2, 0], [1, 0, 2], [0, 2, 1], [2, 1, 0]];
-    const j = ((st.seed || 1) + no - 2) % perms.length;
+    const seed = ((st.seed || 1) + no - 2) % 999999 + 1;
+    const j = (seed - 1) % perms.length;
     const order = form === "order" ? perms[j] : [0, 1, 2];
     const match = perms[(j + 1) % perms.length];
     const W = 71, H = W * 90 / 160, x = 2, first = 34, step = 66, red = PK_RED;
@@ -3369,7 +3370,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
     }
     return pkHead("pk pk-picture-story", PS_TITLE, no, PS_FORMS[form][0], ans) +
-      pkSvg(svg).replace('aria-hidden="true"', `role="img" aria-label="${esc(aria)}"`);
+      pkSvg(svg, seed).replace('aria-hidden="true"', `role="img" aria-label="${esc(aria)}"`);
   }
 
   // しゅるいの 一覧(画面の カード・せってい・お気に入りで つかう)
@@ -4775,7 +4776,17 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const codeRadix = (el) => el.type === "checkbox" ? 2 : el.tagName === "SELECT" ? el.options.length : 0;
   const codeTexts = () => CODE_IDS.map($).filter((el) => el && codeOn(el) && !codeRadix(el) && el.value.trim());
   // 画面の せってい → 数
+  // 既存の番号は8桁を超えると先頭が必ず非ゼロ。お話は先頭00の16桁で区別する。
+  // お話の番号は追加順で固定し、メニューの並び替えや追加で変えない。
+  const storyIds = ["library", "garden", "wash", "teeth", "drink", "laundry", "sweep", "letter", "rice", "toast", "banana", "snow", "sand", "slide"];
+  const storyForms = ["order", "match", "write"];
   function codeBase() {
+    if (state.grade > 0 && state.kind === "pictureStory") {
+      const story = Math.max(0, storyIds.indexOf(state.pkopt));
+      const form = Math.max(0, storyForms.indexOf(state.psform));
+      const settings = story * 100 + form * 10 + state.grade;
+      return { story: true, P: BigInt(settings * 2 + Number($("f-ans").checked)) };
+    }
     const ds = [];
     for (const id of CODE_IDS) {
       const el = $(id);
@@ -4794,7 +4805,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const V = (base.P * 2n + (base.text ? 1n : 0n)) * 1000000n + BigInt(Math.max(1, Math.min(999999, seed)));
     const s = String(V * 100n + V % 97n).padStart(8, "0");
     if (base.text) codeTextSave(s, base.texts);
-    return s;
+    return base.story ? s.padStart(16, "0") : s;
   }
   const codeFmt = (s) => s.match(/.{1,4}/g).join("-");
   function codeTextSave(code, texts) {
@@ -4816,7 +4827,23 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     V /= 1000000n;
     const text = V % 2n === 1n;
     V /= 2n;
+    if (s.length === 16 && s.startsWith("00")) {
+      const settings = Number(V / 2n);
+      const grade = settings % 10;
+      const pkopt = storyIds[Math.floor(settings / 100)];
+      const psform = storyForms[Math.floor(settings / 10) % 10];
+      if (!pkopt || !psform || !BANKS[grade - 1] || text)
+        return "この 番号の お話は 見つかりません。";
+      Object.assign(state, { grade, kind: "pictureStory", pkopt, psform, seed });
+      $("f-ans").checked = V % 2n === 1n;
+      writeControls();
+      return { seed, msg: "" };
+    }
     const save = JSON.parse(JSON.stringify(state));
+    if (state.kind === "pictureStory") {
+      state.kind = "both";
+      writeControls();
+    }
     for (const id of CODE_IDS) {
       const el = $(id);
       if (!codeOn(el)) continue;
@@ -4861,7 +4888,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     $("sheets").innerHTML = html;
     goSheet();
     stampCodes($("sheets"));
-    if (n === 1) $("f-seed").value = isPK(state.kind) && state.grade > 0 ? String(startSeed) : codeFmt(codeOf(codeBase(), startSeed));
+    if (n === 1) $("f-seed").value = isPK(state.kind) && state.kind !== "pictureStory" && state.grade > 0 ? String(startSeed) : codeFmt(codeOf(codeBase(), startSeed));
     applyOrient($("sheets"));
     fixZoom($("sheets"));
     fillSheets($("sheets"));
