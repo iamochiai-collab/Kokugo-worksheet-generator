@@ -1290,7 +1290,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <select id="f-kkq"><option value="10">10級(小1)</option><option value="9">9級(小2)</option><option value="8">8級(小3)</option><option value="7">7級(小4)</option><option value="6">6級(小5)</option><option value="5">5級(小6)</option><option value="4">4級(中学)</option><option value="3">3級(中学)</option></select>
   </label>
   <label class="sheet-only kk-only kn-c">形
-    <select id="f-kkmode"><option value="rw">読み・書き</option><option value="r">読みだけ</option><option value="w">書きだけ</option><option value="mogi">もぎテスト(本番みたいに いろいろ)</option></select>
+    <select id="f-kkmode"><option value="rw">読み・書き</option><option value="r">読みだけ</option><option value="w">書きだけ</option><option value="mogi">もぎテスト(本番みたいに いろいろ)</option><option value="kakusu">画数だけ</option><option value="hitsujun">筆順(何画目)だけ</option><option value="bushu">部首と 部首名だけ</option><option value="okuri">送りがなだけ</option><option value="onkun">音と訓だけ</option><option value="tairui">対義語・類義語だけ</option><option value="kousei">熟語の 組み立てだけ</option><option value="yoji">四字熟語だけ</option></select>
   </label>
   <label class="sheet-only kk-only kn-c">問題の 数
     <select id="f-kkn"><option value="10">10問</option><option value="16">16問</option><option value="20">20問</option><option value="24">24問</option></select>
@@ -1571,62 +1571,68 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="desc">本番みたいに 読み・書き取り・画数・筆順・送りがな・部首・対義語・類義語・熟語の 組み立て・四字熟語(級に よって ちがう)。何まいかで 1組。</span>
       <span class="go">作る ▶</span>
     </button>
+    <button class="kind-card kk-card" data-kind="kanken" data-kkmode="kakusu">
+      <span class="name"><span class="n">9</span>漢検 画数・筆順・部首 など(1つずつ)</span>
+      <span class="chara chara-idea" aria-hidden="true"></span>
+      <span class="desc">画数だけ・筆順(何画目)だけ・部首だけ・送りがな・音と訓・対義語・類義語・熟語の 組み立て・四字熟語 から 1つ えらんで、1まい まるごと。「形」で かえられます。</span>
+      <span class="go">作る ▶</span>
+    </button>
     <button class="kind-card kk-card" data-kind="nikki">
-      <span class="name"><span class="n">9</span>日記を 書こう</span>
+      <span class="name"><span class="n">10</span>日記を 書こう</span>
       <span class="chara chara-book" aria-hidden="true"></span>
       <span class="desc">日づけ・天気・名前の らんと、文を 書く 行。A4 たて・よこ、たて書き・よこ書き、線・ます目を えらべます。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="nikki" data-npic="1">
-      <span class="name"><span class="n">10</span>絵日記を かこう</span>
+      <span class="name"><span class="n">11</span>絵日記を かこう</span>
       <span class="chara chara-idea" aria-hidden="true"></span>
       <span class="desc">上(よこの 紙は 右)に 絵を かく わく、下に 文を 書く 行。A4 たて・よこ どちらも。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="nikki" data-npic="2">
-      <span class="name"><span class="n">11</span>日記メモを 書こう</span>
+      <span class="name"><span class="n">12</span>日記メモを 書こう</span>
       <span class="chara chara-think" aria-hidden="true"></span>
       <span class="desc">いつ・だれ・どこ・何を した・気持ち(絵カードに ○)を メモして から、日記を 書く。2まい 1組。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="nikki" data-npic="2" data-nm2="enikki">
-      <span class="name"><span class="n">12</span>日記メモで 絵日記を かこう</span>
+      <span class="name"><span class="n">13</span>日記メモで 絵日記を かこう</span>
       <span class="chara chara-cheer" aria-hidden="true"></span>
       <span class="desc">日記メモを 書いて から、2まいめに 絵と 文で 絵日記を かく(よこの 紙は 右に 絵の わく)。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="yobi">
-      <span class="name"><span class="n">13</span>べつの よびかたを かんがえよう</span>
+      <span class="name"><span class="n">14</span>べつの よびかたを かんがえよう</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
       <span class="desc">絵を 見て、ひらがなと カタカナの 2つの よびかたを 書く(ほうちょう・ナイフ、かがみ・ミラー など)。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="dakuon">
-      <span class="name"><span class="n">14</span>てんてん・まるを つけよう</span>
+      <span class="name"><span class="n">15</span>てんてん・まるを つけよう</span>
       <span class="chara chara-idea" aria-hidden="true"></span>
       <span class="desc">絵を 見て、゛(てんてん)や ゜(まる)を 書きたす(かは→かば)。★2は かき→かぎ の ように いみが かわる ことば、★3は 2つ つける ことば。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="onsu">
-      <span class="name"><span class="n">15</span>ことばの おとの かず</span>
+      <span class="name"><span class="n">16</span>ことばの おとの かず</span>
       <span class="chara chara-think" aria-hidden="true"></span>
       <span class="desc">絵の 下の ○を、ことばの おとの かずだけ ぬる(すいかは 3つ)。★3は「っ・ゃ・ー」の ある ことば。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="mark">
-      <span class="name"><span class="n">16</span>マーク・ひょうしきを よもう</span>
+      <span class="name"><span class="n">17</span>マーク・ひょうしきを よもう</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
       <span class="desc">とまれ・ひじょうぐち・トイレ・おして ください などの マークと ことばを 線で むすぶ。★3は 漢字(非常口・立入禁止)。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="hagaki">
-      <span class="name"><span class="n">17</span>はがきの あて名を 書こう</span>
+      <span class="name"><span class="n">18</span>はがきの あて名を 書こう</span>
       <span class="chara chara-book" aria-hidden="true"></span>
       <span class="desc">メモを 見て、はがきに 郵便番号・住所・名前・様を たて書きで 書く(住所は つくりもの)。★1は なぞり。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="pictureStory">
-      <span class="name"><span class="n">18</span>お話の 3つの プリント</span>
+      <span class="name"><span class="n">19</span>お話の 3つの プリント</span>
       <span class="chara chara-book" aria-hidden="true"></span>
       <span class="desc">14の お話から えらんで、じゅんばん・線むすび・一文を書く 練習が できます。</span>
       <span class="go">作る ▶</span>
@@ -3078,7 +3084,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const KK_QS = [10, 9, 8, 7, 6, 5, 4, 3];
   const kkQOf = (g) => (g >= 1 && g <= 6 ? 11 - g : 4);
   const kkQ = (st) => (KK_QS.includes(Number(st.kkq)) ? Number(st.kkq) : kkQOf(st.grade));
-  const kkMode = (st) => (["rw", "r", "w", "mogi"].includes(st.kkmode) ? st.kkmode : "rw");
+  // 形:読み書き 3つ・もぎテスト・1つの 問題だけ(画数 など)
+  const KK_ONE = { kakusu: "画数", hitsujun: "筆順(何画目)", bushu: "部首と 部首名", okuri: "送りがな", onkun: "音と訓", tairui: "対義語・類義語", kousei: "熟語の 組み立て", yoji: "四字熟語" };
+  const KK_ONE_PLAN = { kakusu: [["kakusu", 25]], hitsujun: [["hitsujun", 25]], bushu: [["bushu", 5], ["bushu", 5], ["bushu", 5]], okuri: [["okuri", 16]],
+                        onkun: [["onkun", 30]], tairui: [["tairui", 16]], kousei: [["kousei", 25]], yoji: [["yoji", 24]] };
+  const kkMode = (st) => (["rw", "r", "w", "mogi"].includes(st.kkmode) || KK_ONE[st.kkmode] ? st.kkmode : "rw");
+  const kkModeName = (m) => ({ rw: "読み・書き", r: "読み", w: "書き", mogi: "もぎテスト" })[m] || KK_ONE[m];
   // 語の いちばん むずかしい 漢字の 級(数が 小さい ほど むずかしい)。表に ない 漢字が あれば 0
   const kkMin = (w) => { let m = 99; for (const c of w) { if (!KANJI.test(c)) continue; const l = KKLV[c]; if (!l) return 0; m = Math.min(m, l); } return m; };
   const kkBank = (q) => (q >= 5 ? BANKS[10 - q].entries : KKW[q] || []).filter((e) => kkMin(e.w) >= q);
@@ -3131,7 +3142,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (kind === "kaki") return { pre: a, tgt: q <= 7 ? kkKata(sp.ruby) : sp.ruby, post: sp.tail + b, ans: sp.head };
       return { pre: a, tgt: q <= 7 ? kkKata(e.r) : e.r, post: b, ans: e.w };
     };
-    const kanjiOf = (n, key, filt) => deckSeq([...(KKD.lv[q] || "")].filter(filt), n, seed, `kk${key}${q}`).map((x) => x[0]);
+    // 級の 漢字から えらぶ(同じ 組の 中で 同じ 字は 2回 出さない)
+    const usedK = new Set();
+    const kanjiOf = (n, key, filt, keep) => {
+      const out = deckSeq([...(KKD.lv[q] || "")].filter(filt), n, seed, `kk${key}${q}`, n * 3).map((x) => x[0]).filter((c) => !usedK.has(c));
+      if (keep) return out;
+      const got = out.slice(0, n);
+      for (const c of got) usedK.add(c);
+      return got;
+    };
     const near = (list, lvOf, n) => {
       const ok = list.filter((x) => lvOf(x) >= q);
       const close = shuffled(ok.filter((x) => lvOf(x) <= q + 2), rng), far = shuffled(ok.filter((x) => lvOf(x) > q + 2), rng);
@@ -3149,10 +3168,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       hitsukaku: (n) => Object.assign(mk.hitsujun(n), { type: "hitsukaku" }),
       bushu: (n) => {
         const seen = new Set(), items = [];
-        for (const c of kanjiOf(n * 4, "b", (c) => KKD.k[c] && KK_POS.test(KKD.k[c][4]) && KKD.k[c][3] !== c)) {
+        for (const c of kanjiOf(n * 4, "b", (c) => KKD.k[c] && KK_POS.test(KKD.k[c][4]) && KKD.k[c][3] !== c, true)) {
           const [, , , b, nm] = KKD.k[c];
           if (seen.has(nm) || items.length >= n) continue;
-          seen.add(nm); items.push({ c, b, nm });
+          seen.add(nm); usedK.add(c); items.push({ c, b, nm });
         }
         const others = shuffled([...new Set(Object.values(KKD.k).map((x) => x[4]).filter((x) => KK_POS.test(x) && !seen.has(x)))], rng).slice(0, 10 - items.length);
         const opts = shuffled(items.map((x) => x.nm).concat(others), rng);
@@ -3164,7 +3183,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         // ア〜エが かたよらない ように、まず 1つずつ
         const by = {}, items = [];
         for (const e of pool) (by[kkOnKun(e.w, e.r)] = by[kkOnKun(e.w, e.r)] || []).push(e);
-        for (let r = 0; items.length < n && r < 20; r++) for (const t of shuffled(Object.keys(by), rng)) if (by[t][r] && items.length < n) items.push(by[t][r]);
+        for (let r = 0; items.length < n && r < 80; r++) for (const t of shuffled(Object.keys(by), rng)) if (by[t][r] && items.length < n) items.push(by[t][r]);
         for (const e of items) used.add(e.w);
         return { type: "onkun", items: shuffled(items, rng).map((e) => ({ w: e.w, ans: kkOnKun(e.w, e.r) })) };
       },
@@ -3173,7 +3192,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         const list = KKX.kousei.filter((x) => !ex.has(x[0]) && !used.has(x[0]));
         const by = {}, items = [];
         for (const x of near(list, (x) => kkMin(x[0]), 999)) (by[x[1]] = by[x[1]] || []).push(x);
-        for (let r = 0; items.length < n && r < 20; r++) for (const t of shuffled(Object.keys(by), rng)) if (by[t][r] && items.length < n) items.push(by[t][r]);
+        for (let r = 0; items.length < n && r < 80; r++) for (const t of shuffled(Object.keys(by), rng)) if (by[t][r] && items.length < n) items.push(by[t][r]);
         return { type: "kousei", items: shuffled(items, rng).map(([w, a]) => ({ w, ans: a })) };
       },
       yoji: (n) => ({ type: "yoji", items: near(KKX.yoji, (x) => kkMin(x[0]), n).map(([w, r]) => {
@@ -3187,6 +3206,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     };
     let plan;
     if (mode === "mogi") plan = KK_PLAN[q];
+    else if (KK_ONE_PLAN[mode]) plan = KK_ONE_PLAN[mode];
     else {
       const total = Number(st.kkn) || 16;
       const nr = mode === "r" ? total : mode === "w" ? 0 : Math.ceil(total / 2);
@@ -3202,8 +3222,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.cands = shuffled(s.items.flatMap(([, l]) => l.map((x) => x.r)), rng);
       s.label = s.parts.map((p) => p[0]).join("・");
     }
-    const K = { q, mode, geo: kkGeo(q), secs: secs.filter((s) => (s.type === "tairui" ? s.cands.length : s.items.length)) };
-    if (mode !== "mogi") {
+    const K = { q, mode, geo: kkGeo(q), secs: secs.filter((s) => (s.type === "tairui" ? s.cands.length : s.items.length) >= (KK_ONE_PLAN[mode] ? 4 : 1)) };
+    if (["rw", "r", "w"].includes(mode)) {
       // 読み・書きだけの ときは 1まいに 入る ように 行の 高さを ちぢめる
       const hds = K.secs.reduce((a, s) => a + kkSecH(s, K, [], true), 0), tot = K.secs.reduce((a, s) => a + s.items.length, 0);
       // 入らない ときは 少しだけ ちぢめる(それでも 入らなければ 2まいめへ)
@@ -3453,7 +3473,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function kkSheetsHtml(st, no, opt) {
     const ans = !!(opt && opt.answer);
     const K = kkBuild(st, no), pages = kkPages(K), done = {};
-    const title = K.mode === "mogi" ? `漢検 ${K.q}級 もぎテスト` : `漢検 ${K.q}級 ${K.mode === "r" ? "読み" : K.mode === "w" ? "書き" : "読み・書き"}`;
+    const title = `漢検 ${K.q}級 ${kkModeName(K.mode)}`;
+    if (!pages.length) return [pkHead("kk", title, no, "", ans) + pkSvg(pkName() + pkT(93, 40, `${K.q}級には この 問題が まだ ありません。ほかの 級を えらんで ください。`, 4.6), 0)];
     const H = K.q >= 9;
     const how = K.mode === "mogi" ? (H ? "◎もんだいを よく よんで こたえましょう。" : "◎問題を よく 読んで 答えましょう。") : (H ? "◎ていねいに かきましょう。" : "◎ていねいに 書きましょう。");
     return pages.map((p, pi) => {
@@ -4991,7 +5012,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-kkq").value = String(kkQ(state));
       $("f-kkmode").value = kkMode(state);
       $("f-kkn").value = String(state.kkn || 16);
-      $("f-kkn").closest("label").hidden = kkMode(state) === "mogi";
+      $("f-kkn").closest("label").hidden = !["rw", "r", "w"].includes(kkMode(state));
       $("f-ans").closest("label").hidden = false;
       for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                         "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
@@ -5750,6 +5771,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     for (let g = 1; g <= BANKS.length; g++) {
       if (d.id === "kanji") out.push({ g, sel: '.kk-card[data-kind="both"]', name: "漢字の 読み書き", desc: `${gl(g)}で 習う 漢字の 読みと 書き。`, ds: { kind: "both" } });
       if (d.id === "kanji" && g <= 7) out.push({ g, sel: '.kk-card[data-kind="kanken"][data-kkmode="rw"]', name: "漢検 読み・書き", desc: `漢検 ${kkQOf(g)}級(${gl(g)}の 漢字)の 読みと 書き。`, ds: { kind: "kanken", kkmode: "rw" } });
+      if (d.id === "kanji" && g <= 7) for (const m of ["kakusu", "hitsujun", "bushu"]) out.push({ g, sel: '.kk-card[data-kind="kanken"][data-kkmode="kakusu"]', name: `漢検 ${KK_ONE[m]}だけ`, desc: `漢検 ${kkQOf(g)}級の 漢字で ${KK_ONE[m]}の 問題。`, ds: { kind: "kanken", kkmode: m }, opts: { kkmode: m } });
       if (d.id === "kanji" && g <= 7) out.push({ g, sel: '.kk-card[data-kind="kanken"][data-kkmode="mogi"]', name: "漢検 もぎテスト", desc: `漢検 ${kkQOf(g)}級の もぎテスト。`, ds: { kind: "kanken", kkmode: "mogi" } });
       if (d.id === "kanji" && hasRenshu(g)) out.push({ g, sel: '.kk-card[data-kind="renshu"]', name: "漢字練習帳(1字ずつ)", desc: `${gl(g)}の 漢字を 1字ずつ。書き順・音訓・画数。`, ds: { kind: "renshu" } });
       if (d.id === "read" && g === 1) out.push({ g, sel: '.kk-card[data-kind="pictureStory"]', name: PS_TITLE, desc: PS_DESC, ds: { kind: "pictureStory" } });
@@ -5895,6 +5917,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
                    p: { grade: g, kind: c.kind, counts: c.story ? [0, 0] : null } });
       }
       out.push({ stage: false, g, gname: b.label, name: `漢検 ${kkQOf(g)}級 読み・書き`, desc: "漢検の 級を えらんで、その 級の 漢字の 読み・書き(10級〜3級)。", kw: "漢検 漢字検定 級 読み 書き 10級 9級 8級 7級 6級 5級 4級 3級", p: { grade: g, kind: "kanken", kkmode: "rw" } });
+      for (const [m, nm] of Object.entries(KK_ONE))
+        out.push({ stage: false, g, gname: b.label, name: `漢検 ${kkQOf(g)}級 ${nm}だけ`, desc: `漢検の 級の 漢字で ${nm}の 問題を 1まい まるごと。`, kw: `漢検 漢字検定 ${nm} 画数 総画数 筆順 書き順 何画目 部首 部首名 送りがな 音読み 訓読み 対義語 類義語 熟語 四字熟語`, p: { grade: g, kind: "kanken", kkmode: m } });
       out.push({ stage: false, g, gname: b.label, name: `漢検 ${kkQOf(g)}級 もぎテスト`, desc: "本番みたいな 漢検の もぎテスト(読み・書き取り・画数・筆順・送りがな・部首・対義語・四字熟語 など)。", kw: "漢検 漢字検定 もぎテスト 模擬 過去問 筆順 画数 部首 送りがな 対義語 類義語 熟語の構成 四字熟語 音読み 訓読み", p: { grade: g, kind: "kanken", kkmode: "mogi" } });
       for (const t of kimariTopics(g))
         out.push({ stage: false, g, gname: b.label, name: t.name, desc: t.desc,
@@ -6001,6 +6025,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/16", t: "漢検:画数だけ・筆順だけ・部首だけ・送りがな・音と訓・対義語・類義語・熟語の 組み立て・四字熟語だけの プリント(10級〜3級)", tag: "すべて", g: 4, sel: '.kk-card[data-kind="kanken"][data-kkmode="kakusu"]' },
     { d: "26/12/16", t: "漢検 もぎテスト:本番みたいに 読み・書き取り・画数・筆順・送りがな・部首・対義語・類義語・熟語の 組み立て・四字熟語(級に よって ちがう)。こたえの ページつき", tag: "すべて", g: 6, sel: '.kk-card[data-kind="kanken"][data-kkmode="mogi"]' },
     { d: "26/12/16", t: "漢検 読み・書き:10級〜3級から 級を えらんで、その 級の 漢字の 読み・書き(4級・3級は 中学の 漢字)", tag: "すべて", g: 3, sel: '.kk-card[data-kind="kanken"][data-kkmode="rw"]' },
     { d: "26/12/13", t: "お話の 3つの プリントに「手がみを 出そう」「ゆきだるまを つくろう」など 12話を 追加しました。ぜんぶで 14話です。", g: 1, sel: '.kk-card[data-kind="pictureStory"]' },
@@ -6250,7 +6275,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     if (st.kind === "long") return !st.nRead && !st.nWrite ? "文章読解" : "漢字 ＋ 長文読解";
     if (st.kind === "yobi") return "べつの よびかた";
-    if (st.kind === "kanken") return `漢検 ${kkQ(st)}級 ` + { rw: "読み・書き", r: "読み", w: "書き", mogi: "もぎテスト" }[kkMode(st)];
+    if (st.kind === "kanken") return `漢検 ${kkQ(st)}級 ` + kkModeName(kkMode(st));
     if (st.kind === "pictureStory") return (PS_STORIES[st.pkopt] || PS_STORIES.library).title + "・" + (PS_FORMS[st.psform] || PS_FORMS.order)[0];
     if (isPK(st.kind)) return PK[st.kind].short;
     if (st.kind === "nikki") return (st.npic === 2 ? (memo2(st) === "enikki" ? "日記メモ(絵日記)" : "日記メモ") : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
