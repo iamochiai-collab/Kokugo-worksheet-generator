@@ -3188,7 +3188,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     let plan;
     if (mode === "mogi") plan = KK_PLAN[q];
     else {
-      const total = Number(st.kkn) || 20;
+      const total = Number(st.kkn) || 16;
       const nr = mode === "r" ? total : mode === "w" ? 0 : Math.ceil(total / 2);
       plan = [["yomi", nr], ["kaki", total - nr]].filter((x) => x[1] > 0);
     }
@@ -3206,20 +3206,22 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (mode !== "mogi") {
       // 読み・書きだけの ときは 1まいに 入る ように 行の 高さを ちぢめる
       const hds = K.secs.reduce((a, s) => a + kkSecH(s, K, [], true), 0), tot = K.secs.reduce((a, s) => a + s.items.length, 0);
-      const R = Math.min(K.geo.R, (250 - 12 - 5 * (K.secs.length - 1) - hds) / Math.max(1, tot));
-      K.geo = { fs: Math.min(K.geo.fs, R * 0.52), R };
+      // 入らない ときは 少しだけ ちぢめる(それでも 入らなければ 2まいめへ)
+      const need = K.secs.reduce((a, s) => a + s.items.length * kkRow(s, K), 0);
+      const f = Math.max(0.85, Math.min(1, (250 - 12 - 5 * (K.secs.length - 1) - hds) / Math.max(1, need)));
+      K.geo = { fs: K.geo.fs, R: K.geo.R * f, KR: K.geo.KR * f };
     }
     return K;
   }
   const KK_PLAN = {
     10: [["yomi", 10], ["kaki", 10], ["kakusu", 5], ["hitsujun", 5]],
-    9: [["yomi", 12], ["kaki", 12], ["kakusu", 5], ["hitsujun", 5]],
-    8: [["yomi", 12], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 12]],
-    7: [["yomi", 12], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 12]],
-    6: [["yomi", 12], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["tairui", 8], ["kaki", 12]],
-    5: [["yomi", 12], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["yoji", 5], ["tairui", 8], ["kousei", 5], ["kaki", 12]],
-    4: [["yomi", 15], ["bushu", 5], ["kousei", 5], ["yoji", 5], ["tairui", 10], ["okuri", 5], ["kaki", 15]],
-    3: [["yomi", 15], ["bushu", 5], ["kousei", 5], ["yoji", 5], ["tairui", 10], ["okuri", 5], ["kaki", 15]]
+    9: [["yomi", 10], ["kaki", 10], ["kakusu", 5], ["hitsujun", 5]],
+    8: [["yomi", 10], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 10]],
+    7: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 10]],
+    6: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["tairui", 8], ["kaki", 10]],
+    5: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["yoji", 4], ["tairui", 8], ["kousei", 5], ["kaki", 10]],
+    4: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["kaki", 12]],
+    3: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["kaki", 12]]
   };
   // 大問の 書き出し(10・9級は ひらがな 多め)
   function kkTitle(s, q) {
@@ -3255,20 +3257,21 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return out;
   }
   const KK_TFS = 3.9, KK_TLH = 5.4;
-  const kkGeo = (q) => (q >= 9 ? { fs: 5, R: 11 } : q >= 7 ? { fs: 4.6, R: 10 } : { fs: 4.4, R: 9.4 });
+  const kkGeo = (q) => (q >= 9 ? { fs: 5, R: 13, KR: 16 } : q >= 7 ? { fs: 4.6, R: 12.5, KR: 15.5 } : { fs: 4.4, R: 12, KR: 15 });
   // 書き取りは ますを 大きめに(もぎテスト)
-  const kkRow = (s, K) => K.geo.R + (s.type === "kaki" && K.mode === "mogi" ? 1.8 : 0);
+  const kkRow = (s, K) => (s.type === "kaki" ? K.geo.KR : K.geo.R);
   // 大問の 高さ(items は 出す ぶん)
   function kkSecH(s, K, items, titled) {
     const q = K.q, G = K.geo, hd = titled ? kkWrap(kkTitle(s, q), 45).length * KK_TLH + 2.5 : 3, rows = (k) => Math.ceil(items.length / k);
     switch (s.type) {
       case "yomi": case "kaki": case "okuri": return hd + items.length * kkRow(s, K);
-      case "kakusu": case "hitsujun": case "hitsukaku": return hd + rows(5) * 35;
-      case "bushu": return hd + rows(5) * 34 + 14;
-      case "onkun": return hd + 9 + rows(5) * 21;
-      case "kousei": return hd + 28 + rows(5) * 21;
-      case "yoji": return hd + rows(4) * 19;
-      case "tairui": return hd + Math.ceil(s.cands.length / 7) * 6.5 + 5 + (s.items.length > 1 ? 6 + Math.max(...s.items.map(([, l]) => l.length)) * 12 : Math.ceil(s.items[0][1].length / 2) * 12);
+      case "kakusu": case "hitsujun": return hd + rows(5) * 40;
+      case "hitsukaku": return hd + rows(5) * 52;
+      case "bushu": return hd + rows(5) * 41 + 14;
+      case "onkun": return hd + 9 + rows(5) * 25;
+      case "kousei": return hd + 28 + rows(5) * 25;
+      case "yoji": return hd + rows(4) * 21;
+      case "tairui": return hd + Math.ceil(s.cands.length / 7) * 6.5 + 5 + (s.items.length > 1 ? 6 + Math.max(...s.items.map(([, l]) => l.length)) * 16 : Math.ceil(s.items[0][1].length / 2) * 16);
     }
     return hd;
   }
@@ -3289,7 +3292,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (y + kkSecH(e.s, K, e.rest, e.first) <= H) { put(e, e.rest); q.shift(); continue; }
       if (isLine(e.s)) {
         const fit = Math.floor((H - y - kkSecH(e.s, K, [], e.first)) / kkRow(e.s, K));
-        if (fit >= 3) { put(e, e.rest.slice(0, fit)); e.rest = e.rest.slice(fit); }
+        // 半分 いじょう 入る ときだけ わける(少しだけ 前の ページに のこさない)
+        if (fit >= Math.max(3, Math.ceil(e.rest.length / 2))) { put(e, e.rest.slice(0, fit)); e.rest = e.rest.slice(fit); }
       } else {
         const j = q.findIndex((x, i) => i > 0 && x.first && !isLine(x.s) && y + kkSecH(x.s, K, x.rest, true) <= H);
         if (j > 0) { put(q[j], q[j].rest); q.splice(j, 1); continue; }
@@ -3342,14 +3346,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
             if (on) u1 = x;
           });
           svg += `<line x1="${f2(u0)}" y1="${f2(cy + fs * 0.66)}" x2="${f2(u1)}" y2="${f2(cy + fs * 0.66)}" stroke="#000" stroke-width="0.4"/>`;
-          const bh = R - 2;
+          const bh = R - 2.5;
           if (s.type === "kaki") {
-            const sq = Math.min(R - 1.6, 12), n = [...it.ans].length, x0 = 186 - n * sq;
+            const sq = Math.min(R - 2, 14), n = [...it.ans].length, x0 = 186 - n * sq;
             svg += `<rect x="${f2(x0)}" y="${f2(cy - sq / 2)}" width="${f2(n * sq)}" height="${f2(sq)}" fill="none" stroke="#333" stroke-width="0.5"/>`;
             for (let j = 1; j < n; j++) svg += `<line x1="${f2(x0 + j * sq)}" y1="${f2(cy - sq / 2)}" x2="${f2(x0 + j * sq)}" y2="${f2(cy + sq / 2)}" stroke="#888" stroke-width="0.35" stroke-dasharray="0.8 0.8"/>`;
             if (ans) [...it.ans].forEach((c, j) => { svg += T(x0 + (j + 0.5) * sq, cy, c, sq * 0.72, { fill: AF }); });
           } else {
-            const bw = s.type === "okuri" ? 50 : 58;
+            const bw = 60;
             svg += `<rect x="${f2(186 - bw)}" y="${f2(cy - bh / 2)}" width="${bw}" height="${f2(bh)}" rx="1.2" fill="none" stroke="#333" stroke-width="0.5"/>`;
             if (ans) svg += T(186 - bw / 2, cy, it.ans, G.fs, { fill: AF, b: true });
           }
@@ -3358,36 +3362,36 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       case "hitsukaku": {
         items.forEach((it, k) => {
-          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 35;
+          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 52;
           svg += T(cx - cellW / 2 + 3, top + 2.5, num(k), 3.4, { fill: "#333" });
           svg += `<rect x="${f2(cx - 12)}" y="${f2(top)}" width="24" height="24" fill="none" stroke="#bbb" stroke-width="0.3"/>` + glyph(it.c, cx - 11, top + 1, 22, it.k);
-          svg += pkR(cx - 17.5, top + 25.5, 9, 8.5, { sw: 0.5 }) + T(cx - 8, top + 29.75, "画目", 3.2, { anchor: "start" });
-          svg += pkR(cx + 1.5, top + 25.5, 9, 8.5, { sw: 0.5 }) + T(cx + 11, top + 29.75, "画", 3.2, { anchor: "start" });
-          if (ans) svg += T(cx - 13, top + 29.75, String(it.ans), 4.6, { fill: AF, b: true }) + T(cx + 6, top + 29.75, String(KST[it.c].length), 4.6, { fill: AF, b: true });
+          svg += pkR(cx - 13, top + 26, 14, 11, { sw: 0.5 }) + T(cx + 2.5, top + 31.5, "画目", 3.6, { anchor: "start" });
+          svg += pkR(cx - 13, top + 39, 14, 11, { sw: 0.5 }) + T(cx + 2.5, top + 44.5, "画(総画数)", 3.2, { anchor: "start" });
+          if (ans) svg += T(cx - 6, top + 31.5, String(it.ans), 6, { fill: AF, b: true }) + T(cx - 6, top + 44.5, String(KST[it.c].length), 6, { fill: AF, b: true });
         });
         break;
       }
       case "kakusu": case "hitsujun": {
         items.forEach((it, k) => {
-          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 35;
+          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 40;
           svg += T(cx - cellW / 2 + 3, top + 2.5, num(k), 3.4, { fill: "#333" });
           svg += `<rect x="${f2(cx - 12)}" y="${f2(top)}" width="24" height="24" fill="none" stroke="#bbb" stroke-width="0.3"/>` + glyph(it.c, cx - 11, top + 1, 22, s.type === "hitsujun" ? it.k : 0);
           const unit = s.type === "kakusu" ? (q >= 9 ? "かく" : "画") : (q >= 9 ? "かくめ" : "画目");
-          svg += `<rect x="${f2(cx - 11)}" y="${f2(top + 25.5)}" width="13" height="8.5" fill="none" stroke="#333" stroke-width="0.5"/>` + T(cx + 3, top + 29.75, unit, 3.6, { anchor: "start" });
-          if (ans) svg += T(cx - 4.5, top + 29.75, String(it.ans), 4.8, { fill: AF, b: true });
+          svg += pkR(cx - 13, top + 26, 15, 12, { sw: 0.5 }) + T(cx + 3.5, top + 32, unit, 3.8, { anchor: "start" });
+          if (ans) svg += T(cx - 5.5, top + 32, String(it.ans), 6.5, { fill: AF, b: true });
         });
         break;
       }
       case "bushu": {
         items.forEach((it, k) => {
-          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 34;
+          const cx = (k % 5 + 0.5) * cellW, top = yy + Math.floor(k / 5) * 41;
           svg += T(cx - cellW / 2 + 3, top + 2.5, num(k), 3.4, { fill: "#333" });
           svg += glyph(it.c, cx - 9, top, 18, 0);
-          svg += T(cx - 6.5, top + 21, "部首", 2.8) + T(cx + 6.5, top + 21, "部首名", 2.8);
-          svg += pkR(cx - 11.5, top + 23, 10, 10, { sw: 0.5 }) + pkR(cx + 1.5, top + 23, 10, 10, { sw: 0.5 });
-          if (ans) svg += T(cx - 6.5, top + 28, it.b, 6.5, { fill: AF }) + T(cx + 6.5, top + 28, it.ans, 5, { fill: AF, b: true });
+          svg += T(cx - 8, top + 21, "部首", 3) + T(cx + 8, top + 21, "部首名", 3);
+          svg += pkR(cx - 15.5, top + 23, 15, 15, { sw: 0.5 }) + pkR(cx + 0.5, top + 23, 15, 15, { sw: 0.5 });
+          if (ans) svg += T(cx - 8, top + 30.5, it.b, 10, { fill: AF }) + T(cx + 8, top + 30.5, it.ans, 7, { fill: AF, b: true });
         });
-        const oy = yy + Math.ceil(items.length / 5) * 34 + 1;
+        const oy = yy + Math.ceil(items.length / 5) * 41 + 1;
         svg += pkR(0, oy, 186, 12.5, { rx: 1.5, sw: 0.4 });
         s.opts.forEach((o, i) => { svg += T(4 + (i % 5) * 37, oy + 3.4 + Math.floor(i / 5) * 5.8, `${KK_IRO[i]} ${o}`, 3.6, { anchor: "start" }); });
         break;
@@ -3403,17 +3407,17 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           cy0 += 28;
         }
         items.forEach((it, k) => {
-          const cx = (k % 5 + 0.5) * cellW, top = cy0 + Math.floor(k / 5) * 21;
+          const cx = (k % 5 + 0.5) * cellW, top = cy0 + Math.floor(k / 5) * 25;
           svg += T(cx - cellW / 2 + 3, top + 3, num(k), 3.4, { fill: "#333" }) + T(cx, top + 4.5, it.w, 6.5);
-          svg += pkR(cx - 5, top + 9.5, 10, 10, { sw: 0.5 });
-          if (ans) svg += T(cx, top + 14.5, it.ans, 5.2, { fill: AF, b: true });
+          svg += pkR(cx - 7, top + 9.5, 14, 14, { sw: 0.5 });
+          if (ans) svg += T(cx, top + 16.5, it.ans, 7, { fill: AF, b: true });
         });
         break;
       }
       case "yoji": {
         const W4 = 186 / 4;
         items.forEach((it, k) => {
-          const cx = (k % 4 + 0.5) * W4 + 2, top = yy + Math.floor(k / 4) * 19, sq = 9, x0 = cx - sq * 2;
+          const cx = (k % 4 + 0.5) * W4 + 2, top = yy + Math.floor(k / 4) * 21, sq = 10.5, x0 = cx - sq * 2;
           svg += T(x0 - 4, top + 4.5 + sq / 2, num(k), 3.4, { fill: "#333" });
           [...it.w].forEach((c, j) => {
             const x = x0 + j * sq, bl = j === it.blank;
@@ -3434,10 +3438,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           let top = cy0;
           if (two) { svg += T(col * 93 + 2, top + 2, lab, 3.6, { anchor: "start", b: true }); top += 6; }
           list.forEach((it, k) => {
-            const c = two ? col : k % 2, r = two ? k : Math.floor(k / 2), x = c * 93, cy = top + r * 12 + 5;
+            const c = two ? col : k % 2, r = two ? k : Math.floor(k / 2), x = c * 93, cy = top + r * 16 + 7;
             svg += T(x + 3, cy, String(start + (n++) + 1), 3.4, { fill: "#333" }) + T(x + 9, cy, it.w, 5.6, { anchor: "start" }) +
-              T(x + 34, cy, lab === "対義語" ? "⇔" : "＝", 6) + pkR(x + 40, cy - 4.8, 40, 9.6, { rx: 1.2, sw: 0.5 });
-            if (ans) svg += T(x + 60, cy, it.ans, 5.4, { fill: AF, b: true });
+              T(x + 34, cy, lab === "対義語" ? "⇔" : "＝", 6) + pkR(x + 40, cy - 6.5, 48, 13, { rx: 1.2, sw: 0.5 });
+            if (ans) svg += T(x + 64, cy, it.ans, 6, { fill: AF, b: true });
           });
         });
         break;
@@ -4644,7 +4648,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const $ = (id) => document.getElementById(id);
   const state = { grade: 3, gRead: 3, gWrite: 3, gStory: 3, furi: "none", genre: "all", vmode: "write",
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
-                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5, kkq: 0, kkmode: "rw", kkn: 20, pkopt: "auto", psform: "order",
+                  npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5, kkq: 0, kkmode: "rw", kkn: 16, pkopt: "auto", psform: "order",
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
                   ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
@@ -4750,7 +4754,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.kind = "kanken";
       state.kkq = KK_QS.includes(Number($("f-kkq").value)) ? Number($("f-kkq").value) : kkQOf(state.grade);
       state.kkmode = kkMode({ kkmode: $("f-kkmode").value });
-      state.kkn = Number($("f-kkn").value) || 20;
+      state.kkn = Number($("f-kkn").value) || 16;
       setMsg("");
       return;
     }
@@ -4986,7 +4990,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-kind").value = "kanken";
       $("f-kkq").value = String(kkQ(state));
       $("f-kkmode").value = kkMode(state);
-      $("f-kkn").value = String(state.kkn || 20);
+      $("f-kkn").value = String(state.kkn || 16);
       $("f-kkn").closest("label").hidden = kkMode(state) === "mogi";
       $("f-ans").closest("label").hidden = false;
       for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
@@ -6148,7 +6152,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         return kimariSheetHtml(buildKimariSheet(st), {});
       }
       if (b.dataset.kind === "yobi") { st.kind = "yobi"; return yobiSheetHtml(st, 1, {}); }
-      if (b.dataset.kind === "kanken") { st.kind = "kanken"; st.kkmode = b.dataset.kkmode || "rw"; st.kkq = kkQOf(G); st.kkn = 20; return kkSheetsHtml(st, 1, {})[0]; }
+      if (b.dataset.kind === "kanken") { st.kind = "kanken"; st.kkmode = b.dataset.kkmode || "rw"; st.kkq = kkQOf(G); st.kkn = 16; return kkSheetsHtml(st, 1, {})[0]; }
       if (isPK(b.dataset.kind)) { st.kind = b.dataset.kind; st.pkopt = "auto"; return PK[st.kind].html(st, 1, {}); }
       if (b.dataset.kind === "nikki") {
         st.kind = "nikki"; st.npic = +(b.dataset.npic || 0); st.npaper = "p";
