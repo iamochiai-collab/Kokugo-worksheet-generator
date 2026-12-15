@@ -1290,7 +1290,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <select id="f-kkq"><option value="10">10級(小1)</option><option value="9">9級(小2)</option><option value="8">8級(小3)</option><option value="7">7級(小4)</option><option value="6">6級(小5)</option><option value="5">5級(小6)</option><option value="4">4級(中学)</option><option value="3">3級(中学)</option></select>
   </label>
   <label class="sheet-only kk-only kn-c">形
-    <select id="f-kkmode"><option value="rw">読み・書き</option><option value="r">読みだけ</option><option value="w">書きだけ</option><option value="mogi">もぎテスト(本番みたいに いろいろ)</option><option value="kakusu">画数だけ</option><option value="hitsujun">筆順(何画目)だけ</option><option value="bushu">部首と 部首名だけ</option><option value="okuri">送りがなだけ</option><option value="onkun">音と訓だけ</option><option value="tairui">対義語・類義語だけ</option><option value="kousei">熟語の 組み立てだけ</option><option value="yoji">四字熟語だけ</option></select>
+    <select id="f-kkmode"><option value="rw">読み・書き</option><option value="r">読みだけ</option><option value="w">書きだけ</option><option value="mogi">もぎテスト(本番みたいに いろいろ)</option><option value="kakusu">画数だけ</option><option value="hitsujun">筆順(何画目)だけ</option><option value="bushu">部首と 部首名だけ</option><option value="okuri">送りがなだけ</option><option value="onkun">音と訓だけ</option><option value="tairui">対義語・類義語だけ</option><option value="kousei">熟語の 組み立てだけ</option><option value="yoji">四字熟語だけ</option><option value="doon">同じ 読みの 漢字だけ</option></select>
   </label>
   <label class="sheet-only kk-only kn-c">問題の 数
     <select id="f-kkn"><option value="10">10問</option><option value="16">16問</option><option value="20">20問</option><option value="24">24問</option></select>
@@ -3085,9 +3085,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const kkQOf = (g) => (g >= 1 && g <= 6 ? 11 - g : 4);
   const kkQ = (st) => (KK_QS.includes(Number(st.kkq)) ? Number(st.kkq) : kkQOf(st.grade));
   // 形:読み書き 3つ・もぎテスト・1つの 問題だけ(画数 など)
-  const KK_ONE = { kakusu: "画数", hitsujun: "筆順(何画目)", bushu: "部首と 部首名", okuri: "送りがな", onkun: "音と訓", tairui: "対義語・類義語", kousei: "熟語の 組み立て", yoji: "四字熟語" };
+  const KK_ONE = { kakusu: "画数", hitsujun: "筆順(何画目)", bushu: "部首と 部首名", okuri: "送りがな", onkun: "音と訓", tairui: "対義語・類義語", kousei: "熟語の 組み立て", yoji: "四字熟語", doon: "同じ 読みの 漢字" };
   const KK_ONE_PLAN = { kakusu: [["kakusu", 25]], hitsujun: [["hitsujun", 25]], bushu: [["bushu", 5], ["bushu", 5], ["bushu", 5]], okuri: [["okuri", 16]],
-                        onkun: [["onkun", 30]], tairui: [["tairui", 16]], kousei: [["kousei", 25]], yoji: [["yoji", 24]] };
+                        onkun: [["onkun", 30]], tairui: [["tairui", 16]], kousei: [["kousei", 25]], yoji: [["yoji", 24]], doon: [["doon", 14]] };
   const kkMode = (st) => (["rw", "r", "w", "mogi"].includes(st.kkmode) || KK_ONE[st.kkmode] ? st.kkmode : "rw");
   const kkModeName = (m) => ({ rw: "読み・書き", r: "読み", w: "書き", mogi: "もぎテスト" })[m] || KK_ONE[m];
   // 語の いちばん むずかしい 漢字の 級(数が 小さい ほど むずかしい)。表に ない 漢字が あれば 0
@@ -3104,7 +3104,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const kkStrokeOK = (c) => KST[c] && KKD.k[c] && KST[c].length === KKD.k[c][0];
   // 熟語の 読みが 音と音・音と訓 … の どれか(1つに きまる ときだけ)
   const KK_DAK = { か: "が", き: "ぎ", く: "ぐ", け: "げ", こ: "ご", さ: "ざ", し: "じ", す: "ず", せ: "ぜ", そ: "ぞ", た: "だ", ち: "ぢ", つ: "づ", て: "で", と: "ど", は: "ばぱ", ひ: "びぴ", ふ: "ぶぷ", へ: "べぺ", ほ: "ぼぽ" };
-  function kkOnKun(w, r) {
+  // split が true なら 2字の 読みの 分け方 [上の 字の 読み, 下の 字の 読み](1つに きまる ときだけ)
+  function kkOnKun(w, r, split) {
     if (w.length !== 2 || !kkAllK(w)) return null;
     const forms = (c, pos) => {
       const k = KKD.k[c];
@@ -3118,11 +3119,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       return out;
     };
-    const A = forms(w[0], 0), B = forms(w[1], 1), got = new Set();
+    const A = forms(w[0], 0), B = forms(w[1], 1), got = new Set(), cut = new Set();
     for (let i = 1; i < r.length; i++) {
       const a = r.slice(0, i), b = r.slice(i);
-      for (const [ta, xa] of A) if (xa === a) for (const [tb, xb] of B) if (xb === b) got.add(ta + tb);
+      for (const [ta, xa] of A) if (xa === a) for (const [tb, xb] of B) if (xb === b) { got.add(ta + tb); cut.add(i); }
     }
+    if (split) return cut.size === 1 ? [r.slice(0, [...cut][0]), r.slice([...cut][0])] : null;
     if (got.size !== 1) return null;
     return { onon: "ア", onkun: "イ", kunkun: "ウ", kunon: "エ" }[[...got][0]];
   }
@@ -3166,6 +3168,43 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         return { c, k: Math.min(k, L - 1), ans: Math.min(k, L - 1) };
       }) }),
       hitsukaku: (n) => Object.assign(mk.hitsujun(n), { type: "hitsukaku" }),
+      // 同じ 読みの 漢字(同音異字・同訓異字)。同じ カタカナの 問題を 2〜3問ずつ ならべる
+      doon: (n) => {
+        const kana = (x) => (q <= 7 ? kkKata(x) : x), groups = {};
+        const add = (key, c, it, e) => { (groups[key] = groups[key] || []).push(Object.assign(it, { ans: c, e })); };
+        for (let l = 10; l >= q; l--) for (const e of kkBank(l)) {
+          if (used.has(e.w)) continue;
+          const [s0, s1] = e.s.split("{}");
+          if (kkAllK(e.w) && e.w.length === 2) {
+            const sp = kkOnKun(e.w, e.r, true);
+            if (!sp) continue;
+            add("o" + sp[0], e.w[0], { pre: s0, tgt: kana(sp[0]), post: e.w[1] + s1 }, e);
+            add("o" + sp[1], e.w[1], { pre: s0 + e.w[0], tgt: kana(sp[1]), post: s1 }, e);
+          } else if (/^[^ぁ-ん][ぁ-ん]+$/.test(e.w) && KANJI.test(e.w[0])) {
+            const sp = splitWord(e.w, e.r);
+            add("k" + e.r, e.w[0], { pre: s0, tgt: kana(sp.ruby), post: sp.tail + s1 }, e);
+          }
+        }
+        // ちがう 漢字が 2つ いじょう ある 読みだけ。その 級の 漢字が 入って いる ものを さきに
+        const cand = [];
+        for (const list of Object.values(groups)) {
+          const by = {};
+          for (const it of shuffled(list, rng)) if (!by[it.ans]) by[it.ans] = it;
+          const its = Object.values(by);
+          if (its.length < 2) continue;
+          const lvq = its.some((it) => KKLV[it.ans] === q);
+          cand.push([lvq ? 0 : 1, rng(), shuffled(its, rng).slice(0, 3)]);
+        }
+        cand.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const items = [];
+        for (const [, , its] of cand) {
+          if (items.length >= n) break;
+          const take = its.filter((it) => !used.has(it.e.w)).slice(0, Math.min(3, n - items.length));
+          if (take.length < 2) continue;
+          take.forEach((it, i) => { used.add(it.e.w); items.push(Object.assign({}, it, { gs: i === 0, e: undefined })); });
+        }
+        return { type: "doon", items };
+      },
       bushu: (n) => {
         const seen = new Set(), items = [];
         for (const c of kanjiOf(n * 4, "b", (c) => KKD.k[c] && KK_POS.test(KKD.k[c][4]) && KKD.k[c][3] !== c, true)) {
@@ -3237,18 +3276,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     10: [["yomi", 10], ["kaki", 10], ["kakusu", 5], ["hitsujun", 5]],
     9: [["yomi", 10], ["kaki", 10], ["kakusu", 5], ["hitsujun", 5]],
     8: [["yomi", 10], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 10]],
-    7: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["kaki", 10]],
-    6: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["tairui", 8], ["kaki", 10]],
-    5: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["yoji", 4], ["tairui", 8], ["kousei", 5], ["kaki", 10]],
-    4: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["kaki", 12]],
-    3: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["kaki", 12]]
+    7: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["tai", 6], ["doon", 6], ["kaki", 10]],
+    6: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["tairui", 8], ["doon", 6], ["kaki", 10]],
+    5: [["yomi", 10], ["bushu", 5], ["hitsukaku", 5], ["okuri", 5], ["onkun", 5], ["yoji", 4], ["tairui", 8], ["kousei", 5], ["doon", 6], ["kaki", 10]],
+    4: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["doon", 6], ["kaki", 12]],
+    3: [["yomi", 12], ["bushu", 5], ["kousei", 5], ["yoji", 4], ["tairui", 8], ["okuri", 5], ["doon", 6], ["kaki", 12]]
   };
   // 大問の 書き出し(10・9級は ひらがな 多め)
   function kkTitle(s, q) {
-    const H = q >= 9, sub = s.type === "kaki" || s.type === "okuri" ? (q <= 7 ? "カタカナ" : "ひらがな") : "";
+    const H = q >= 9, sub = ["kaki", "okuri", "doon"].includes(s.type) ? (q <= 7 ? "カタカナ" : "ひらがな") : "";
     switch (s.type) {
       case "yomi": return H ? "つぎの ――せんの かん字の よみを ひらがなで かきましょう。" : "次の ――線の 漢字の 読みを ひらがなで 書きましょう。";
       case "kaki": return H ? "つぎの ――せんの ひらがなを かん字に なおしましょう。" : `次の ――線の ${sub}を 漢字に なおしましょう。`;
+      case "doon": return H ? "つぎの ――せんの ひらがなを かん字に なおしましょう。おなじ よみでも ちがう かん字です。" : `次の ――線の ${sub}を 漢字 1字に なおしましょう。同じ 読みでも ちがう 漢字です。`;
       case "okuri": return `次の ――線の ${sub}を 漢字と 送りがな(ひらがな)に なおしましょう。`;
       case "kakusu": return H ? "つぎの かん字は なんかくで かきますか。かずを すうじで かきましょう。" : "次の 漢字の 総画数(ぜんぶで 何画か)を 数字で 書きましょう。";
       case "hitsujun": return H ? "つぎの かん字の くろく ふとい ところは、かきじゅんの なんかくめですか。すうじで かきましょう。" : "次の 漢字の 黒く 太い ところは、筆順の 何画目ですか。数字で 書きましょう。";
@@ -3279,12 +3319,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const KK_TFS = 3.9, KK_TLH = 5.4;
   const kkGeo = (q) => (q >= 9 ? { fs: 5, R: 13, KR: 16 } : q >= 7 ? { fs: 4.6, R: 12.5, KR: 15.5 } : { fs: 4.4, R: 12, KR: 15 });
   // 書き取りは ますを 大きめに(もぎテスト)
-  const kkRow = (s, K) => (s.type === "kaki" ? K.geo.KR : K.geo.R);
+  const kkRow = (s, K) => (s.type === "kaki" || s.type === "doon" ? K.geo.KR : K.geo.R);
   // 大問の 高さ(items は 出す ぶん)
   function kkSecH(s, K, items, titled) {
     const q = K.q, G = K.geo, hd = titled ? kkWrap(kkTitle(s, q), 45).length * KK_TLH + 2.5 : 3, rows = (k) => Math.ceil(items.length / k);
     switch (s.type) {
-      case "yomi": case "kaki": case "okuri": return hd + items.length * kkRow(s, K);
+      case "yomi": case "kaki": case "okuri": case "doon": return hd + items.length * kkRow(s, K);
       case "kakusu": case "hitsujun": return hd + rows(5) * 40;
       case "hitsukaku": return hd + rows(5) * 52;
       case "bushu": return hd + rows(5) * 41 + 14;
@@ -3298,7 +3338,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // ページに わける。読み・書きの 大問は とちゅうで 次の ページに つづけて よい。
   // 入らない ときは、あとの 大問で 入る もの(読み・書き いがい)を さきに おく(大問の 番号は おいた じゅん)
   function kkPages(K) {
-    const TOP = 12, H = 250, GAP = 5, pages = [[]], isLine = (s) => ["yomi", "kaki", "okuri"].includes(s.type);
+    const TOP = 12, H = 250, GAP = 5, pages = [[]], isLine = (s) => ["yomi", "kaki", "okuri", "doon"].includes(s.type);
     const q = K.secs.map((s) => ({ s, rest: s.items, first: true, si: -1 }));
     let y = TOP, nextNo = 0;
     const put = (e, items) => {
@@ -3348,10 +3388,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     };
     const num = (k) => String(start + k + 1);
     switch (s.type) {
-      case "yomi": case "kaki": case "okuri": {
+      case "yomi": case "kaki": case "okuri": case "doon": {
         const R = kkRow(s, K);
         items.forEach((it, k) => {
           const cy = yy + k * R + R / 2;
+          // 同じ 読みの 組の さかい目
+          if (s.type === "doon" && it.gs && k > 0) svg += `<line x1="2" y1="${f2(yy + k * R)}" x2="186" y2="${f2(yy + k * R)}" stroke="#999" stroke-width="0.3" stroke-dasharray="1.2 1"/>`;
           svg += T(4, cy, num(k), G.fs * 0.8, { fill: "#333" });
           // 1字ずつ おいて、――線を 字の 下に ひく(フォントが ちがっても ずれない)
           let x = 10, u0 = 0, u1 = 0;
@@ -3367,7 +3409,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
           });
           svg += `<line x1="${f2(u0)}" y1="${f2(cy + fs * 0.66)}" x2="${f2(u1)}" y2="${f2(cy + fs * 0.66)}" stroke="#000" stroke-width="0.4"/>`;
           const bh = R - 2.5;
-          if (s.type === "kaki") {
+          if (s.type === "kaki" || s.type === "doon") {
             const sq = Math.min(R - 2, 14), n = [...it.ans].length, x0 = 186 - n * sq;
             svg += `<rect x="${f2(x0)}" y="${f2(cy - sq / 2)}" width="${f2(n * sq)}" height="${f2(sq)}" fill="none" stroke="#333" stroke-width="0.5"/>`;
             for (let j = 1; j < n; j++) svg += `<line x1="${f2(x0 + j * sq)}" y1="${f2(cy - sq / 2)}" x2="${f2(x0 + j * sq)}" y2="${f2(cy + sq / 2)}" stroke="#888" stroke-width="0.35" stroke-dasharray="0.8 0.8"/>`;
@@ -6025,6 +6067,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/16", t: "漢検:同じ 読みの 漢字(同音・同訓異字)を 書き分ける 問題。もぎテスト(7級〜3級)と「同じ 読みの 漢字だけ」の プリント", tag: "すべて", g: 5, sel: '.kk-card[data-kind="kanken"][data-kkmode="kakusu"]', opts: { kkmode: "doon" } },
     { d: "26/12/16", t: "漢検:画数だけ・筆順だけ・部首だけ・送りがな・音と訓・対義語・類義語・熟語の 組み立て・四字熟語だけの プリント(10級〜3級)", tag: "すべて", g: 4, sel: '.kk-card[data-kind="kanken"][data-kkmode="kakusu"]' },
     { d: "26/12/16", t: "漢検 もぎテスト:本番みたいに 読み・書き取り・画数・筆順・送りがな・部首・対義語・類義語・熟語の 組み立て・四字熟語(級に よって ちがう)。こたえの ページつき", tag: "すべて", g: 6, sel: '.kk-card[data-kind="kanken"][data-kkmode="mogi"]' },
     { d: "26/12/16", t: "漢検 読み・書き:10級〜3級から 級を えらんで、その 級の 漢字の 読み・書き(4級・3級は 中学の 漢字)", tag: "すべて", g: 3, sel: '.kk-card[data-kind="kanken"][data-kkmode="rw"]' },
