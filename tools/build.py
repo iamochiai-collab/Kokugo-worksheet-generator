@@ -60,6 +60,12 @@ for path in sorted(root.glob('src/data/words*.tsv')):
         f'  var words{grade} = {{ grade: {grade}, '
         f'label: {json.dumps(LABELS[grade], ensure_ascii=False)}, entries: [\n    {body}\n  ] }};')
 
+# --- 漢検 4級・3級の 語(src/data/kanken4.tsv・kanken3.tsv) ---
+kkw = {}
+for path in sorted(root.glob('src/data/kanken[0-9]*.tsv')):
+    kkw[int(re.search(r'kanken(\d+)', path.name).group(1))] = load(path)
+blocks.append(f'  var kankenWords = {json.dumps(kkw, ensure_ascii=False)};')
+
 # --- 読解(長文)の データ ---
 reads = []
 for path in sorted(root.glob('src/data/read*.json')):
@@ -75,7 +81,7 @@ if lay.exists():
     blocks.append(f'  var layoutData = {lay.read_text(encoding="utf-8").strip()};')
 
 # --- ふりがな(tools/furigana.py が 作る)と 学年別漢字配当表 ---
-for name, var in [('ruby.json', 'rubyData'), ('kanji_grades.json', 'kanjiGrades'), ('kanji_info.json', 'kanjiInfo'), ('youji.json', 'youjiData'), ('kana_strokes.json', 'kanaStrokes'), ('kanji_strokes.json', 'kanjiStrokes')]:
+for name, var in [('ruby.json', 'rubyData'), ('kanji_grades.json', 'kanjiGrades'), ('kanji_info.json', 'kanjiInfo'), ('youji.json', 'youjiData'), ('kana_strokes.json', 'kanaStrokes'), ('kanji_strokes.json', 'kanjiStrokes'), ('kanken.json', 'kankenData'), ('kanken_extra.json', 'kankenExtra')]:
     f = root / 'src' / 'data' / name
     if f.exists():
         blocks.append(f'  var {var} = {json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False)};')
@@ -140,7 +146,7 @@ assert '{{' not in out, out[out.index('{{'):out.index('{{') + 60]
 (root / 'docs').mkdir(exist_ok=True)
 (root / 'docs' / 'index.html').write_text(out, encoding='utf-8')
 
-hook = ('  window.__T = { BANKS, READS, hasLong, buildSheet, sheetHtml, makeRng, splitWord, pickEntries, LAYOUT, fits, maxFor, estHeight, layoutOf, defaultCounts, labelsFor, longSheetFor, rubyHtml, learned, storiesOf, genresOf, genreFor, buildYoujiSheet, youjiSheetHtml, vocabQ, kakiSvg, pathPts, vmSet: (v) => (state.vmode = v), orient: (o) => { document.body.dataset.orient = o === "l" ? "l" : ""; }, applyOrient, hasLong, YD, YPOOL, KM, kimariTopics, buildKimariSheet, kimariSheetHtml, fixZoom, buildRenshuSheet, renshuSheetHtml, KINFO, fillSheets, fitForPrint, state, codeBase };\n'
+hook = ('  window.__T = { BANKS, READS, hasLong, buildSheet, sheetHtml, makeRng, splitWord, pickEntries, LAYOUT, fits, maxFor, estHeight, layoutOf, defaultCounts, labelsFor, longSheetFor, rubyHtml, learned, storiesOf, genresOf, genreFor, buildYoujiSheet, youjiSheetHtml, vocabQ, kakiSvg, pathPts, vmSet: (v) => (state.vmode = v), orient: (o) => { document.body.dataset.orient = o === "l" ? "l" : ""; }, applyOrient, hasLong, YD, YPOOL, KM, kimariTopics, buildKimariSheet, kimariSheetHtml, fixZoom, buildRenshuSheet, renshuSheetHtml, KINFO, fillSheets, fitForPrint, state, codeBase, kkBuild, kkSheetsHtml, kkPages, kkOnKun, KK_QS };\n'
         '  renderHome();')
 assert out.count('  renderHome();') == 1
 (root / 'build').mkdir(exist_ok=True)

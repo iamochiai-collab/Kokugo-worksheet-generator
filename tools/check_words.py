@@ -22,10 +22,11 @@ PUNCT = set('。、「」『』・（）？！…ー〜 　')
 FOREIGN = re.compile(r'[A-Za-zЀ-ӿ가-힣؀-ۿ]')
 
 GRADES = json.loads((root / 'src' / 'data' / 'kanji_grades.json').read_text(encoding='utf-8'))
+KK = {c: int(l) for l, s in json.loads((root / 'src' / 'data' / 'kanken.json').read_text(encoding='utf-8'))['lv'].items() for c in s}
 GRADE_OF = {c: int(g) for g, s in GRADES.items() for c in s}
 
 errors, report = [], []
-for path in sorted(root.glob('src/data/words*.tsv')):
+for path in sorted(root.glob('src/data/words*.tsv')) + sorted(root.glob('src/data/kanken*.tsv')):
     lines = [l for l in path.read_text(encoding='utf-8').split('\n')
              if l.strip() and not l.startswith('#')]
     seen, kanji_used = set(), set()
@@ -60,7 +61,16 @@ for path in sorted(root.glob('src/data/words*.tsv')):
             errors.append(f'{where} [{w}]: 同じ 語と 読みが 2回 出ている')
         seen.add((w, r))
         kanji_used |= set(re.findall(f'[{KANJI}]', w))
-        bank = int(re.search(r'words(\d+)', path.name).group(1))
+        m = re.search(r'words(\d+)', path.name)
+        bank = int(m.group(1)) if m else 7
+        if not m:
+            q = int(re.search(r'kanken(\d+)', path.name).group(1))
+            ks = re.findall(f'[{KANJI}]', w)
+            bad = [k for k in ks if KK.get(k, 0) < q]
+            if bad:
+                errors.append(f'{where} [{w}]: 漢検{q}級で まだ 出ない 漢字 {"".join(bad)}')
+            if ks and min(KK.get(k, 0) for k in ks) != q:
+                errors.append(f'{where} [{w}]: 漢検{q}級の 漢字が ない')
         over = [k for k in re.findall(f'[{KANJI}]', w) if GRADE_OF.get(k, 7) > bank]
         if bank <= 6 and over:
             errors.append(f'{where} [{w}]: 小{bank}で まだ 習わない 漢字 {"".join(over)}(学年別漢字配当表)')
