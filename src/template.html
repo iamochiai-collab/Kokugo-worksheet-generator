@@ -3362,15 +3362,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const kkVcw = (s) => (s.type === "kaki" || s.type === "doon" ? 15 : 13);
   const kkVper = (s) => Math.floor(186 / kkVcw(s));
   const kkVlen = (t, fs) => [...t].reduce((a, c) => a + (c === " " ? fs * 0.45 : fs), 0);
-  const kkVsq = (s) => kkVcw(s) - 2;
-  const kkVbox = (s, K, it) => (s.type === "kaki" || s.type === "doon" ? [...it.ans].length * kkVsq(s) : Math.max(26, [...it.ans].length * K.geo.fs * 0.95 + 6));
-  const kkVitem = (s, K, it) => 6 + kkVlen(it.pre + it.tgt + it.post, K.geo.fs) + 3 + kkVbox(s, K, it);
-  // だんに わける([ [items...], 高さ ])
+  const kkVsq = (cw) => Math.min(cw - 2, 15);
+  const kkVbox = (s, K, it, cw) => (s.type === "kaki" || s.type === "doon" ? [...it.ans].length * kkVsq(cw) : Math.max(26, [...it.ans].length * K.geo.fs * 0.95 + 6));
+  const kkVitem = (s, K, it, cw) => 6 + kkVlen(it.pre + it.tgt + it.post, K.geo.fs) + 3 + kkVbox(s, K, it, cw);
+  // だんに わける([ [items...], 高さ, れつの はば ])。問題が 少ない だんは れつを 広げて 横いっぱいに
   const kkVbands = (s, K, items) => {
     const out = [], per = kkVper(s);
     for (let i = 0; i < items.length; i += per) {
-      const its = items.slice(i, i + per);
-      out.push([its, Math.max(...its.map((it) => kkVitem(s, K, it))) + 2]);
+      const its = items.slice(i, i + per), cw = Math.max(kkVcw(s), 186 / its.length);
+      out.push([its, Math.max(...its.map((it) => kkVitem(s, K, it, cw))) + 2, cw]);
     }
     return out;
   };
@@ -3456,9 +3456,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     switch (s.type) {
       case "yomi": case "kaki": case "okuri": case "doon": {
         if (kkV(s, K)) {
-          const fs = G.fs, cw = kkVcw(s), sq = kkVsq(s);
+          const fs = G.fs;
           let top = yy, k = 0;
-          for (const [its, bh] of kkVbands(s, K, items)) {
+          for (const [its, bh, cw] of kkVbands(s, K, items)) {
+            const sq = kkVsq(cw);
             its.forEach((it, j) => {
               const cx = 186 - cw / 2 - j * cw;
               if (j > 0) svg += `<line x1="${f2(cx + cw / 2)}" y1="${f2(top)}" x2="${f2(cx + cw / 2)}" y2="${f2(top + bh)}" stroke="${s.type === "doon" && it.gs ? "#888" : "#ccc"}" stroke-width="0.3"${s.type === "doon" && it.gs ? ' stroke-dasharray="1.2 1"' : ""}/>`;
@@ -3475,14 +3476,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
               });
               // ――線は 字の 右がわ
               svg += `<line x1="${f2(cx + fs * 0.66)}" y1="${f2(u0)}" x2="${f2(cx + fs * 0.66)}" y2="${f2(u1)}" stroke="#000" stroke-width="0.4"/>`;
-              const by = y + 3, bh2 = kkVbox(s, K, it);
+              const by = y + 3, bh2 = kkVbox(s, K, it, cw);
               if (s.type === "kaki" || s.type === "doon") {
                 const n = [...it.ans].length;
                 svg += pkR(cx - sq / 2, by, sq, n * sq, { sw: 0.5 });
                 for (let m = 1; m < n; m++) svg += `<line x1="${f2(cx - sq / 2)}" y1="${f2(by + m * sq)}" x2="${f2(cx + sq / 2)}" y2="${f2(by + m * sq)}" stroke="#888" stroke-width="0.35" stroke-dasharray="0.8 0.8"/>`;
                 if (ans) [...it.ans].forEach((c, m) => { svg += T(cx, by + (m + 0.5) * sq, c, sq * 0.72, { fill: AF }); });
               } else {
-                const bw = cw - 3;
+                const bw = Math.min(cw - 3, 13);
                 svg += pkR(cx - bw / 2, by, bw, bh2, { rx: 1.2, sw: 0.5 });
                 if (ans) [...it.ans].forEach((c, m) => { svg += kkVch(c, cx, by + 3 + (m + 0.5) * fs * 0.95, fs * 0.92, { fill: AF, b: true }); });
               }
