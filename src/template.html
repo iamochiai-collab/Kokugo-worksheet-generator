@@ -4182,7 +4182,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     "じょうず へた/おもて うら/あさ よる/なつ ふゆ/はる あき/おとこ おんな/しろ くろ/あまい からい/かたい やわらかい/きれい きたない/しずか にぎやか/" +
     "ある ない/いい わるい/ぬれる かわく/おぼえる わすれる/ふえる へる/うれしい かなしい/やさしい むずかしい/きのう あした/はじめ おわり/いりぐち でぐち/" +
     "たて よこ/なか そと/あつい さむい/あける とじる").split("/").map((x) => x.split(" "));
-  const HT_OPT = [["auto", "★に合わせる"], ["pic", "絵を 見て 線で むすぶ"], ["match", "ことばを 線で むすぶ"], ["write", "□から えらんで 書く"], ["free", "じぶんで 書く(□なし)"]];
+  const HT_OPT = [["auto", "★に合わせる"], ["pic", "絵を 見て 線で むすぶ"], ["match", "ことばだけで 線で むすぶ(絵なし)"], ["write", "□から えらんで 書く(絵つき)"], ["free", "じぶんで 書く(□なし・絵つき)"]];
   // はんたいの 絵(x,y は まん中、だいたい 30×26mm。i は 0=まえの ことば 1=あとの ことば)
   const htPencil = (x, y, L) => {
     const f = (v) => v.toFixed(2), x0 = x - L / 2, h = 5;
@@ -4281,7 +4281,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       });
       how = "◎はんたいの いみの ことばを、●と ●で むすぼう。";
     } else {
-      const n = 10, items = (st.pkopt && st.pkopt !== "auto" ? htPick(n, seed, "htk") : deckSeq(htPool(st), Math.min(n, htPool(st).length), seed, "htk3").map((d) => HT_PICW[d[0]]))
+      const n = 10, items = deckSeq(htPool(st), Math.min(n, htPool(st).length), seed, "htk3").map((d) => HT_PICW[d[0]])
         .map((p) => (rng() < 0.5 ? p : [p[1], p[0]]));
       let y = 12;
       if (mode === "write") {
@@ -4295,7 +4295,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       items.forEach(([a, b], i) => {
         const cy = y + (i + 0.5) * rh;
         svg += `<circle cx="5" cy="${cy.toFixed(2)}" r="3.6" fill="none" stroke="#333" stroke-width="0.4"/>` + pkT(5, cy, String(i + 1), 4.2) +
-          (HT_PICOF[a] ? `<g transform="translate(24 ${cy.toFixed(2)}) scale(0.62) translate(-24 ${(-cy).toFixed(2)})">${htPic(HT_PICOF[a][0], 24, cy, HT_PICOF[a][1])}</g>` : "") +
+          (HT_PICOF[a] ? `<g transform="translate(24 ${cy.toFixed(2)}) scale(0.72) translate(-24 ${(-cy).toFixed(2)})">${htPic(HT_PICOF[a][0], 24, cy, HT_PICOF[a][1])}</g>` : "") +
           pkT(68, cy, a, 7, { font: PK_KANA, anchor: "end" }) + pkT(76, cy, "⇔", 7) + pkR(88, cy - rh * 0.36, 80, rh * 0.72, { rx: 1.5, sw: 0.6 });
         if (ans) svg += pkT(128, cy, b, 7, { font: PK_KANA, fill: PK_RED });
       });
