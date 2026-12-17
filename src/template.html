@@ -4172,10 +4172,16 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 
   // ---------- 12 はんたいの ことば(ひらがな) ----------
   // ★1 絵つきで 線で むすぶ(5くみ)/★2 ことばだけで 線で むすぶ(8くみ)/★3 □から えらんで 書く(10問)
-  const HT_PIC = ["big", "long", "tall", "many", "thick", "updown", "lr", "wide", "round", "hot", "fast", "heavy", "laugh", "sleep"];
+  const HT_PIC = ["big", "long", "tall", "many", "thick", "updown", "lr", "wide", "round", "hot", "fast", "heavy", "laugh", "sleep",
+                  "open", "bright", "new", "clean", "near", "deep", "strong", "enter", "ride", "sit", "pick", "push", "win", "wet",
+                  "sweet", "hard", "white", "morning", "summer", "inside", "quiet"];
   const HT_PICW = { big: ["おおきい", "ちいさい"], long: ["ながい", "みじかい"], tall: ["たかい", "ひくい"], many: ["おおい", "すくない"], thick: ["ふとい", "ほそい"],
                     updown: ["うえ", "した"], lr: ["みぎ", "ひだり"], wide: ["ひろい", "せまい"], round: ["まるい", "しかくい"], hot: ["あつい", "さむい"],
-                    fast: ["はやい", "おそい"], heavy: ["おもい", "かるい"], laugh: ["わらう", "なく"], sleep: ["おきる", "ねる"] };
+                    fast: ["はやい", "おそい"], heavy: ["おもい", "かるい"], laugh: ["わらう", "なく"], sleep: ["おきる", "ねる"],
+                    open: ["あける", "しめる"], bright: ["あかるい", "くらい"], new: ["あたらしい", "ふるい"], clean: ["きれい", "きたない"], near: ["ちかい", "とおい"],
+                    deep: ["ふかい", "あさい"], strong: ["つよい", "よわい"], enter: ["はいる", "でる"], ride: ["のる", "おりる"], sit: ["すわる", "たつ"],
+                    pick: ["ひろう", "すてる"], push: ["おす", "ひく"], win: ["かつ", "まける"], wet: ["ぬれる", "かわく"], sweet: ["あまい", "からい"],
+                    hard: ["かたい", "やわらかい"], white: ["しろ", "くろ"], morning: ["あさ", "よる"], summer: ["なつ", "ふゆ"], inside: ["なか", "そと"], quiet: ["しずか", "にぎやか"] };
   const HT_WORDS = ("おおきい ちいさい/ながい みじかい/たかい ひくい/おおい すくない/ふとい ほそい/うえ した/みぎ ひだり/まえ うしろ/おもい かるい/はやい おそい/" +
     "あかるい くらい/ひろい せまい/ふかい あさい/つよい よわい/あたらしい ふるい/ちかい とおい/あける しめる/いく くる/かう うる/かつ まける/ねる おきる/" +
     "はいる でる/のる おりる/つける けす/すわる たつ/はじまる おわる/ひろう すてる/わらう なく/おす ひく/かす かりる/あげる もらう/すき きらい/" +
@@ -4261,7 +4267,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const pairs = (pic ? deckSeq(htPool(st), Math.min(n, htPool(st).length), seed, "htp").map((d) => [d[0], ...HT_PICW[d[0]]]) : htPick(n, seed, "htw").map((p) => [null, ...p]))
         .map(([k, a, b]) => (rng() < 0.5 ? { k, L: a, R: b, li: 0 } : { k, L: b, R: a, li: 1 }));
       const right = shuffled(pairs.map((_, i) => i), rng);
-      // 線を ひく ところ(●と ●の 間)を 広く とる
+      // 線を ひく ところ(●と ●の 間)を 広く とる。5もじの ことば(あたらしい・やわらかい)は 絵に つかない ように 字を 小さく
       const top = 14, rh = (246 - top) / Math.max(4, pairs.length), fs = pic ? 6 : 7, XL = pic ? 64 : 62, XR = pic ? 122 : 124;
       pairs.forEach((p, i) => {
         const y = top + (i + 0.5) * rh, j = right.indexOf(i), yr = top + (j + 0.5) * rh;
@@ -4269,14 +4275,14 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       });
       pairs.forEach((p, i) => {
         const y = top + (i + 0.5) * rh;
-        if (pic) svg += htPic(p.k, 13, y - 2, p.li) + pkT(XL - 5, y, p.L, fs, { font: PK_KANA, anchor: "end" });
+        if (pic) svg += htPic(p.k, 13, y - 2, p.li) + pkT(XL - 5, y, p.L, p.L.length >= 5 ? 5.2 : fs, { font: PK_KANA, anchor: "end" });
         else svg += pkT(XL - 6, y, p.L, fs, { font: PK_KANA, anchor: "end" });
         svg += dot(XL, y);
       });
       right.forEach((i, j) => {
         const p = pairs[i], y = top + (j + 0.5) * rh;
         svg += dot(XR, y);
-        if (pic) svg += pkT(XR + 5, y, p.R, fs, { font: PK_KANA, anchor: "start" }) + htPic(p.k, 173, y - 2, 1 - p.li);
+        if (pic) svg += pkT(XR + 5, y, p.R, p.R.length >= 5 ? 5.2 : fs, { font: PK_KANA, anchor: "start" }) + htPic(p.k, 173, y - 2, 1 - p.li);
         else svg += pkT(XR + 6, y, p.R, fs, { font: PK_KANA, anchor: "start" });
       });
       how = "◎はんたいの いみの ことばを、●と ●で むすぼう。";
@@ -6592,6 +6598,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
     { d: "26/12/17", t: "はんたいの ことば:おおきい ⇔ ちいさい など(ひらがな)。★1・★2 絵を 見て 線で むすぶ・★3 □から えらんで 書く。「出す 絵」で くみを えらべる。「やり方」で ことばだけも", g: 1, sel: '.kk-card[data-kind="hantai"]' },
+    { d: "26/12/17", t: "はんたいの ことば:絵を 21くみ ふやして 35くみに(あける⇔しめる・あかるい⇔くらい・のる⇔おりる・あまい⇔からい・なつ⇔ふゆ など)", g: 1, sel: '.kk-card[data-kind="hantai"]' },
     { d: "26/12/17", t: "ヒントを よんで、たからを さがそう:書いて ある ヒントを 読んで、たからの はこの 記号を 書く。1まいで おわる(★1 しるし・★2 ばしょ+しるし・★3 ばしょ+おおきさ+しるし)", g: 1, sel: '.kk-card[data-kind="takara"]' },
     { d: "26/12/17", t: "ならべかえ:( ス・パ・タ ) ⇩ □□□ の ように、ばらばらの カタカナ・ひらがなを ならべかえて ことばを 書く(たて書き)", g: 1, sel: '.kk-card[data-kind="narabe"]' },
     { d: "26/12/17", t: "なぞる 字:うすい 字を もっと うすく(いんさつで こく なりすぎない ように)", tag: "すべて" },
