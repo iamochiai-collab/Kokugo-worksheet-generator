@@ -121,6 +121,9 @@ blocks.append(f'  var feelPics = {json.dumps(feel)};')
 # はんたいの ことばの 絵(assets/hantai/<くみ>-<0|1>.png。ChatGPT の 白黒 線画。2まいで 同じ 大きさの わく → 大小が のこる)
 hantai = {f.stem: 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((root / 'assets' / 'hantai').glob('*.png'))}
 blocks.append(f'  var hantaiPics = {json.dumps(hantai)};')
+# たからさがしの はこ(assets/takara/chest.png。ChatGPT の 白黒 線画。前の 面の 白い 四角に しるしを 書く)
+takara = {f.stem: 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((root / 'assets' / 'takara').glob('*.png'))}
+blocks.append(f'  var takaraPics = {json.dumps(takara)};')
 # マーク・ひょうしきの 絵(assets/marks/*.png。ChatGPT の 白黒 ピクトグラム。名前は MARKS の id)
 marks = {f.stem: 'data:image/png;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((root / 'assets' / 'marks').glob('*.png'))}
 blocks.append(f'  var markPics = {json.dumps(marks)};')
