@@ -618,7 +618,7 @@ body[data-hw="1"] #sheets { padding-bottom: 150px; }
   font-size: 13pt; font-weight: bold; color: var(--answer);
 }
 .sheet.answer .sheet-head .label::after { content: "（答え）"; font-size: 11pt; margin-left: 6px; }
-.model { color: #bbb; }
+.model { color: #d4d4d4; }
 
 /* ふつうの プリント(長文 いがい):レイアウトは そのまま、ねらいの 字(読みの 漢字・書きの 読みがな)だけ 大きく */
 .sheet:not(.long) .item .target { font-size: 1.2em; text-underline-offset: 5px; }
@@ -790,7 +790,7 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .yj .mb::after { top: 50%; left: 0; right: 0; border-top-width: 1px; }
 .yj .mb > i { position: relative; z-index: 1; font-style: normal; transform: translateY(-0.04em); }
 .yj .mb.model { background: #fff; color: #111; border-width: 2.4px; }
-.yj .mb.trace { color: #c4c4c4; }
+.yj .mb.trace { color: #dedede; }
 .yj .mb.plain { color: #111; }
 .yj .mb.blank { border-width: 2.4px; border-color: #111; }
 .yj .mb.ans { color: #000; font-weight: bold; }
@@ -1021,7 +1021,7 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .kk-c.bare::before, .kk-c.bare::after { display: none; }
 .kk-c .ks { position: absolute; inset: 3%; width: 94%; height: 94%; z-index: 1; overflow: visible; }
 .kk-c i { position: relative; z-index: 1; font-style: normal; }
-.kk-c i.g { color: #c4c4c4; }
+.kk-c i.g { color: #dedede; }
 .kk-c i.m { color: #111; }
 /* あなうめ */
 .an-area { flex: 1; display: flex; align-items: flex-start; justify-content: flex-start; margin-top: 6mm; }
@@ -2704,7 +2704,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       body = st.map((d) => `<path d="${d}" ${lineAttr("kana", "ink")}/>`).join("");
     } else if (style === "light") {
       half = 3;
-      body = st.map((d) => `<path d="${d}" fill="none" stroke="#cfcfcf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+      body = st.map((d) => `<path d="${d}" fill="none" stroke="#e0e0e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
     } else {
       half = (LST.kana[style] || LST.kana.dash)[0] / 2;
       body = st.map((d) => `<path d="${d}" ${lineAttr("kana", style)}/>`).join("");
@@ -3062,7 +3062,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         cs.forEach((c, k) => {
           const show = ans || hint === "trace" || hint === kind || (hint === "first" && k === 0);
           if (!show) return;
-          const fill = ans ? "#000" : hint === "trace" ? "#bbb" : "#222";
+          const fill = ans ? "#000" : hint === "trace" ? "#d8d8d8" : "#222";
           const sm = SMALLK.test(c), cx = cx0 + (k + 0.5) * cw, cy = ry + ch / 2;
           svg += `<g font-family="KleeKana, BIZ UDPGothic, sans-serif">` + (sm ? T(cx - fs * 0.12, cy + fs * 0.12, c, fs * 0.72, fill) : T(cx, cy, c, fs, fill)) + `</g>`;
         });
@@ -3853,7 +3853,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     for (let i = 0; i < 7; i++) svg += pkR(bx(i), byy, bw, bh, { sw: i < 3 ? 0.7 : 0.5, stroke: "#c0392b" });
     svg += pkL(bx(2) + bw + 0.2 * k, byy + bh / 2, bx(3) - 0.2 * k, byy + bh / 2, 0.5, "#c0392b");
     const zipD = to.zip.replace("-", "").split("");
-    const vis = (part) => ans ? PK_RED : mode === "trace" ? "#bdbdbd" : null;
+    const vis = (part) => ans ? PK_RED : mode === "trace" ? "#d8d8d8" : null;
     const fz = 5 * k;
     if (vis()) zipD.forEach((d, i) => { svg += pkT(bx(i) + bw / 2, byy + bh / 2, d, fz, { fill: vis() }); });
     // じゅうしょ(右の たての 行)・名前(まん中)・様
@@ -3866,7 +3866,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     if (vis()) svg += vText(aChars, ax, ay, Math.min(4.4 * k, aStep * 0.86), vis(), aStep) + vText(nChars, nx, ny, 8.4 * k, vis(), nStep);
     // 様は ★1・★2 は 書いて ある(★3 は じぶんで)
-    if (mode !== "blank" || ans) svg += pkT(nx, samaY + 4 * k, "様", 8.4 * k, { fill: mode === "blank" && ans ? PK_RED : mode === "trace" ? "#bdbdbd" : "#222" });
+    if (mode !== "blank" || ans) svg += pkT(nx, samaY + 4 * k, "様", 8.4 * k, { fill: mode === "blank" && ans ? PK_RED : mode === "trace" ? "#d8d8d8" : "#222" });
     // さしだし人(左下)
     if (withMe) {
       const mAddr = hgAddrV(me), mName = [...me.sei, "　", ...me.mei], sx = X + 22 * k, sy = Y + 62 * k, sStep = Math.min(3.6 * k, (H - 78 * k) / mAddr.length);
@@ -6271,6 +6271,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/17", t: "なぞる 字:うすい 字を もっと うすく(いんさつで こく なりすぎない ように)", tag: "すべて" },
     { d: "26/12/17", t: "漢検:読み・書き取り・送りがな・同じ 読みの 漢字を たて書きに(本番と 同じ。右から 左へ、――線は 字の 右。「書き方」で よこ書きにも もどせます)", tag: "すべて", g: 6, sel: '.kk-card[data-kind="kanken"][data-kkmode="mogi"]' },
     { d: "26/12/17", t: "漢検:3つの □に 共通する 漢字を 入れる 問題(漢字の 識別)。もぎテスト(4級・3級)と「共通する 漢字だけ」の プリント", tag: "すべて", g: 7, sel: '.kk-card[data-kind="kanken"][data-kkmode="kakusu"]', opts: { kkmode: "kyotsu" } },
     { d: "26/12/16", t: "プリント番号:どの プリントも 同じ 形の 番号(9から はじまる)に。てんてん・おとの かず・マーク・はがき・お話にも 番号が 入る。前の 番号も そのまま 使えます", tag: "すべて" },
