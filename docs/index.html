@@ -1272,7 +1272,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     </select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden>しゅるい
-    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを きいて、たからを さがそう</option><option value="both">(漢字の 読み書きに もどる)</option></select>
+    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを よんで、たからを さがそう</option><option value="both">(漢字の 読み書きに もどる)</option></select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden><span id="f-pkopt-lab">せってい</span>
     <select id="f-pkopt"><option value="auto">★に合わせる</option></select>
@@ -1647,9 +1647,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="takara">
-      <span class="name"><span class="n">21</span>ヒントを きいて、たからを さがそう</span>
+      <span class="name"><span class="n">21</span>ヒントを よんで、たからを さがそう</span>
       <span class="chara chara-cheer" aria-hidden="true"></span>
-      <span class="desc">2人で 交代。ヒントを 読む 人と 聞く 人に わかれ、聞いた ことを メモしてから たからの はこを えらぶ。★1は しるし、★2は ばしょ+しるし、★3は ばしょ+おおきさ+しるし。切り分ける カードつき。</span>
+      <span class="desc">書いて ある ヒント(うえに ある、まるの はこ)を 読んで、たからの はこの 記号を 書く。1まいで おわる。★1は しるし、★2は ばしょ+しるし、★3は ばしょ+おおきさ+しるし。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -5316,10 +5316,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return pkHead("pk pk-nb", `${k === "じ" ? "" : k + "の "}ならべかえ`, no, `◎${k}を ならべかえて、ことばを つくろう。`, ans) + pkSvg(svg, st.seed + no - 1);
   }
 
-  // ---------- 11 ヒントを きいて、たからを さがそう(きく・はなす) ----------
-  // 出題役が カードの ヒントを 読み、聞き取り役が メモを して はこを えらぶ。カードは 切り分けて 交代で 使う。
+  // ---------- 11 ヒントを よんで、たからを さがそう ----------
+  // 書いて ある ヒントを 読んで、たからの はこの 記号を 書く(1まいで おわる)。「てがかりにも ○」で ばしょ・しるしに ○を つけてから えらぶ。
   // ★1 しるし だけ(4はこ)/★2 ばしょ+しるし(6はこ)/★3 ばしょ+おおきさ+しるし(8はこ)
-  const TK_OPT = [["memo", "メモらん あり"], ["nomemo", "メモらん なし(はこと カードだけ)"]];
+  const TK_OPT = [["plain", "はこの きごうを 書く"], ["memo", "てがかりにも ○を つける"]];
   const TK_MARK = { maru: "まる", sankaku: "さんかく", shikaku: "しかく", hoshi: "ほし" };
   const tkMark = (m, x, y, r, sw = 0.7) => {
     const f = (v) => v.toFixed(2);
@@ -5338,7 +5338,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       tkMark(mark, x + w / 2, y + lid + h / 2 + w * 0.02, w * 0.17);
   };
   function takaraSheetHtml(st, no, opt) {
-    const ans = !!(opt && opt.answer), lv = st.level || 1, rng = pkRng(st, no, 9157), memo = st.pkopt !== "nomemo";
+    const ans = !!(opt && opt.answer), lv = st.level || 1, rng = pkRng(st, no, 9157), memo = st.pkopt === "memo";
     const L = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク"];
     // はこを きめる(どの はこも ヒントで 1つに きまる)
     let boxes;
@@ -5347,56 +5347,50 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     else boxes = ["うえ", "した"].flatMap((pos) => shuffled([["maru", true], ["maru", false], ["sankaku", true], ["sankaku", false]], rng).map(([m, big]) => ({ m, pos, big })));
     boxes.forEach((b, i) => { b.id = L[i]; });
     const hint = (b) => (lv === 1 ? `${TK_MARK[b.m]}の しるしの はこ` : lv === 2 ? `${b.pos}に ある、${TK_MARK[b.m]}の はこ` : `${b.pos}に ある、${b.big ? "おおきい" : "ちいさい"}、${TK_MARK[b.m]}の はこ`);
-    const cards = shuffled(boxes, rng).slice(0, lv === 1 ? 4 : 6);
+    const qs = shuffled(boxes, rng);
     let svg = pkName();
     // 1. はこ
     let y = 10;
-    svg += pkR(0, y, 186, lv === 1 ? 52 : 86, { rx: 2, sw: 0.4 }) + pkT(4, y + 4.5, "たからの はこ", 4, { anchor: "start", b: true });
-    const per = lv === 1 ? 4 : lv === 2 ? 3 : 4, rowH = 40;
+    const boxH = lv === 1 ? 62 : 90;
+    svg += pkR(0, y, 186, boxH, { rx: 2, sw: 0.4 }) + pkT(4, y + 4.5, "たからの はこ", 4, { anchor: "start", b: true });
+    const per = lv === 1 ? 4 : lv === 2 ? 3 : 4, rowH = 41;
     boxes.forEach((b, i) => {
-      const r = Math.floor(i / per), c = i % per, cw = 186 / per, cx = (c + 0.5) * cw;
-      const w = b.big ? 30 : 19, top = y + 9 + r * rowH + (b.big ? 0 : 8);
-      svg += tkBox(cx - w / 2, top, w, b.m) + pkT(cx, y + 9 + r * rowH + 33, b.id, 5.4, { b: true });
+      // ★2・★3 は 右に「うえ・した」を 書く ぶん あける
+      const r = Math.floor(i / per), c = i % per, cw = (lv === 1 ? 186 : 170) / per, cx = (c + 0.5) * cw;
+      const w = lv === 1 ? 38 : b.big ? 31 : 19, top = y + 9 + r * rowH + (b.big ? 0 : 8);
+      svg += tkBox(cx - w / 2, top, w, b.m) + pkT(cx, y + 9 + r * rowH + (lv === 1 ? 42 : 34), b.id, 5.6, { b: true });
     });
-    if (lv >= 2) svg += pkT(184, y + 26, "うえ", 3.4, { anchor: "end", fill: "#555" }) + pkT(184, y + 66, "した", 3.4, { anchor: "end", fill: "#555" }) +
-      pkL(4, y + 47, 182, y + 47, 0.3, "#aaa");
-    y += (lv === 1 ? 52 : 86) + 5;
-    // 2. 聞き取りメモ
-    if (memo) {
-      const cols = lv === 1 ? [["しるし", ["maru", "sankaku", "shikaku", "hoshi"]]] : lv === 2 ? [["ばしょ", ["うえ", "した"]], ["しるし", ["maru", "sankaku", "shikaku"]]]
-        : [["ばしょ", ["うえ", "した"]], ["おおきさ", ["おおきい", "ちいさい"]], ["しるし", ["maru", "sankaku"]]];
-      const n = cards.length, rh = lv === 1 ? 14 : 11;
-      svg += pkT(0, y + 2.5, "きいた ことを メモしよう(○を つける・カードを おく・みじかく かく、どれでも いいよ)", 3.5, { anchor: "start", b: true });
-      y += 6;
-      for (let k = 0; k < n; k++) {
-        const ry = y + k * rh, cy = ry + rh / 2;
-        svg += pkR(0, ry, 186, rh, { sw: 0.35 }) + pkT(8, cy, `${k + 1}かいめ`, 3.6);
-        let x = 18;
+    if (lv >= 2) svg += pkT(184, y + 26, "うえ", 3.4, { anchor: "end", fill: "#555" }) + pkT(184, y + 67, "した", 3.4, { anchor: "end", fill: "#555" }) +
+      pkL(4, y + 48, 182, y + 48, 0.3, "#aaa");
+    y += boxH + 6;
+    // 2. ヒントを 読んで、はこの 記号を 書く(memo の ときは てがかりにも ○)
+    const cols = lv === 1 ? [["しるし", ["maru", "sankaku", "shikaku", "hoshi"]]] : lv === 2 ? [["ばしょ", ["うえ", "した"]], ["しるし", ["maru", "sankaku", "shikaku"]]]
+      : [["ばしょ", ["うえ", "した"]], ["おおきさ", ["おおきい", "ちいさい"]], ["しるし", ["maru", "sankaku"]]];
+    const n = qs.length, rh = Math.min(memo ? 32 : lv === 1 ? 34 : 28, (248 - y) / n), fs = lv === 1 ? 5.8 : lv === 3 ? 4.6 : 5.2;
+    qs.forEach((b, k) => {
+      const ry = y + k * rh, cy = memo ? ry + rh * 0.32 : ry + rh / 2;
+      svg += `<circle cx="4.5" cy="${cy.toFixed(2)}" r="3.6" fill="none" stroke="#333" stroke-width="0.4"/>` + pkT(4.5, cy, String(k + 1), 4.2);
+      svg += pkT(11, cy, `たからは、${hint(b)}。`, fs, { anchor: "start" });
+      svg += pkT(156, ry + rh / 2, "はこ", 3.8) + pkR(163, ry + rh / 2 - 7.5, 15, 15, { sw: 0.6 });
+      if (ans) svg += pkT(170.5, ry + rh / 2, b.id, 8, { fill: PK_RED, b: true });
+      if (memo) {
+        // てがかりに ○を つける
+        let x = 14;
+        const my = ry + rh * 0.74;
         for (const [lab, vals] of cols) {
-          svg += pkT(x, cy, lab, 3, { anchor: "start", fill: "#555" });
+          svg += pkT(x, my, lab, 3, { anchor: "start", fill: "#555" });
           x += lab.length * 3 + 3;
           for (const v of vals) {
-            if (TK_MARK[v]) { svg += tkMark(v, x + 3, cy, 2.6, 0.55); x += 9; }
-            else { svg += pkT(x, cy, v, 3.8, { anchor: "start" }); x += v.length * 3.8 + 4; }
+            const hit = ans && (v === b.m || v === b.pos || (v === "おおきい" && b.big) || (v === "ちいさい" && !b.big && lv === 3));
+            if (TK_MARK[v]) { svg += tkMark(v, x + 3, my, 2.6, 0.55); if (hit) svg += `<circle cx="${(x + 3).toFixed(2)}" cy="${my.toFixed(2)}" r="4.2" fill="none" stroke="${PK_RED}" stroke-width="0.6"/>`; x += 9.5; }
+            else { svg += pkT(x, my, v, 3.8, { anchor: "start" }); if (hit) svg += `<ellipse cx="${(x + v.length * 1.9).toFixed(2)}" cy="${my.toFixed(2)}" rx="${(v.length * 1.9 + 2).toFixed(2)}" ry="3.4" fill="none" stroke="${PK_RED}" stroke-width="0.6"/>`; x += v.length * 3.8 + 5; }
           }
-          x += 4;
+          x += 5;
         }
-        svg += pkT(150, cy, "はこ", 3.4) + pkR(156, ry + 1.5, 12, rh - 3, { sw: 0.5 });
       }
-      y += n * rh + 6;
-    }
-    // 3. 出題カード(切りとり)
-    const cn = cards.length, ccols = 2, cwid = 186 / ccols, crow = Math.ceil(cn / ccols), ch = Math.min(32, (248 - y - 6) / crow);
-    svg += pkL(0, y, 186, y, 0.4, "#555").replace("/>", ' stroke-dasharray="2 1.5"/>') + pkT(2, y + 3, "✂ きりとって、ヒントを よむ 人が つかう カード", 3.2, { anchor: "start", fill: "#444" });
-    y += 6;
-    cards.forEach((b, i) => {
-      const x = (i % ccols) * cwid, cy0 = y + Math.floor(i / ccols) * ch;
-      svg += `<rect x="${(x + 1).toFixed(2)}" y="${cy0.toFixed(2)}" width="${(cwid - 2).toFixed(2)}" height="${(ch - 1.5).toFixed(2)}" rx="2" fill="none" stroke="#555" stroke-width="0.4" stroke-dasharray="2 1.5"/>` +
-        pkT(x + 5, cy0 + 4, "ヒント", 2.8, { anchor: "start", fill: "#666" }) +
-        pkT(x + cwid / 2, cy0 + ch / 2 + 1, `たからは、${hint(b)}。`, lv === 3 ? 3.5 : lv === 2 ? 4 : 4.6);
-      if (ans) svg += pkT(x + cwid - 5, cy0 + 4.5, `→ ${b.id}`, 4.4, { anchor: "end", fill: PK_RED, b: true });
+      if (k < n - 1) svg += pkL(0, ry + rh, 186, ry + rh, 0.25, "#ccc");
     });
-    const how = lv === 1 ? "◎ヒントを よく きいて、しるしを メモしてから はこを えらぼう。" : "◎ヒントを さいごまで きいて、メモしてから はこを えらぼう。";
+    const how = memo ? "◎ヒントを よんで ○を つけてから、はこを かこう。" : "◎ヒントを さいごまで よんで、はこを かこう。";
     return pkHead("pk pk-tk", "ヒントで たからさがし", no, how, ans) + pkSvg(svg, st.seed + no - 1);
   }
   const PK = {
@@ -5406,7 +5400,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     mark: { name: "マーク・ひょうしきを よもう", short: "マーク・ひょうしき", html: markSheetHtml, opt: MK_OPT, optLabel: "ことばの 字", ans: true },
     hagaki: { name: "はがきの あて名を 書こう", short: "はがきの あて名", html: hagakiSheetHtml, opt: HG_OPT, optLabel: "書き方", ans: true },
     narabe: { name: "ならべかえ(カタカナ・ひらがな)", short: "ならべかえ", html: narabeSheetHtml, opt: NB_OPT, optLabel: "字", ans: true },
-    takara: { name: "ヒントを きいて、たからを さがそう", short: "たからさがし", html: takaraSheetHtml, opt: TK_OPT, optLabel: "メモ", ans: true }
+    takara: { name: "ヒントを よんで、たからを さがそう", short: "たからさがし", html: takaraSheetHtml, opt: TK_OPT, optLabel: "書き方", ans: true }
   };
   const isPK = (k) => Object.prototype.hasOwnProperty.call(PK, k);
 
@@ -7193,7 +7187,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "てんてん・まるを つけよう", tag: "書くこと", desc: "絵を 見て、゛や ゜を 書きたします(かは→かば)。", p: { grade: 1, kind: "dakuon" } },
         { name: "ことばの おとの かず", tag: "言葉", desc: "おとの かずだけ ○を ぬります。★3は「っ・ゃ・ー」の ある ことば。", p: { grade: 1, kind: "onsu" } },
         { name: "マーク・ひょうしきを よもう", tag: "読むこと", desc: "とまれ・トイレ・ひじょうぐち などの マークと ことばを 線で むすびます。", p: { grade: 1, kind: "mark", pkopt: "kana" } },
-        { name: "ヒントを きいて、たからを さがそう", tag: "聞くこと・話すこと", desc: "ヒントの カードを 読む 人と 聞く 人に わかれて、メモを してから はこを えらびます。", p: { grade: 1, kind: "takara" } },
+        { name: "ヒントを よんで、たからを さがそう", tag: "読むこと", desc: "書いて ある ヒントを 読んで、たからの はこの 記号を 書きます。", p: { grade: 1, kind: "takara" } },
         { name: "ならべかえ(カタカナ)", tag: "言葉あそび", desc: "ばらばらの カタカナを ならべかえて ことばを 書きます(ス・パ・タ → パスタ)。", p: { grade: 1, kind: "narabe", pkopt: "kata" } },
       ] },
     { key: 24, part: "中学部", name: "中学部1段階", short: "1段階",
@@ -7676,7 +7670,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/17", t: "ヒントを きいて、たからを さがそう:出題カードを 読む 人と 聞く 人に わかれ、メモを してから はこを えらぶ(★1 しるし・★2 ばしょ+しるし・★3 ばしょ+おおきさ+しるし)", g: 1, sel: '.kk-card[data-kind="takara"]' },
+    { d: "26/12/17", t: "ヒントを よんで、たからを さがそう:書いて ある ヒントを 読んで、たからの はこの 記号を 書く。1まいで おわる(★1 しるし・★2 ばしょ+しるし・★3 ばしょ+おおきさ+しるし)", g: 1, sel: '.kk-card[data-kind="takara"]' },
     { d: "26/12/17", t: "ならべかえ:( ス・パ・タ ) ⇩ □□□ の ように、ばらばらの カタカナ・ひらがなを ならべかえて ことばを 書く(たて書き)", g: 1, sel: '.kk-card[data-kind="narabe"]' },
     { d: "26/12/17", t: "なぞる 字:うすい 字を もっと うすく(いんさつで こく なりすぎない ように)", tag: "すべて" },
     { d: "26/12/17", t: "漢検:読み・書き取り・送りがな・同じ 読みの 漢字を たて書きに(本番と 同じ。右から 左へ、――線は 字の 右。「書き方」で よこ書きにも もどせます)", tag: "すべて", g: 6, sel: '.kk-card[data-kind="kanken"][data-kkmode="mogi"]' },
