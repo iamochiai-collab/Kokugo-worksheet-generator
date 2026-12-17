@@ -1272,7 +1272,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     </select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden>しゅるい
-    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを よんで、たからを さがそう</option><option value="both">(漢字の 読み書きに もどる)</option></select>
+    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを よんで、たからを さがそう</option><option value="hantai">はんたいの ことば</option><option value="both">(漢字の 読み書きに もどる)</option></select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden><span id="f-pkopt-lab">せってい</span>
     <select id="f-pkopt"><option value="auto">★に合わせる</option></select>
@@ -1650,6 +1650,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="name"><span class="n">21</span>ヒントを よんで、たからを さがそう</span>
       <span class="chara chara-cheer" aria-hidden="true"></span>
       <span class="desc">書いて ある ヒント(うえに ある、まるの はこ)を 読んで、たからの はこの 記号を 書く。1まいで おわる。★1は しるし、★2は ばしょ+しるし、★3は ばしょ+おおきさ+しるし。</span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="hantai">
+      <span class="name"><span class="n">22</span>はんたいの ことば</span>
+      <span class="chara chara-idea" aria-hidden="true"></span>
+      <span class="desc">おおきい ⇔ ちいさい の ように、はんたいの いみの ことば(ひらがな)。★1は 絵を 見て 線で むすぶ、★2は ことばを 線で むすぶ、★3は □から えらんで 書く。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -5393,6 +5399,96 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const how = memo ? "◎ヒントを よんで ○を つけてから、はこを かこう。" : "◎ヒントを さいごまで よんで、はこを かこう。";
     return pkHead("pk pk-tk", "ヒントで たからさがし", no, how, ans) + pkSvg(svg, st.seed + no - 1);
   }
+
+  // ---------- 12 はんたいの ことば(ひらがな) ----------
+  // ★1 絵つきで 線で むすぶ(5くみ)/★2 ことばだけで 線で むすぶ(8くみ)/★3 □から えらんで 書く(10問)
+  const HT_PIC = ["big", "long", "tall", "many", "thick", "updown", "lr", "wide", "round"];
+  const HT_PICW = { big: ["おおきい", "ちいさい"], long: ["ながい", "みじかい"], tall: ["たかい", "ひくい"], many: ["おおい", "すくない"], thick: ["ふとい", "ほそい"],
+                    updown: ["うえ", "した"], lr: ["みぎ", "ひだり"], wide: ["ひろい", "せまい"], round: ["まるい", "しかくい"] };
+  const HT_WORDS = ("おおきい ちいさい/ながい みじかい/たかい ひくい/おおい すくない/ふとい ほそい/うえ した/みぎ ひだり/まえ うしろ/おもい かるい/はやい おそい/" +
+    "あかるい くらい/ひろい せまい/ふかい あさい/つよい よわい/あたらしい ふるい/ちかい とおい/あける しめる/いく くる/かう うる/かつ まける/ねる おきる/" +
+    "はいる でる/のる おりる/つける けす/すわる たつ/はじまる おわる/ひろう すてる/わらう なく/おす ひく/かす かりる/あげる もらう/すき きらい/" +
+    "じょうず へた/おもて うら/あさ よる/なつ ふゆ/はる あき/おとこ おんな/しろ くろ/あまい からい/かたい やわらかい/きれい きたない/しずか にぎやか/" +
+    "ある ない/いい わるい/ぬれる かわく/おぼえる わすれる/ふえる へる/うれしい かなしい/やさしい むずかしい/きのう あした/はじめ おわり/いりぐち でぐち/" +
+    "たて よこ/なか そと/あつい さむい/あける とじる").split("/").map((x) => x.split(" "));
+  const HT_OPT = [["auto", "★に合わせる"], ["pic", "絵を 見て 線で むすぶ"], ["match", "ことばを 線で むすぶ"], ["write", "□から えらんで 書く"], ["free", "じぶんで 書く(□なし)"]];
+  // はんたいの 絵(x,y は まん中、i は 0=まえの ことば 1=あとの ことば)
+  const htPic = (k, x, y, i) => {
+    const f = (v) => v.toFixed(2), S = "#111";
+    switch (k) {
+      case "big": return `<circle cx="${f(x)}" cy="${f(y)}" r="${i ? 3.5 : 9}" fill="none" stroke="${S}" stroke-width="0.8"/>`;
+      case "long": { const L = i ? 9 : 26; return pkR(x - L / 2, y - 2, L, 4, { rx: 2, sw: 0.8 }); }
+      case "tall": { const H = i ? 7 : 20; return pkL(x - 10, y + 10, x + 10, y + 10, 0.6) + pkR(x - 4, y + 10 - H, 8, H, { sw: 0.8 }); }
+      case "many": { const pts = i ? [[-4, 0], [4, 0]] : [[-8, -5], [0, -5], [8, -5], [-8, 0], [0, 0], [8, 0], [-8, 5], [0, 5], [8, 5]];
+        return pts.map(([dx, dy]) => `<circle cx="${f(x + dx)}" cy="${f(y + dy)}" r="1.8" fill="${S}"/>`).join(""); }
+      case "thick": return pkL(x - 12, y, x + 12, y, i ? 0.6 : 4.2, S);
+      case "updown": return pkR(x - 8, y - 2, 16, 4, { sw: 0.7 }) + `<circle cx="${f(x)}" cy="${f(i ? y + 7 : y - 7)}" r="3" fill="none" stroke="${S}" stroke-width="0.8"/>`;
+      case "lr": return i ? pkL(x + 10, y, x - 10, y, 1.2) + pkL(x - 10, y, x - 5, y - 4, 1.2) + pkL(x - 10, y, x - 5, y + 4, 1.2)
+        : pkL(x - 10, y, x + 10, y, 1.2) + pkL(x + 10, y, x + 5, y - 4, 1.2) + pkL(x + 10, y, x + 5, y + 4, 1.2);
+      case "wide": { const g = i ? 2.5 : 8; return pkL(x - 12, y - g, x + 12, y - g, 0.8) + pkL(x - 12, y + g, x + 12, y + g, 0.8); }
+      case "round": return i ? pkR(x - 7, y - 7, 14, 14, { sw: 0.8 }) : `<circle cx="${f(x)}" cy="${f(y)}" r="7.5" fill="none" stroke="${S}" stroke-width="0.8"/>`;
+    }
+    return "";
+  };
+  // 同じ ことばが 2回 出ない ように えらぶ(あける⇔しめる と あける⇔とじる など)
+  const htPick = (n, seed, key) => {
+    const out = [], used = new Set();
+    for (const [p] of deckSeq(HT_WORDS, n, seed, key, n * 3)) {
+      if (out.length >= n || p.some((w) => used.has(w))) continue;
+      p.forEach((w) => used.add(w)); out.push(p);
+    }
+    return out;
+  };
+  function hantaiSheetHtml(st, no, opt) {
+    const ans = !!(opt && opt.answer), lv = st.level || 1, rng = pkRng(st, no, 7321), seed = st.seed + no - 1;
+    const mode = st.pkopt && st.pkopt !== "auto" ? st.pkopt : lv === 1 ? "pic" : lv === 2 ? "match" : "write";
+    let svg = pkName(), how;
+    const dot = (x, y) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.7" fill="#222"/>`;
+    if (mode === "pic" || mode === "match") {
+      const pic = mode === "pic", n = pic ? 5 : 8;
+      // まえの ことばと あとの ことばを まぜて、左に ならべる 方を きめる
+      const pairs = (pic ? deckSeq(HT_PIC, n, seed, "htp").map((d) => [d[0], ...HT_PICW[d[0]]]) : htPick(n, seed, "htw").map((p) => [null, ...p]))
+        .map(([k, a, b]) => (rng() < 0.5 ? { k, L: a, R: b, li: 0 } : { k, L: b, R: a, li: 1 }));
+      const right = shuffled(pairs.map((_, i) => i), rng);
+      const top = 14, rh = (246 - top) / n, fs = pic ? 6.4 : 7;
+      pairs.forEach((p, i) => {
+        const y = top + (i + 0.5) * rh, j = right.indexOf(i), yr = top + (j + 0.5) * rh;
+        if (ans) svg += pkL(78, y, 108, yr, 0.9, PK_RED);
+      });
+      pairs.forEach((p, i) => {
+        const y = top + (i + 0.5) * rh;
+        if (pic) svg += htPic(p.k, 18, y - 2, p.li) + pkT(44, y, p.L, fs, { font: PK_KANA, anchor: "start" });
+        else svg += pkT(72, y, p.L, fs, { font: PK_KANA, anchor: "end" });
+        svg += dot(78, y);
+      });
+      right.forEach((i, j) => {
+        const p = pairs[i], y = top + (j + 0.5) * rh;
+        svg += dot(108, y);
+        if (pic) svg += pkT(114, y, p.R, fs, { font: PK_KANA, anchor: "start" }) + htPic(p.k, 168, y - 2, 1 - p.li);
+        else svg += pkT(114, y, p.R, fs, { font: PK_KANA, anchor: "start" });
+      });
+      how = "◎はんたいの いみの ことばを、●と ●で むすぼう。";
+    } else {
+      const n = 10, items = htPick(n, seed, "htk").map((p) => (rng() < 0.5 ? p : [p[1], p[0]]));
+      let y = 12;
+      if (mode === "write") {
+        const bank = shuffled(items.map((x) => x[1]), rng);
+        const bh = Math.ceil(bank.length / 5) * 10 + 4;
+        svg += pkR(0, y, 186, bh, { rx: 2, sw: 0.5 });
+        bank.forEach((w, i) => { svg += pkT(18.6 + (i % 5) * 37.2, y + 7 + Math.floor(i / 5) * 10, w, 5.2, { font: PK_KANA }); });
+        y += bh + 6;
+      }
+      const rh = (248 - y) / n;
+      items.forEach(([a, b], i) => {
+        const cy = y + (i + 0.5) * rh;
+        svg += `<circle cx="5" cy="${cy.toFixed(2)}" r="3.6" fill="none" stroke="#333" stroke-width="0.4"/>` + pkT(5, cy, String(i + 1), 4.2) +
+          pkT(62, cy, a, 7, { font: PK_KANA, anchor: "end" }) + pkT(76, cy, "⇔", 7) + pkR(88, cy - rh * 0.36, 80, rh * 0.72, { rx: 1.5, sw: 0.6 });
+        if (ans) svg += pkT(128, cy, b, 7, { font: PK_KANA, fill: PK_RED });
+      });
+      how = mode === "write" ? "◎はんたいの いみの ことばを、□から えらんで かこう。" : "◎はんたいの いみの ことばを かこう。";
+    }
+    return pkHead("pk pk-ht", "はんたいの ことば", no, how, ans) + pkSvg(svg, seed);
+  }
   const PK = {
     pictureStory: { name: PS_TITLE, short: PS_TITLE, html: pictureStorySheetHtml, opt: PS_OPT, optLabel: "お話", ans: true, fixedLevel: true },
     dakuon: { name: "てんてん・まるを つけよう", short: "てんてん・まる", html: dakuonSheetHtml, opt: DK_OPT, optLabel: "つける 字", ans: true },
@@ -5400,7 +5496,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     mark: { name: "マーク・ひょうしきを よもう", short: "マーク・ひょうしき", html: markSheetHtml, opt: MK_OPT, optLabel: "ことばの 字", ans: true },
     hagaki: { name: "はがきの あて名を 書こう", short: "はがきの あて名", html: hagakiSheetHtml, opt: HG_OPT, optLabel: "書き方", ans: true },
     narabe: { name: "ならべかえ(カタカナ・ひらがな)", short: "ならべかえ", html: narabeSheetHtml, opt: NB_OPT, optLabel: "字", ans: true },
-    takara: { name: "ヒントを よんで、たからを さがそう", short: "たからさがし", html: takaraSheetHtml, opt: TK_OPT, optLabel: "書き方", ans: true }
+    takara: { name: "ヒントを よんで、たからを さがそう", short: "たからさがし", html: takaraSheetHtml, opt: TK_OPT, optLabel: "書き方", ans: true },
+    hantai: { name: "はんたいの ことば", short: "はんたいの ことば", html: hantaiSheetHtml, opt: HT_OPT, optLabel: "やり方", ans: true }
   };
   const isPK = (k) => Object.prototype.hasOwnProperty.call(PK, k);
 
@@ -6833,7 +6930,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   //  せってい は 学年・種類(CODE_KINDS の じゅん)・見えて いる えらぶ ところ。どれも けたを 大きめに きめて おくので、
   //  えらぶ ものが ふえても 前の 番号は かわらない。えらぶ ものは かならず うしろに 足す。
   const CODE_KINDS = ["both", "read", "write", "long", "story", "kimari", "renshu", "nikki", "yobi", "kanken",
-                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara"];
+                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara", "hantai"];
   const CODE_CAP = { "f-grade": 16, "f-ykind": 32, "f-yrow": 32, "f-ytheme": 64, "f-yplay": 16, "f-ycat": 16, "f-ylstyle": 16, "f-ylayout": 16,
                      "f-yn": 16, "f-ypn": 16, "f-ywn": 16, "f-pkopt": 32, "f-ybhint": 16, "f-kkq": 16, "f-kkmode": 32, "f-nsize": 16, "f-ktopic": 64,
                      "f-gread": 16, "f-gwrite": 16, "f-gstory": 16, "f-genre": 32, "f-read": 32, "f-write": 32 };
@@ -7188,6 +7285,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "ことばの おとの かず", tag: "言葉", desc: "おとの かずだけ ○を ぬります。★3は「っ・ゃ・ー」の ある ことば。", p: { grade: 1, kind: "onsu" } },
         { name: "マーク・ひょうしきを よもう", tag: "読むこと", desc: "とまれ・トイレ・ひじょうぐち などの マークと ことばを 線で むすびます。", p: { grade: 1, kind: "mark", pkopt: "kana" } },
         { name: "ヒントを よんで、たからを さがそう", tag: "読むこと", desc: "書いて ある ヒントを 読んで、たからの はこの 記号を 書きます。", p: { grade: 1, kind: "takara" } },
+        { name: "はんたいの ことば", tag: "言葉", desc: "おおきい ⇔ ちいさい。絵を 見て 線で むすぶ・ことばを 線で むすぶ・□から えらんで 書く。", p: { grade: 1, kind: "hantai" } },
         { name: "ならべかえ(カタカナ)", tag: "言葉あそび", desc: "ばらばらの カタカナを ならべかえて ことばを 書きます(ス・パ・タ → パスタ)。", p: { grade: 1, kind: "narabe", pkopt: "kata" } },
       ] },
     { key: 24, part: "中学部", name: "中学部1段階", short: "1段階",
@@ -7670,6 +7768,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/17", t: "はんたいの ことば:おおきい ⇔ ちいさい など(ひらがな)。★1 絵を 見て 線で むすぶ・★2 ことばを 線で むすぶ・★3 □から えらんで 書く", g: 1, sel: '.kk-card[data-kind="hantai"]' },
     { d: "26/12/17", t: "ヒントを よんで、たからを さがそう:書いて ある ヒントを 読んで、たからの はこの 記号を 書く。1まいで おわる(★1 しるし・★2 ばしょ+しるし・★3 ばしょ+おおきさ+しるし)", g: 1, sel: '.kk-card[data-kind="takara"]' },
     { d: "26/12/17", t: "ならべかえ:( ス・パ・タ ) ⇩ □□□ の ように、ばらばらの カタカナ・ひらがなを ならべかえて ことばを 書く(たて書き)", g: 1, sel: '.kk-card[data-kind="narabe"]' },
     { d: "26/12/17", t: "なぞる 字:うすい 字を もっと うすく(いんさつで こく なりすぎない ように)", tag: "すべて" },
