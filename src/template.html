@@ -4206,7 +4206,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       `<path d="M${f(x - 5)},${f(y + 2.5)} Q${f(x)},${f(y + 8.5)} ${f(x + 5)},${f(y + 2.5)} Z" fill="none" stroke="#111" stroke-width="0.8"/>`;
     return o;
   };
+  const HTP = typeof hantaiPics !== "undefined" ? hantaiPics : {};
   const htPic = (k, x, y, i) => {
+    // ChatGPT の 絵が あれば それを(はば 32・高さ 26 の わくに 入れる。2まいは 同じ 大きさの 画像なので 大小が のこる)
+    const hk = `${k}-${i ? 1 : 0}`;
+    if (HTP[hk]) return `<image href="${HTP[hk]}" x="${(x - 16).toFixed(2)}" y="${(y - 13).toFixed(2)}" width="32" height="26" preserveAspectRatio="xMidYMid meet"/>`;
     const f = (v) => v.toFixed(2), S = "#111", img = (key, s, dx = 0, dy = 0) => pkImg(key, x - s / 2 + dx, y - s / 2 + dy, s);
     switch (k) {
       case "big": return i ? img("red-apple", 9, 0, 5) : img("red-apple", 24);
