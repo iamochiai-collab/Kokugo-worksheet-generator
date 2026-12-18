@@ -739,6 +739,19 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .st-zoom .q-read .q .paren { flex: none; }
 .sheet-foot { margin-top: auto; padding-top: 4mm; font-size: 8pt; color: var(--light); display: flex; }
 .sheet-foot .seed { margin-left: auto; }
+/* 答えの QRコード:問題の ページの 右下(下の よはくに。番号は その 左)*/
+.sheet .ft-qr { position: absolute; right: var(--margin); bottom: 6mm; width: 13mm; height: 13mm; }
+.sheet .ft-qr svg { display: block; width: 13mm; height: 13mm; }
+.sheet.has-qr .sheet-foot .seed { margin-right: 15mm; }
+.sheet.qr-room .sheet-foot { padding-top: 15mm; }
+/* 答えだけ(QRコードから ひらいた とき):問題の ページと 作る 画面は 出さない */
+body[data-ans-only] #sheets .sheet:not(.is-ans) { display: none !important; }
+body[data-ans-only] .panel, body[data-ans-only] #hw-tab, body[data-ans-only] #mv-tab, body[data-ans-only] .xsite { display: none !important; }
+.ans-only-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 12px; background: #fff7e6; border-bottom: 2px solid #f0a500; position: sticky; top: 0; z-index: 30; font-size: 16px; }
+.ans-only-bar .aob-t { font-weight: bold; font-size: 18px; color: #b06d00; }
+.ans-only-bar button { font: inherit; font-weight: bold; padding: 8px 18px; min-height: 44px; border-radius: 10px; border: 0; background: #2e8fa3; color: #fff; cursor: pointer; }
+.ans-only-bar .aob-msg { flex-basis: 100%; text-align: center; color: #c0392b; }
+@media print { .ans-only-bar { display: none !important; } }
 /* 漢字練習帳 */
 .sheet.rs .rs-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2mm 3mm; font-size: 10.5pt; margin: 3mm 0 2mm; font-weight: normal; }
 .sheet.rs .rs-badge { background: #111; color: #fff; border-radius: 1.5mm; padding: 0.6mm 2.4mm; font-weight: bold; }
@@ -1418,6 +1431,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   <label class="check sheet-only kk-only"><input id="f-big" type="checkbox"> 書く ますを 大きく</label>
   <label class="check sheet-only"><input id="f-ans" type="checkbox" checked> 答えのページ</label>
   <label class="check sheet-only kk-only"><input id="f-anslist" type="checkbox"> 答えは 一覧で</label>
+  <label class="check sheet-only" title="スマホで 読むと 答えの ページだけが 出ます"><input id="f-qr" type="checkbox" checked> 答えの QRコード</label>
   <label class="check sheet-only" title="文章や 絵の プリントで 下が 大きく あいた ときに、中身を すこし 大きく します"><input id="f-fit" type="checkbox" checked> 下が あいたら 大きく する</label>
 
   <div class="buttons">
@@ -7408,6 +7422,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     $("f-seed").value = String(state.seed);
   }
 
+  // 答えの ページが ある 問題の ページ(has-ans:QRコードを つける)と 答えの ページ(is-ans)の しるし
+  const markQ = (h) => h.replace(/class="sheet(?=[ "])/g, 'class="sheet has-ans');
+  const markA = (h) => h.replace(/class="sheet(?=[ "])/g, 'class="sheet is-ans');
   function pages(n, startSeed) {
     const opt = { model: $("f-model").checked };
     const withAns = $("f-ans").checked;
@@ -7415,36 +7432,39 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const out = [];
       for (let i = 0; i < n; i++) {
         const s = buildYoujiSheet(Object.assign({}, state, { seed: startSeed + i, no: i + 1 }));
-        out.push(youjiSheetHtml(s, {}));
-        if (withAns && (YANS.includes(s.ykind) || (s.ykind === "kakikata" && s.layout === "anaume"))) out.push(youjiSheetHtml(s, { answer: true }));
+        const ok = YANS.includes(s.ykind) || (s.ykind === "kakikata" && s.layout === "anaume");
+        out.push(ok ? markQ(youjiSheetHtml(s, {})) : youjiSheetHtml(s, {}));
+        if (withAns && ok) out.push(markA(youjiSheetHtml(s, { answer: true })));
       }
       return out;
     }
     if (state.kind === "pictureStory") return Array.from({ length: n }, (_, i) => {
       const st = { ...state, seed: startSeed };
-      return [pictureStorySheetHtml(st, i + 1), ...(withAns ? [pictureStorySheetHtml(st, i + 1, { answer: true })] : [])];
+      return [markQ(pictureStorySheetHtml(st, i + 1)), ...(withAns ? [markA(pictureStorySheetHtml(st, i + 1, { answer: true }))] : [])];
     }).flat();
     if (isPK(state.kind)) {
       const out = [], P = PK[state.kind];
       for (let i = 0; i < n; i++) {
-        out.push(P.html({ ...state, seed: startSeed }, i + 1, {}));
-        if (withAns && P.ans && !(state.kind === "hagaki" && state.pkopt === "trace")) out.push(P.html({ ...state, seed: startSeed }, i + 1, { answer: true }));
+        const ok = P.ans && !(state.kind === "hagaki" && state.pkopt === "trace"), q = P.html({ ...state, seed: startSeed }, i + 1, {});
+        out.push(ok ? markQ(q) : q);
+        if (withAns && ok) out.push(markA(P.html({ ...state, seed: startSeed }, i + 1, { answer: true })));
       }
       return out;
     }
     if (state.kind === "kanken") {
       const out = [];
       for (let i = 0; i < n; i++) {
-        out.push(...kkSheetsHtml(state, i + 1, {}));
-        if (withAns) out.push(...kkSheetsHtml(state, i + 1, { answer: true }));
+        out.push(...kkSheetsHtml(state, i + 1, {}).map(markQ));
+        if (withAns) out.push(...kkSheetsHtml(state, i + 1, { answer: true }).map(markA));
       }
       return out;
     }
     if (state.kind === "yobi") {
       const out = [];
       for (let i = 0; i < n; i++) {
-        out.push(yobiSheetHtml(state, i + 1, {}));
-        if (withAns && state.ybhint !== "trace") out.push(yobiSheetHtml(state, i + 1, { answer: true }));
+        const ok = state.ybhint !== "trace";
+        out.push(ok ? markQ(yobiSheetHtml(state, i + 1, {})) : yobiSheetHtml(state, i + 1, {}));
+        if (withAns && ok) out.push(markA(yobiSheetHtml(state, i + 1, { answer: true })));
       }
       return out;
     }
@@ -7460,8 +7480,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const out = [];
       for (let i = 0; i < n; i++) {
         const s = buildKimariSheet(Object.assign({}, state, { seed: startSeed + i, no: i + 1 }));
-        out.push(kimariSheetHtml(s, {}));
-        if (withAns) out.push(kimariSheetHtml(s, { answer: true }));
+        out.push(markQ(kimariSheetHtml(s, {})));
+        if (withAns) out.push(markA(kimariSheetHtml(s, { answer: true })));
       }
       return out;
     }
@@ -7469,8 +7489,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const out = [];
     for (let i = 0; i < n; i++) {
       const sheet = buildSheet(Object.assign({}, state, { seed: startSeed + i, no: i + 1 }));
-      out.push(sheetHtml(sheet, opt));
-      if (withAns) out.push(sheetHtml(sheet, Object.assign({ answer: true, list }, opt)));
+      out.push(markQ(sheetHtml(sheet, opt)));
+      if (withAns) out.push(markA(sheetHtml(sheet, Object.assign({ answer: true, list }, opt))));
     }
     return out;
   }
@@ -7700,17 +7720,257 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     writeControls();
     return { seed, msg };
   }
-  // 出した プリントの「シード N」を 番号に かえる
+  // ===== 答えの QRコード(算数プリントと 同じ。問題の ページの 右下、番号の 右)=====
+  //   スマホで 読むと ?p=番号&ans=1 で ひらき、答えの ページだけが 出る。番号には 入らない(この 端末に おぼえる)
+  // QRコード(バイトモード・誤り訂正 M・型番 1〜10)。この アプリで 書いた もの。
+  // qrMatrix(text) → 2次元配列(true=黒)。qrSvg(text, sizeMm) → <svg>
+  var QR = (() => {
+    const TOTAL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+    const ECB = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+    const NB = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+    const ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+    // GF(256)
+    const EXP = new Array(512), LOG = new Array(256);
+    for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+    function rsGen(n) {
+      let g = [1];
+      for (let i = 0; i < n; i++) {
+        const ng = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= mul(g[j], EXP[i]); }
+        g = ng;
+      }
+      return g;
+    }
+    function rsRem(data, n) {
+      const g = rsGen(n), r = new Array(n).fill(0);
+      for (const d of data) {
+        const f = d ^ r[0];
+        r.shift(); r.push(0);
+        for (let j = 0; j < n; j++) r[j] ^= mul(g[j + 1], f);
+      }
+      return r;
+    }
+    const utf8 = (s) => [...unescape(encodeURIComponent(s))].map((c) => c.charCodeAt(0));
+    function encode(text) {
+      const bytes = utf8(text);
+      let v = 1;
+      for (; v <= 10; v++) {
+        const cap = TOTAL[v] - ECB[v] * NB[v], ccBits = v < 10 ? 8 : 16;
+        if (4 + ccBits + bytes.length * 8 <= cap * 8) break;
+      }
+      if (v > 10) throw new Error("QR: 文字が 長すぎます");
+      const dataN = TOTAL[v] - ECB[v] * NB[v], ccBits = v < 10 ? 8 : 16;
+      const bits = [];
+      const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      put(4, 4); put(bytes.length, ccBits);
+      for (const b of bytes) put(b, 8);
+      put(0, Math.min(4, dataN * 8 - bits.length));
+      while (bits.length % 8) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(""), 2));
+      for (let p = 0; data.length < dataN; p++) data.push(p % 2 ? 0x11 : 0xec);
+      // ブロックに わけて 誤り訂正を つけ、まぜる
+      const nb = NB[v], short = Math.floor(dataN / nb), longN = dataN % nb, blocks = [], ecs = [];
+      let k = 0;
+      for (let b = 0; b < nb; b++) {
+        const len = short + (b >= nb - longN ? 1 : 0);
+        blocks.push(data.slice(k, k + len)); k += len;
+        ecs.push(rsRem(blocks[b], ECB[v]));
+      }
+      const out = [];
+      for (let i = 0; i <= short; i++) for (const bl of blocks) if (i < bl.length) out.push(bl[i]);
+      for (let i = 0; i < ECB[v]; i++) for (const e of ecs) out.push(e[i]);
+      return { v, cw: out };
+    }
+    function build(v, cw, mask) {
+      const N = 17 + 4 * v, m = Array.from({ length: N }, () => new Array(N).fill(null));
+      const fn = Array.from({ length: N }, () => new Array(N).fill(false));
+      const set = (r, c, b) => { m[r][c] = b; fn[r][c] = true; };
+      const finder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const R = r0 + r, C = c0 + c;
+          if (R < 0 || C < 0 || R >= N || C >= N) continue;
+          const inr = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          set(R, C, inr && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)));
+        }
+      };
+      finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+      for (let i = 8; i < N - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+      const al = ALIGN[v];
+      const last = al.length - 1;
+      for (let i = 0; i <= last; i++) for (let j = 0; j <= last; j++) {
+        // 3つの 角(ファインダー)と かさなる ところは おかない
+        if (i === 0 && j === 0 || i === 0 && j === last || i === last && j === 0) continue;
+        const r = al[i], c = al[j];
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+      set(N - 8, 8, true); // 黒い 1つ
+      // 形式情報(M=00)
+      const fmtData = (0 << 3) | mask;
+      let rem = fmtData;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+      const fmt = ((fmtData << 10) | rem) ^ 0x5412;
+      const fb = (i) => ((fmt >> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(i, 8, fb(i));
+      set(7, 8, fb(6)); set(8, 8, fb(7)); set(8, 7, fb(8));
+      for (let i = 9; i < 15; i++) set(8, 14 - i, fb(i));
+      for (let i = 0; i < 8; i++) set(8, N - 1 - i, fb(i));
+      for (let i = 8; i < 15; i++) set(N - 15 + i, 8, fb(i));
+      // 型番情報(7〜)
+      if (v >= 7) {
+        let r2 = v;
+        for (let i = 0; i < 12; i++) r2 = (r2 << 1) ^ ((r2 >> 11) * 0x1f25);
+        const vi = (v << 12) | r2;
+        for (let i = 0; i < 18; i++) {
+          const b = ((vi >> i) & 1) === 1, a = Math.floor(i / 3), c = i % 3;
+          set(a, N - 11 + c, b); set(N - 11 + c, a, b);
+        }
+      }
+      // データを ならべる(右下から ジグザグ)
+      const bits = [];
+      for (const c of cw) for (let i = 7; i >= 0; i--) bits.push((c >> i) & 1);
+      let bi = 0;
+      const MASK = [(r, c) => (r + c) % 2 === 0, (r) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => (r * c) % 2 + (r * c) % 3 === 0,
+        (r, c) => ((r * c) % 2 + (r * c) % 3) % 2 === 0, (r, c) => ((r + c) % 2 + (r * c) % 3) % 2 === 0][mask];
+      let up = true;
+      for (let c = N - 1; c >= 1; c -= 2) {
+        if (c === 6) c = 5;
+        for (let i = 0; i < N; i++) {
+          const r = up ? N - 1 - i : i;
+          for (const cc of [c, c - 1]) {
+            if (fn[r][cc]) continue;
+            let b = bi < bits.length ? bits[bi] === 1 : false;
+            bi++;
+            if (MASK(r, cc)) b = !b;
+            m[r][cc] = b;
+          }
+        }
+        up = !up;
+      }
+      return m;
+    }
+    function penalty(m) {
+      const N = m.length;
+      let p = 0;
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) {
+        let run = 1;
+        for (let j = 1; j < N; j++) {
+          const a = pass ? m[j][i] : m[i][j], b = pass ? m[j - 1][i] : m[i][j - 1];
+          if (a === b) { run++; if (j === N - 1 && run >= 5) p += run - 2; }
+          else { if (run >= 5) p += run - 2; run = 1; }
+        }
+      }
+      for (let i = 0; i < N - 1; i++) for (let j = 0; j < N - 1; j++) {
+        const a = m[i][j];
+        if (a === m[i + 1][j] && a === m[i][j + 1] && a === m[i + 1][j + 1]) p += 3;
+      }
+      const pat1 = [true, false, true, true, true, false, true, false, false, false, false], pat2 = [...pat1].reverse();
+      for (let i = 0; i < N; i++) for (let j = 0; j + 11 <= N; j++) for (const pat of [pat1, pat2]) {
+        if (pat.every((x, k) => m[i][j + k] === x)) p += 40;
+        if (pat.every((x, k) => m[j + k][i] === x)) p += 40;
+      }
+      let dark = 0;
+      for (const row of m) for (const x of row) if (x) dark++;
+      p += Math.floor(Math.abs(dark * 20 - N * N * 10) / (N * N)) * 10;
+      return p;
+    }
+    function matrix(text) {
+      const { v, cw } = encode(text);
+      let best = null, bp = Infinity;
+      for (let mk = 0; mk < 8; mk++) {
+        const m = build(v, cw, mk), p = penalty(m);
+        if (p < bp) { bp = p; best = m; }
+      }
+      return best;
+    }
+    function svg(text, sizeMm = 20) {
+      const m = matrix(text), N = m.length, W = N + 8;
+      let d = "";
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (m[r][c]) d += `M${c + 4} ${r + 4}h1v1h-1z`;
+      return `<svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${sizeMm}mm" height="${sizeMm}mm" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+    }
+    return { matrix, svg };
+  })();
+
+  const SITE_URL = "https://iamochiai-collab.github.io/Kokugo-worksheet-generator/";
+  const ansUrl = (code) => `${/^https?:$/.test(location.protocol) && !/claudeusercontent|claude\.ai/.test(location.host) ? location.origin + location.pathname : SITE_URL}?p=${code}&ans=1`;
+  const qrOn = () => store.get("ansQr") !== "0" && !document.body.dataset.ansOnly;
+  // 出した プリントの「シード N」を 番号に かえる(答えの ある 問題の ページには QRコードも)
   function stampCodes(root) {
     const base = codeBase(), memo = {};
     for (const sp of root.querySelectorAll(".sheet-foot .seed")) {
       const m = /シード\s*(\d+)/.exec(sp.textContent);
       if (!m) continue;
-      sp.textContent = "番号 " + codeFmt(memo[m[1]] || (memo[m[1]] = codeOf(base, Number(m[1]))));
+      const code = memo[m[1]] || (memo[m[1]] = codeOf(base, Number(m[1])));
+      sp.textContent = "番号 " + codeFmt(code);
+      const sh = sp.closest(".sheet");
+      if (sh && sh.classList.contains("has-ans") && qrOn()) {
+        try {
+          const q = document.createElement("span");
+          q.className = "ft-qr"; q.innerHTML = QR.svg(ansUrl(code), 13);
+          sp.after(q); sh.classList.add("has-qr");
+          q.style.right = getComputedStyle(sh).paddingRight;   // 紙の よはくに あわせる(文章読解は せまい)
+        } catch (e) { /* 長すぎる ときは つけない */ }
+      }
     }
     return base;
   }
 
+  // QRコードが 中みに かさなる とき:書く 線(字の ない 細い 線)は QRコードの 手前で 止める。
+  //   字や 絵に かさなる ときは 下を あけて つめなおし、それでも だめなら その ページは QRコードを やめる
+  function qrFix(root) {
+    const pagePx = 297 * 96 / 25.4;
+    for (const sh of root.querySelectorAll(".sheet.has-qr")) {
+      const q = sh.querySelector(".ft-qr"), foot = sh.querySelector(".sheet-foot");
+      if (!q) continue;
+      const tr = sh.style.transform;
+      sh.style.transform = "";
+      const mm = sh.getBoundingClientRect().width / (sh.classList.contains("tate") || sh.classList.contains("land") ? 297 : 210);
+      const over = (r, Q) => r.right > Q.left + 1 && r.left < Q.right - 1 && r.bottom > Q.top + 1 && r.top < Q.bottom - 1;
+      const hits = () => {
+        const Q = q.getBoundingClientRect(), lines = [], other = [];
+        for (const e of sh.querySelectorAll("*")) {
+          if (q.contains(e) || (foot && foot.contains(e))) continue;
+          if (e.parentElement && e.parentElement.closest("svg")) continue;
+          const txt = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+          if (txt.length) {
+            // 字は 字の ほんとうの はばで
+            for (const t of txt) { const rg = document.createRange(); rg.selectNodeContents(t); if ([...rg.getClientRects()].some((r) => over(r, Q))) { other.push(e); break; } }
+            continue;
+          }
+          const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+          if (!r.width && !r.height) continue;
+          const lined = cs.borderBottomStyle !== "none" || cs.borderTopStyle !== "none";
+          if (e.tagName !== "svg" && e.tagName !== "IMG" && !lined && cs.backgroundImage === "none") continue;
+          if (!over(r, Q)) continue;
+          if (lined && !e.children.length && r.height < 9 * mm) lines.push(e); else other.push(e);
+        }
+        return { lines, other, Q };
+      };
+      const one = { querySelectorAll: () => [sh] };
+      let h = hits();
+      for (const e of h.lines) {
+        // 線は QRコードの 2mm 手前まで
+        const r = e.getBoundingClientRect(), z = r.width / (e.offsetWidth || r.width || 1);
+        e.style.width = Math.max(10, (h.Q.left - 2 * mm - r.left) / z).toFixed(1) + "px";
+        e.style.flex = "none";
+      }
+      if (h.other.length) {
+        sh.classList.add("qr-room");
+        fillSheets(one);
+        h = hits();
+        if (h.other.length || h.lines.length || sh.offsetHeight > pagePx * (sh.classList.contains("tate") || sh.classList.contains("land") ? 210 / 297 : 1) + 1) {
+          sh.classList.remove("qr-room", "has-qr");
+          q.remove();
+          fillSheets(one);
+        }
+      }
+      sh.style.transform = tr;
+    }
+  }
   function show(n, startSeed) {
     setOrient();
     const html = pages(n, startSeed).join("");
@@ -7721,6 +7981,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     applyOrient($("sheets"));
     fixZoom($("sheets"));
     fillSheets($("sheets"));
+    qrFix($("sheets"));
     fitWidth();
     favSync();
     updateMini();
@@ -8389,6 +8650,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/19", t: "答えの QRコード:答えの ある プリントの 右下に QRコード(スマホで 読むと 答えの ページだけが 出る。いんさつ・PDFも)。「答えの QRコード」で けせる", tag: "すべて" },
     { d: "26/12/19", t: "ようじ:うんぴつに「ますの 中の みじかい 線(20こ)」(よこ・たて・ななめ → はね・はらい → L・7・く・V。○から 矢印の むきに なぞる)", g: 0, sel: '.yj-card[data-ykind="unpitsu"]' },
     { d: "26/12/18", t: "えの ことばを さがそう:ますの 中から 絵の ことばを さがして ○で かこむ(★1 3×3・★2 4×4・★3 5×5)。ヒントは 絵だけ・字の かず・ことば", g: 1, sel: '.kk-card[data-kind="sagashi"]' },
     { d: "26/12/18", t: "ようじ:あなうめに「あなの ばしょ:ぜんぶ」(ことばの 字を ぜんぶ 書く。カードでも)", g: 0, sel: '.yj-card[data-ykind="ana"]', opts: { yapos: "all" } },
@@ -9211,6 +9473,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         if (document.body.dataset.view === "sheet") show(1, state.seed);
       });
     }
+    // 答えの QRコード(番号には 入れない。この 端末に おぼえる)
+    $("f-qr").checked = store.get("ansQr") !== "0";
+    $("f-qr").addEventListener("change", () => {
+      store.set("ansQr", $("f-qr").checked ? "1" : "0");
+      if (document.body.dataset.view === "sheet") show(1, state.seed);
+    });
     window.addEventListener("resize", fitWidth);
     $("b-close").addEventListener("click", () => $("batch").close());
     $("b-make").addEventListener("click", () => {
@@ -9697,7 +9965,21 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       applyPreset({ p: { grade: 1, kind: "pictureStory" } });
       writeControls(); paintGrade(); show(1, state.seed);
     }
-    if (p0) { const r = codeApply(p0); if (typeof r === "object") { paintGrade(); show(1, r.seed); if (r.msg) setMsg(r.msg); } }
+    if (p0 && query.get("ans") === "1") {
+      // QRコードから:答えの ページだけを 出す
+      document.body.dataset.ansOnly = "1";
+      const r = codeApply(p0);
+      const bar = document.createElement("div");
+      bar.className = "ans-only-bar";
+      bar.innerHTML = `<span class="aob-t">こたえ</span><span>番号 ${codeFmt(p0.replace(/\D/g, ""))}</span><button type="button" id="aob-print">いんさつ・PDF</button>`;
+      $("sheets").before(bar);
+      $("aob-print").addEventListener("click", () => window.print());
+      if (typeof r === "object") {
+        $("f-ans").checked = true; readControls("f-ans");
+        paintGrade(); show(1, r.seed);
+        if (!$("sheets").querySelector(".sheet.is-ans")) bar.insertAdjacentHTML("beforeend", `<span class="aob-msg">この プリントには 答えの ページが ありません。</span>`);
+      } else bar.insertAdjacentHTML("beforeend", `<span class="aob-msg">${esc(String(r))}</span>`);
+    } else if (p0) { const r = codeApply(p0); if (typeof r === "object") { paintGrade(); show(1, r.seed); if (r.msg) setMsg(r.msg); } }
   } catch (e) { /* なし */ }
 
 })();
