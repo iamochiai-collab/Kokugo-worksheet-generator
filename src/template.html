@@ -747,6 +747,9 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 /* 答えだけ(QRコードから ひらいた とき):問題の ページと 作る 画面は 出さない */
 body[data-ans-only] #sheets .sheet:not(.is-ans) { display: none !important; }
 body[data-ans-only] .panel, body[data-ans-only] #hw-tab, body[data-ans-only] #mv-tab, body[data-ans-only] .xsite { display: none !important; }
+/* 答えの ページと 上の おび いがいは 何も 出さない(メニュー・ほかの プリントへ 行けない) */
+body[data-ans-only] > *:not(#sheets):not(.ans-only-bar) { display: none !important; }
+body[data-ans-only] #sheets { display: block !important; }
 .ans-only-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 12px; background: #fff7e6; border-bottom: 2px solid #f0a500; position: sticky; top: 0; z-index: 30; font-size: 16px; }
 .ans-only-bar .aob-t { font-weight: bold; font-size: 18px; color: #b06d00; }
 .ans-only-bar button { font: inherit; font-weight: bold; padding: 8px 18px; min-height: 44px; border-radius: 10px; border: 0; background: #2e8fa3; color: #fff; cursor: pointer; }
@@ -6251,13 +6254,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   // 画面の 切りかえ。プリントを 出す ときに 履歴を 1つ ふやすので、ブラウザの「戻る」で メニューに もどれる
   let homeScroll = 0;
   function goSheet() {
-    if (document.body.dataset.view !== "sheet") {
+    // 答えだけの とき(QRコードから)は 履歴を ふやさない(もどると この ページから 出る)
+    if (document.body.dataset.view !== "sheet" && !document.body.dataset.ansOnly) {
       homeScroll = window.scrollY;
       try { history.pushState({ view: "sheet" }, ""); } catch (e) { /* 履歴が 使えなくても 動く */ }
     }
     document.body.dataset.view = "sheet";
   }
   function goHome(fromHistory) {
+    if (document.body.dataset.ansOnly) return;   // 答えだけの ときは メニューに もどらない(ほかの プリントを 見せない)
     if (!fromHistory && history.state && history.state.view === "sheet") {
       try { history.back(); return; } catch (e) { /* そのまま 下へ */ }
     }
@@ -6268,6 +6273,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     setTimeout(() => { reSeg(); refreshThumbs(); }, 0);
   }
   window.addEventListener("popstate", (e) => {
+    if (document.body.dataset.ansOnly) { document.body.dataset.view = "sheet"; return; }
     if (e.state && e.state.view === "sheet") {
       if ($("sheets").children.length) { document.body.dataset.view = "sheet"; fitWidth(); }
     } else if (document.body.dataset.view === "sheet") goHome(true);
