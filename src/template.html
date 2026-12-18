@@ -1253,7 +1253,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <span class="stepper"><button type="button" class="st-btn" data-for="f-ypn" data-step="-1" aria-label="1つ へらす">−</button><select id="f-ypn"><option value="8">8もん</option><option value="7">7もん</option><option value="6">6もん</option><option value="5">5もん</option><option value="4">4もん(大きい ます)</option><option value="3">3もん(もっと 大きい ます)</option></select><button type="button" class="st-btn" data-for="f-ypn" data-step="1" aria-label="1つ ふやす">＋</button></span>
   </label>
   <label class="sheet-only yj-only">あなの ばしょ
-    <select id="f-yapos"><option value="head">さいしょの じ</option><option value="any">どこでも</option></select>
+    <select id="f-yapos"><option value="head">さいしょの じ</option><option value="any">どこでも</option><option value="all">ぜんぶ(ことばを ぜんぶ 書く)</option></select>
   </label>
   <label class="sheet-only yj-only">こたえかた
     <select id="f-yans"><option value="write">ますに かく</option><option value="card">きって はる(カード)</option><option value="circle">えらんで ○</option></select>
@@ -4636,8 +4636,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.mix = yrow === "mix";
       s.row = s.mix ? { name: "あ〜わ行", chars: rows.flatMap((r) => r.chars) }
         : yrow === "auto" || yrow == null || !(ri >= 0 && ri < rows.length) ? rows[(seed - 1) % rows.length] : rows[ri];
-      s.apos = yapos === "any" ? "any" : "head";
-      s.ans = ["card", "circle"].includes(yans) ? yans : "write";
+      // all:ことばの 字を ぜんぶ あなに する(ことばは さいしょの 字で えらぶ。○で えらぶ は 書く に する)
+      s.apos = ["any", "all"].includes(yapos) ? yapos : "head";
+      s.ans = ["card", "circle"].includes(yans) && !(s.apos === "all" && yans === "circle") ? yans : "write";
       s.pn = Math.max(3, Math.min(8, Number(ypn) || 5));
       const chars = s.row.chars;
       const pool = shuffled(((YD.pics || {}).hira || []).filter((x) => YPICS[x.pic]), rng);
@@ -4672,7 +4673,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         it.opts = shuffled([it.ch, ...shuffled(r.chars.filter((c) => c !== it.ch), rng).slice(0, 2)], rng);
       }
       s.items = items;
-      s.cards = shuffled(items.map((it) => it.ch), rng);
+      s.cards = shuffled(s.apos === "all" ? items.flatMap((it) => [...it.w]) : items.map((it) => it.ch), rng);
     } else if (ykind === "word") {
       const t = YD.themes, auto = ytheme === "auto" || ytheme == null;
       const ti = auto ? (seed - 1) % t.length : Number(ytheme) % t.length;
@@ -4942,7 +4943,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       const circ = s.ans === "circle", card = s.ans === "card" && !ans;
       let mb = 26, pic = 40, ch = 12;
       for (let k = 0; k < 3; k++) {
-        const cardH = card ? (Math.ceil(N * (mb + 4) / (s.tate ? 255 : 182)) * (mb + 4) + 12) : 0;
+        const cardH = card ? (Math.ceil(s.cards.length * (mb + 4) / (s.tate ? 255 : 182)) * (mb + 4) + 12) : 0;
         if (!s.tate) {
           const H = 226 - cardH, rowH = H / N;
           pic = Math.min(42, rowH * 0.9);
@@ -4958,7 +4959,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       mb = Math.max(9, mb);
       const items = s.items.map((it, i) => {
-        const boxes = [...it.w].map((c, j) => j === it.pos ? ybox(ans ? c : "", ans ? "ans blank" : "blank") : ybox(c, "plain")).join("");
+        const boxes = [...it.w].map((c, j) => j === it.pos || s.apos === "all" ? ybox(ans ? c : "", ans ? "ans blank" : "blank") : ybox(c, "plain")).join("");
         const opts = circ ? `<span class="ana-ch">${it.opts.map((c) => `<span class="c${ans && c === it.ch ? " on" : ""}">${esc(c)}</span>`).join("")}</span>` : "";
         return `<div class="ana-item"><span class="yn">${i + 1}</span>` +
           `<img class="pic" src="${YPICS[it.pic] || ""}" alt="">` +
@@ -4966,10 +4967,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }).join("");
       const cards = card ? `<div class="ana-cards" style="--mb:${mb.toFixed(1)}mm"><div class="cut">✂ きりとって、あいて いる ますに はろう</div>` +
         `<div class="cards">${s.cards.map((c) => `<span class="acard"><i>${esc(c)}</i></span>`).join("")}</div></div>` : "";
-      const inst = { write: "えを みて、あいて いる ますに はいる じを かこう。", card: "したの カードを きりとって、あいて いる ますに はろう。",
+      const inst = s.apos === "all" ? (s.ans === "card" ? "したの カードを きりとって、えの なまえに なる ように ますに はろう。" : "えを みて、えの なまえを ますに かこう。") : { write: "えを みて、あいて いる ますに はいる じを かこう。", card: "したの カードを きりとって、あいて いる ますに はろう。",
                      circle: "あいて いる ますに はいる じを えらんで、○で かこもう。" }[s.ans];
       const rowName = s.mix ? "あ〜わ ぎょう" : s.row.name.replace("行", " ぎょう");
-      body = `<h3 class="yj-h"><span class="yj-badge">${esc(rowName)}</span>の あなうめ</h3>` +
+      body = `<h3 class="yj-h"><span class="yj-badge">${esc(rowName)}</span>${s.apos === "all" ? "で はじまる ことば" : "の あなうめ"}</h3>` +
         `<p class="yj-inst">${inst}</p>` +
         `<div class="yj-rows ana" style="--mb:${mb.toFixed(1)}mm;--pic:${pic.toFixed(1)}mm;--ch:${ch.toFixed(1)}mm">${items}</div>` + cards;
     } else if (s.ykind === "word") {
@@ -5207,7 +5208,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.ylimit = Number($("f-ylimit").value) || 0;
       state.ywn = Number($("f-ywn").value) || 7;
       state.ypn = Number($("f-ypn").value) || 8;
-      state.yapos = $("f-yapos").value === "any" ? "any" : "head";
+      state.yapos = ["any", "all"].includes($("f-yapos").value) ? $("f-yapos").value : "head";
       state.yans = ["card", "circle"].includes($("f-yans").value) ? $("f-yans").value : "write";
       state.ytate = $("f-ytate").value === "v" ? "v" : "h";
       // たて書きは A4 よこで。よこ書きに もどしたら たてに もどす
@@ -5402,6 +5403,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-yapos").value = state.yapos;
       $("f-yans").value = state.yans;
       for (const id of ["f-yapos", "f-yans"]) $(id).closest("label").hidden = state.ykind !== "ana";
+      // ぜんぶ あなの ときは「えらんで ○」は つかえない
+      $("f-yans").querySelector('option[value="circle"]').disabled = state.yapos === "all";
       $("f-ytate").value = state.ytate;
       $("f-ytate").closest("label").hidden = !TATE_KINDS.includes(state.ykind);
       // なぞり方: ひらがな・カタカナは 書き順も、ことば・なまえは うすい 字か 線
@@ -6598,6 +6601,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
     { d: "26/12/17", t: "はんたいの ことば:おおきい ⇔ ちいさい など(ひらがな)。★1・★2 絵を 見て 線で むすぶ・★3 □から えらんで 書く。「出す 絵」で くみを えらべる。「やり方」で ことばだけも", g: 1, sel: '.kk-card[data-kind="hantai"]' },
+    { d: "26/12/18", t: "ようじ:あなうめに「あなの ばしょ:ぜんぶ」(ことばの 字を ぜんぶ 書く。カードでも)", g: 0, sel: '.yj-card[data-ykind="ana"]', opts: { yapos: "all" } },
     { d: "26/12/17", t: "はんたいの ことば:絵を 21くみ ふやして 35くみに(あける⇔しめる・あかるい⇔くらい・のる⇔おりる・あまい⇔からい・なつ⇔ふゆ など)", g: 1, sel: '.kk-card[data-kind="hantai"]' },
     { d: "26/12/17", t: "ヒントを よんで、たからを さがそう:書いて ある ヒントを 読んで、たからの はこの 記号を 書く。1まいで おわる(★1 しるし・★2 ばしょ+しるし・★3 ばしょ+おおきさ+しるし)", g: 1, sel: '.kk-card[data-kind="takara"]' },
     { d: "26/12/17", t: "ならべかえ:( ス・パ・タ ) ⇩ □□□ の ように、ばらばらの カタカナ・ひらがなを ならべかえて ことばを 書く(たて書き)", g: 1, sel: '.kk-card[data-kind="narabe"]' },
