@@ -816,6 +816,23 @@ body[data-ans-only] #sheets { display: block !important; }
 .yj .wline .mb { width: 15mm; height: 15mm; font-size: 11.5mm; }
 .yj .wline.small .mb { width: 13mm; height: 13mm; font-size: 10mm; }
 .yj-row { display: flex; align-items: center; gap: 6mm; }
+/* ひらがな・カタカナ 1まいに 1字 */
+.yj-rows.b1 { justify-content: space-between; gap: 2mm; }
+.b1-badge { font-size: 19pt; padding: 0 4mm 0.5mm; }
+.b1-kaku { margin-left: 3mm; font-size: 11pt; color: #444; border: 1px solid #888; border-radius: 2mm; padding: 0.3mm 2mm; }
+.b1-top { display: flex; gap: 7mm; align-items: flex-start; }
+.yj .mb.b1m { width: 62mm; height: 62mm; font-size: 50mm; }
+.b1-side { display: flex; flex-direction: column; gap: 1.5mm; padding-top: 1mm; }
+.b1-lbl { font-size: 10.5pt; color: #333; }
+.b1-koma { display: flex; flex-wrap: wrap; max-width: 112mm; row-gap: 2mm; }
+.yj .b1-koma .mb { width: 21mm; height: 21mm; }
+.b1-line { display: flex; flex-direction: column; gap: 1mm; }
+.yj .b1-line .masu-line .mb { width: 28mm; height: 28mm; font-size: 22mm; }
+.b1-words { display: flex; gap: 10mm; align-items: center; }
+.b1-word { display: flex; align-items: center; gap: 3mm; }
+.b1-word .pic { width: 22mm; height: 22mm; object-fit: contain; }
+.yj .b1-word .wline .mb { width: 19mm; height: 19mm; font-size: 14.5mm; }
+.yj .b1-word .mb.b1-hole { border-width: 2.6px; }
 .masu-line { display: flex; align-items: flex-start; }
 .yj-word { display: flex; flex-direction: column; gap: 1mm; }
 .yj-word .lbl { font-size: 9pt; color: #666; }
@@ -1070,6 +1087,7 @@ body[data-ans-only] #sheets { display: block !important; }
 .match-svg { width: 182mm; }
 .match-svg .mt-n { font-size: 5px; font-family: "BIZ UDPGothic", sans-serif; }
 .match-svg .mt-w { font-family: "KleeKana", "UD デジタル 教科書体 NK-R", "YuKyokasho", sans-serif; }
+.match-svg .mt-1 { fill: #e53935; font-weight: bold; }
 .yj-rows.names { justify-content: space-evenly; }
 .nm-row { display: flex; align-items: center; gap: 3mm; }
 .nm-lbl { width: 26mm; white-space: nowrap; font-size: 10pt; color: #444; flex: none; }
@@ -1217,7 +1235,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     <input id="f-yname" type="text" maxlength="10" placeholder="れい: やまだ はな">
   </label>
   <label class="sheet-only yj-only">なぞり方
-    <select id="f-ytrace"><option value="font">うすい 字</option><option value="lines">線で なぞる</option><option value="order">書き順(1画ずつ)</option></select>
+    <select id="f-ytrace"><option value="font">うすい 字</option><option value="lines">線で なぞる</option><option value="order">書き順(1画ずつ)</option><option value="big">1まいに 1字(いろつきの 書き順 → 点 → じぶんで)</option></select>
   </label>
   <label class="sheet-only yj-only">線の 種類
     <select id="f-ylstyle"></select>
@@ -2592,7 +2610,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   const YD = typeof youjiData !== "undefined" ? youjiData : { hira: [], kata: [], themes: [], extra: [] };
   const YKINDS = [["hira", "ひらがな なぞり"], ["kata", "カタカナ なぞり"], ["word", "ことば なぞり"], ["pic", "え と ことば(絵を みて かく)"], ["play", "ことば あそび"],
                   ["line", "せんを なぞろう"], ["unpitsu", "うんぴつ(線の れんしゅう)"], ["kakikata", "かきかた(じゆうに 書く)"], ["match", "せんで むすぼう"], ["name", "なまえを かこう"], ["ana", "あなうめ(絵を みて 字を いれる)"]];
-  const YMATCHES = [["word", "え と ひらがな"], ["kata", "え と カタカナ"], ["same", "おなじ え"]];
+  const YMATCHES = [["word", "え と ひらがな"], ["kata", "え と カタカナ"], ["same", "おなじ え"], ["word1", "え と ひらがな(1字めに いろ)"], ["kata1", "え と カタカナ(1字めに いろ)"]];
   const YPICS = typeof youjiPics !== "undefined" ? youjiPics : {};
   const FEELPICS = typeof feelPics !== "undefined" ? feelPics : {};
   const YHINTS = [["first", "さいしょの 字を なぞる"], ["all", "ぜんぶ なぞる(うすい字)"], ["none", "ヒント なし"]];
@@ -5057,6 +5075,20 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       // ylimit:「じゅんばんに」の ときに つかう 行の かず(10 なら あ〜わ行だけ)
       const rows = Number(ylimit) > 0 ? YD[ykind].slice(0, Number(ylimit)) : YD[ykind];
       s.row = yrow === "auto" || yrow == null ? rows[(seed - 1) % rows.length] : YD[ykind][Number(yrow) % YD[ykind].length];
+      if (s.trace === "big") {
+        // 1まいに 1字: 「じゅんばんに」は あ・い・う … と 1字ずつ、行を えらんだ ときは その 行の 字を じゅんに
+        const pool = (yrow === "auto" || yrow == null ? rows : [s.row]).flatMap((r) => r.chars.map((c, i) => ({ c, w: r.words[i], r })));
+        const it = pool[(seed - 1) % pool.length];
+        s.row = it.r;
+        s.tate = false;
+        // その 字の ことば(行の ことば と、絵の ある ことば)。その 字だけ □に する
+        const pics = (YD.pics || {})[ykind] || [], picOf = new Map(pics.filter((x) => YPICS[x.pic]).map((x) => [x.w, x.pic]));
+        const ws = [];
+        if (it.w && it.w !== "-" && it.w.includes(it.c)) ws.push(it.w);
+        const more = shuffled(pics.filter((x) => YPICS[x.pic] && x.w[0] === it.c && !ws.includes(x.w)).map((x) => x.w), rng);
+        ws.push(...more);
+        s.one = { ch: it.c, words: ws.slice(0, 2).map((w) => ({ w, pic: picOf.get(w) || null })) };
+      }
     } else if (ykind === "kakikata") {
       // かきかた: 入れた 文(ひらがな・カタカナ・漢字)。1字ずつ / ことばごと / なぞりだけ
       s.text = String(ytext || "").replace(/\r/g, "").slice(0, 300);
@@ -5100,9 +5132,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       s.rows = shuffled(shapes, rng).map((f, i) => ({ d: f(), from: pics[i * 2], to: pics[i * 2 + 1] }));
     } else if (ykind === "match") {
       s.step = step;
-      s.mode = ["word", "kata", "same"].includes(ymatch) ? ymatch : "word";
+      s.mode = ["word", "kata", "same", "word1", "kata1"].includes(ymatch) ? ymatch : "word";
+      // 1字めに いろ: ことばの さいしょの 字を 赤く 太く して、絵の 音の はじまりと むすびつける
+      s.first = s.mode.endsWith("1");
       const n = [0, 3, 4, 5][step];
-      s.items = pickPics(s.mode === "kata" ? "kata" : "hira", n, rng);
+      s.items = pickPics(s.mode.startsWith("kata") ? "kata" : "hira", n, rng);
       // みぎの ならびは ひだりと ちがう じゅんばんに する(1つも おなじ ばしょに ならない ように)
       let order = [];
       for (let k = 0; k < 50; k++) {
@@ -5384,12 +5418,74 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     }
     return pagesOut.map((h, k) => head(k) + `<div class="kk-area${s.pos === "l" ? " lt" : ""}">${h}</div>` + foot).join("");
   }
+  // ===== ひらがな・カタカナ 1まいに 1字:画ごとに 色・ばんごう・やじるし → 書き順の こま → なぞる → 書きはじめの 点だけ → じぶんで =====
+  // 色だけに たよらない ように、ばんごうと やじるしも かならず つける(白黒で 印刷しても わかる)
+  const B1C = ["#e53935", "#1e6fd9", "#2e9d44", "#ef8a00", "#8e24aa", "#00897b"];
+  const b1Path = (d, col, w) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // mode: model(色・ばんごう・やじるし)/koma(k 画めまで 色、のこりは うすい 灰色)/light(うすい 字)/dots(書きはじめの 点だけ)
+  function b1Svg(ch, mode, k) {
+    const st = KST[ch];
+    if (!st) return "";
+    let body = "", marks = "";
+    const b1Used = [];
+    st.forEach((d, i) => {
+      const col = B1C[i % B1C.length], pts = pathPts(d);
+      if (mode === "model") body += b1Path(d, col, 5.4);
+      else if (mode === "koma") body += i < k ? b1Path(d, col, 6) : b1Path(d, "#e4e4e4", 6);
+      else if (mode === "light") body += b1Path(d, "#d9d9d9", 6);
+      if (pts.length < 2) return;
+      const m = uMeasure(pts), a = m.at(0.5);
+      if (mode === "model") {
+        if (m.len > 14) marks += uArrow(m, Math.min(6, m.len * 0.2), Math.min(m.len * 0.7, 30), 8.5, 1.9).replace(/#111/g, col);
+        // ばんごうは 書きはじめの 手前。ほかの ばんごうと かさなる ときは まわりの べつの ところへ
+        const x0 = pts[0][0], y0 = pts[0][1], cand = [[-9, 6], [-9, -6], [-10, 0], [0, 10], [0, -10], [-6, 11], [-6, -11], [6, 11], [6, -11], [-15, 0]];
+        let nx = 0, ny = 0;
+        for (const [b, c] of cand) {
+          nx = Math.max(6, Math.min(103, x0 + a.tx * b + a.ty * c)); ny = Math.max(6, Math.min(103, y0 + a.ty * b - a.tx * c));
+          if (b1Used.every(([ux, uy]) => Math.hypot(ux - nx, uy - ny) > 10.5)) break;
+        }
+        b1Used.push([nx, ny]);
+        marks += `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="5" fill="${col}"/>` +
+          `<text x="${nx.toFixed(1)}" y="${(ny + 2.6).toFixed(1)}" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#fff" font-family="BIZ UDPGothic, sans-serif">${i + 1}</text>`;
+      } else if (mode === "koma" && i === k - 1) {
+        marks += `<circle cx="${pts[0][0].toFixed(1)}" cy="${pts[0][1].toFixed(1)}" r="4.2" fill="${col}"/>`;
+      } else if (mode === "dots") {
+        marks += `<circle cx="${pts[0][0].toFixed(1)}" cy="${pts[0][1].toFixed(1)}" r="3.4" fill="${col}"/>`;
+      }
+    });
+    return `<svg class="ks" viewBox="0 0 109 109">${body}${marks}</svg>`;
+  }
+  const b1Box = (inner, cls) => `<span class="mb ks-box ${cls || ""}">${inner}</span>`;
+  function bigKanaHtml(s) {
+    const ch = s.one.ch, n = (KST[ch] || []).length, kata = s.ykind === "kata";
+    const hasSt = n > 0;
+    const model = hasSt ? b1Box(b1Svg(ch, "model"), "model b1m") : `<span class="mb model b1m"><i>${esc(ch)}</i></span>`;
+    const koma = hasSt ? Array.from({ length: n }, (_, k) => b1Box(b1Svg(ch, "koma", k + 1))).join("") : "";
+    const row = (cls, kind) => Array.from({ length: 6 }, () => kind === "blank" ? `<span class="mb blank"></span>`
+      : hasSt ? b1Box(b1Svg(ch, kind)) : `<span class="mb trace"><i>${kind === "light" ? esc(ch) : ""}</i></span>`).join("");
+    const words = s.one.words.map((it) => {
+      const boxes = [...it.w].map((c) => c === ch ? `<span class="mb blank b1-hole"></span>` : `<span class="mb plain"><i>${esc(c)}</i></span>`).join("");
+      return `<div class="b1-word">${it.pic ? `<img class="pic" src="${YPICS[it.pic]}" alt="">` : ""}<span class="wline">${boxes}</span></div>`;
+    }).join("");
+    const lbl = (t) => `<span class="b1-lbl">${t}</span>`;
+    return `<h3 class="yj-h"><span class="yj-badge b1-badge">${esc(ch)}</span>を かこう${hasSt ? `<span class="b1-kaku">${n}かく</span>` : ""}</h3>` +
+      `<p class="yj-inst">いろと ばんごうの じゅんに、やじるしの ほうへ かこう。なぞってから、てんの ところから かいて みよう。</p>` +
+      `<div class="yj-rows b1">` +
+      `<div class="b1-top">${model}<div class="b1-side">${hasSt ? lbl("かきじゅん") + `<div class="b1-koma">${koma}</div>` : ""}</div></div>` +
+      `<div class="b1-line">${lbl("① なぞろう")}<div class="masu-line">${row("", "light")}</div></div>` +
+      `<div class="b1-line">${lbl("② てんから かこう")}<div class="masu-line">${row("", "dots")}</div></div>` +
+      `<div class="b1-line">${lbl("③ じぶんで かこう")}<div class="masu-line">${row("", "blank")}</div></div>` +
+      (words ? `<div class="b1-line">${lbl(`④ 「${esc(ch)}」を かいて、ことばに しよう`)}<div class="b1-words">${words}</div></div>` : "") +
+      `</div>`;
+  }
   function youjiSheetHtml(s, opt) {
     const ans = !!opt.answer;
     if (s.ykind === "kakikata") return kakikataSheets(s, ans);
     YT = { trace: s.trace || "font", lstyle: s.lstyle || "dash" };
     let body = "";
-    if (s.ykind === "hira" || s.ykind === "kata") {
+    if ((s.ykind === "hira" || s.ykind === "kata") && s.one) {
+      body = bigKanaHtml(s);
+    } else if (s.ykind === "hira" || s.ykind === "kata") {
       const order = YT.trace === "order";
       // 書き順の ときは、画の かずが いちばん 多い 字に 合わせて ますを 小さく する
       const maxN = Math.max(...s.row.chars.map((ch) => (KST[ch] || [1]).length));
@@ -5662,7 +5758,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         if (s.mode === "same") right = `<image href="${YPICS[it.pic] || ""}" x="${XI}" y="${y + 4}" width="34" height="34"/>`;
         else {
           const size = Math.min(12, 42 / it.w.length);
-          right = `<text x="${XI}" y="${y + 21 + size * 0.36}" font-size="${size.toFixed(1)}" class="mt-w">${esc(it.w)}</text>`;
+          const w = [...it.w], word = s.first ? `<tspan class="mt-1">${esc(w[0])}</tspan>${esc(w.slice(1).join(""))}` : esc(it.w);
+          right = `<text x="${XI}" y="${y + 21 + size * 0.36}" font-size="${size.toFixed(1)}" class="mt-w">${word}</text>`;
         }
         return `<circle cx="${XR}" cy="${y + 21}" r="2.6" fill="#111"/>${right}`;
       }).join("");
@@ -5956,8 +6053,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-ytate").closest("label").hidden = !TATE_KINDS.includes(state.ykind);
       // なぞり方: ひらがな・カタカナは 書き順も、ことば・なまえは うすい 字か 線
       const kanaK = ["hira", "kata"].includes(state.ykind), traceK = kanaK || ["word", "name"].includes(state.ykind);
-      if (!kanaK && state.ytrace === "order") state.ytrace = "lines";
+      if (!kanaK && (state.ytrace === "order" || state.ytrace === "big")) state.ytrace = "lines";
       $("f-ytrace").querySelector('option[value="order"]').hidden = !kanaK;
+      $("f-ytrace").querySelector('option[value="big"]').hidden = !kanaK;
+      if (kanaK && state.ytrace === "big") $("f-ytate").closest("label").hidden = true;
       $("f-ytrace").value = state.ytrace;
       $("f-ytrace").closest("label").hidden = !traceK;
       // うんぴつに かえた ときは 太い うすい 線から、ほかに もどる ときは 点線に
@@ -5967,7 +6066,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         else if (YK_PREV === "unpitsu" || YK_PREV === "kakikata") state.ylstyle = "dash";
         YK_PREV = state.ykind;
       }
-      const lsOk = ["line", "unpitsu", "kakikata"].includes(state.ykind) || (traceK && state.ytrace !== "font");
+      const lsOk = ["line", "unpitsu", "kakikata"].includes(state.ykind) || (traceK && state.ytrace !== "font" && state.ytrace !== "big");
       const allowNone = kanaK && state.ytrace === "order";
       if (!allowNone && state.ylstyle === "none") state.ylstyle = "dash";
       const fukuroOk = state.ykind === "kakikata" || (state.ykind === "unpitsu" && state.yunp === "box");
@@ -7409,6 +7508,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/20", t: "ようじ:ひらがな・カタカナ なぞりの なぞり方に「1まいに 1字」(画ごとに 色・ばんごう・やじるし → 書き順の こま → なぞる → 書きはじめの 点だけ → じぶんで → その 字の ことば)", g: 0, sel: '.yj-card[data-ykind="hira"]', opts: { ytrace: "big" } },
+    { d: "26/12/20", t: "ようじ:せんで むすぼうに「え と ひらがな(1字めに いろ)」「え と カタカナ(1字めに いろ)」(ことばの さいしょの 字を 赤く)", g: 0, sel: '.yj-card[data-ykind="match"]', opts: { ymatch: "word1" } },
     { d: "26/12/19", t: "答えの QRコード:答えの ある プリントの 右下に QRコード(スマホで 読むと 答えの ページだけが 出る。いんさつ・PDFも)。「答えの QRコード」で けせる", tag: "すべて" },
     { d: "26/12/19", t: "ようじ:うんぴつに「ますの 中の みじかい 線(20こ)」(よこ・たて・ななめ → はね・はらい → L・7・く・V。○から 矢印の むきに なぞる)", g: 0, sel: '.yj-card[data-ykind="unpitsu"]' },
     { d: "26/12/18", t: "えの ことばを さがそう:ますの 中から 絵の ことばを さがして ○で かこむ(★1 3×3・★2 4×4・★3 5×5)。ヒントは 絵だけ・字の かず・ことば", g: 1, sel: '.kk-card[data-kind="sagashi"]' },
