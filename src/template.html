@@ -1872,7 +1872,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (v && v.length) READS[g] = v;
   }
   // 小6は 小5と 同じ 話(5・6年用に 書かれた もの)に、小6だけの 話(read6)を 足して 使う
-  if (READS[5]) READS[6] = READS[5].concat(READS[6] || []);
+  //   あとから 足した 話(id が a5-…)は うしろに まわす(前の 番号の 話が ずれない ように)
+  if (READS[5]) READS[6] = READS[5].filter((s) => !/^a5-/.test(s.id)).concat(READS[6] || [], READS[5].filter((s) => /^a5-/.test(s.id)));
   const hasLong = (g) => Boolean(READS[g] && READS[g].length);
   // ジャンル(物語・説明文・評論)。"all" は ぜんぶ
   const GENRES = [["all", "すべて"], ["story", "物語"], ["expo", "説明文"], ["essay", "評論"], ["poem", "詩"], ["letter", "手紙"], ["diary", "日記"],
