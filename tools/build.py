@@ -76,6 +76,9 @@ for path in sorted(root.glob('src/data/read*.json')):
 blocks += reads
 
 # --- 長文プリントの 土台の 高さ(tools/measure_layout.js が 書く) ---
+qwr = root / 'src' / 'data' / 'qwrite.json'
+if qwr.exists():
+    blocks.append(f'  var qwriteData = {qwr.read_text(encoding="utf-8").strip()};')
 lay = root / 'src' / 'data' / 'layout.json'
 if lay.exists():
     blocks.append(f'  var layoutData = {lay.read_text(encoding="utf-8").strip()};')
