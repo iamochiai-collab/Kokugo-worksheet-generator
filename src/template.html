@@ -1892,19 +1892,19 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
 <!-- おしらせ(アップデートの しょうかい)。NOTICE.until まで ホームを ひらいた ときに 出す。「今後 表示しない」で もう 出さない -->
 <dialog class="notice" id="noticeDlg" aria-labelledby="ntTitle">
   <div class="nt-head">
-    <div class="nt-htext"><span class="nt-badge">新しく 追加！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>「ご要望」が</span> <span>追加されました</span></h2></div>
-    <div class="nt-chara"><span class="nt-bubble">声を きかせてね！</span><span class="chara chara-idea" aria-hidden="true"></span></div>
+    <div class="nt-htext"><span class="nt-badge">新しく 追加！</span><small class="nt-kind">アップデートの おしらせ</small><h2 id="ntTitle"><span>QRコードから</span> <span>答えを 読み込める</span><span>ように なりました！</span></h2></div>
+    <div class="nt-chara"><span class="nt-bubble">スマホで 見てね！</span><span class="chara chara-idea" aria-hidden="true"></span></div>
   </div>
-  <p class="nt-lead">右はしの「ご要望」から、こまったことや ほしい プリントを 制作者に 送れます。「このプリント、なんだか変…」というときも、ボタン1つで 番号（シード）と 設定が ぜんぶ 入ります。</p>
+  <p class="nt-lead">プリントの 右下の QRコードを スマホや タブレットで 読むと、その プリントの 答えの ページだけが ひらきます。答えを 印刷しなくても 丸つけが できます。</p>
   <div class="nt-show" id="ntShow">
     <div class="nt-track">
-      <figure><img src="{{UI:how_voice1}}" alt="右はしの「ご要望」の タブ"><figcaption><b>1</b>右はしの「ご要望」を おす</figcaption></figure>
-      <figure><img src="{{UI:how_voice2}}" alt="「いま見ているプリントを入れる」を おした 画面"><figcaption><b>2</b>「いま見ているプリントを入れる」を おすと、分野・番号・設定が ぜんぶ 入る</figcaption></figure>
-      <figure><img src="{{UI:how_voice3}}" alt="どんな声を えらんで 送る 画面"><figcaption><b>3</b>「どんな声？」を えらんで「送る」。写真も 1まい つけられる</figcaption></figure>
+      <figure><img src="{{UI:how_qr1}}" alt="プリントの 右下の QRコード"><figcaption><b>1</b>プリントの 右下に QRコードが つく</figcaption></figure>
+      <figure><img src="{{UI:how_qr2}}" alt="スマホの カメラで QRコードを うつして いる ところ"><figcaption><b>2</b>スマホの カメラで 読んで、ひらく</figcaption></figure>
+      <figure><img src="{{UI:how_qr3}}" alt="スマホに 答えの ページが 出た ところ"><figcaption><b>3</b>その プリントの 答えだけが 出る</figcaption></figure>
     </div>
   </div>
   <div class="nt-nav"><button type="button" class="nt-arr" data-d="-1" aria-label="まえ">‹</button><span class="nt-dots" id="ntDots"></span><button type="button" class="nt-arr" data-d="1" aria-label="つぎ">›</button></div>
-  <p class="nt-note">※ お名前は なくても 送れます。児童・生徒の 名前や 顔は 入れないで ください。</p>
+  <p class="nt-note">※ 答えの ある プリントに つきます。いらない ときは、プリントの 画面の「答えの QRコード」の チェックを はずして ください。</p>
   <div class="nt-btns"><button type="button" class="secondary" id="ntHide">今後 表示しない</button><button type="button" id="ntClose" autofocus>とじる</button></div>
 </dialog>
 
@@ -9004,7 +9004,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   /* ===== おしらせ(アップデートの しょうかい) =====
      NOTICE.until を すぎたら 出さない。「とじる」は この タブの あいだ だけ、「今後 表示しない」は ずっと 出さない。
      ?notice=1 を つけると いつでも 出せる(たしかめ用) */
-  const NOTICE = { id: "voice-2612", until: "2026-12-22T23:59:59+09:00" };
+  const NOTICE = { id: "ansqr-2701", until: "2027-01-15T23:59:59+09:00" };
   let ntIdx = 0, ntTimer = 0;
   function ntGo(i, user) {
     const d = $("noticeDlg"), n = d.querySelectorAll(".nt-track figure").length;
@@ -9017,6 +9017,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   function showNotice(force) {
     const d = $("noticeDlg"), key = "notice:" + NOTICE.id;
+    if (document.body.dataset.ansOnly) return;   // QRコードで 答えを 見に きた 人には 出さない
     if (!force) {
       if (Date.now() > Date.parse(NOTICE.until) || store.get(key) === "hide" || navigator.webdriver) return;
       if (document.querySelector("dialog[open]")) return;
