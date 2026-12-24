@@ -26,6 +26,7 @@ const path = require('path');
             host.innerHTML = T.sheetHtml(sheet, {}) + T.sheetHtml(sheet, { answer: true });
             document.body.dataset.view = 'sheet';
             for (const el of host.querySelectorAll('.sheet')) el.style.transform = '';
+            T.fitOver(host);   // アプリと おなじ(1枚を こえたら 行の すきまを つめる)
             const mm = 96 / 25.4;
             const els = [...host.querySelectorAll('.sheet')];
             const over = els.map((el) => Math.round(el.scrollHeight / mm));

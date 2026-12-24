@@ -601,6 +601,9 @@ body[data-hw="1"] #sheets { padding-bottom: 150px; }
 .item.r .s { flex: 0 1 auto; min-width: 0; }
 .item.r .paren { flex: 1 0 auto; display: flex; align-items: baseline; }
 .item.r .paren u { flex: 1; width: auto; min-width: 18mm; text-align: center; }
+/* 字の はばが 広い 機種(iPad など)で 読みの 文が 2行に 折れても、行の 高さが かわらない ように(1行の ときは 前と 同じ 高さ) */
+.sheet:not(.long):not(.tk) .item.r > .body { align-items: center; min-height: 10.6mm; }
+.sheet:not(.long):not(.tk) .item.r .s { line-height: 5.5mm; }
 
 /* 書き取りのます */
 .wbox { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; margin: 0 2px; }
@@ -7197,6 +7200,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (n === 1) $("f-seed").value = codeFmt(codeOf(codeBase(), startSeed));
     applyOrient($("sheets"));
     fixZoom($("sheets"));
+    fitOver($("sheets"));
     fillSheets($("sheets"));
     qrFix($("sheets"));
     fitWidth();
@@ -7295,6 +7299,20 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       apply(lo);
       el.dataset.z = lo.toFixed(3);
       sheet.style.transform = tr;
+    }
+  }
+  // 漢字の プリント:字の はばが 広い 機種で 文が 折れて 1枚を こえたら、行の すきま(--row-extra)を つめて 1枚に おさめる。
+  // 画面・PDF・JPG・印刷の どれにも きく。1枚に 入って いる ときは 何も しない
+  function fitOver(root) {
+    const pagePx = (297 * 96) / 25.4 + 0.5;
+    for (const sheet of root.querySelectorAll(".sheet[style*='--row-extra']")) {
+      if (sheet.matches(".land, .tate")) continue;
+      const over = () => sheet.offsetHeight > pagePx, put = (x) => sheet.style.setProperty("--row-extra", `${x.toFixed(2)}mm`);
+      if (!over()) continue;
+      let hi = parseFloat(sheet.style.getPropertyValue("--row-extra")) || 0, lo = -3;
+      put(lo);
+      if (!over()) for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2; put(m); if (over()) hi = m; else lo = m; }
+      put(lo);
     }
   }
   // 印刷の 前: スマホ用の ちぢみを 外し、1ページに 入らない プリントは 中身を すこし ちぢめる
@@ -9079,6 +9097,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     goSheet();
     applyOrient($("sheets"));
     fixZoom($("sheets"));
+    fitOver($("sheets"));
     fillSheets($("sheets"));
     fitWidth();
     window.scrollTo(0, 0);

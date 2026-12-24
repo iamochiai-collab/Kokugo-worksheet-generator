@@ -338,6 +338,8 @@ node tools/test/shots.js         # README 用の 画像を とり直す
 
 ## 1枚に 入るかの 見つもり
 
+字の はばは 機種で ちがう(iPad などは 広い)ので、見つもりで 入る 数でも 文が 2行に 折れる ことが あります。読みの 行は 折れても 高さが かわらない 形に して あり、それでも 1枚を こえたら `fitOver` が 行の すきま(`--row-extra`)を つめます(画面・PDF・JPG・印刷)。広い 字での 検査は、`build/test.html` の「BIZ UDPGothic」を「IPAGothic」に おきかえた ものを `layout.js`・`counts.js` に わたします。
+
 `src/template.html` の `LAYOUT` に、実測した 高さ(mm)が 入っています。
 
 | | 土台 | 大問1つ | 読み 1行 | 書き 1行 | 上限 |

@@ -47,6 +47,7 @@ const path = require('path');
           host.innerHTML = T.sheetHtml(s, { answer });
           const el = host.querySelector('.sheet');
           el.style.transform = '';
+          T.fitOver(host);
           const h = el.scrollHeight / mm;
           n++;
           const where = `${kind} 学年${g} ${genre} ふりがな${furi} 読み${r} 書き${w} seed${seed}${answer ? ' 答え' : ''}`;
