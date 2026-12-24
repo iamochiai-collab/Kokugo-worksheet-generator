@@ -1349,7 +1349,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     </select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden>しゅるい
-    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを よんで、たからを さがそう</option><option value="hantai">はんたいの ことば</option><option value="sagashi">えの ことばを さがそう</option><option value="hint3">3つの ヒントで なあに?</option><option value="itsudoko">いつ・どこで・だれが・なにを した</option><option value="kimochi">こんな とき、どんな きもち?</option><option value="karuta">かるたを つくろう</option><option value="both">(漢字の 読み書きに もどる)</option></select>
+    <select id="f-pkkind"><option value="dakuon">てんてん・まるを つけよう</option><option value="onsu">ことばの おとの かず</option><option value="mark">マーク・ひょうしきを よもう</option><option value="hagaki">はがきの あて名を 書こう</option><option value="narabe">ならべかえ(カタカナ・ひらがな)</option><option value="takara">ヒントを よんで、たからを さがそう</option><option value="hantai">はんたいの ことば</option><option value="sagashi">えの ことばを さがそう</option><option value="hint3">3つの ヒントで なあに?</option><option value="itsudoko">いつ・どこで・だれが・なにを した</option><option value="kimochi">こんな とき、どんな きもち?</option><option value="karuta">かるたを つくろう</option><option value="kuttsuki">くっつきの ことば「が・に・で・と」</option><option value="machibun">文の まちがい さがし</option><option value="both">(漢字の 読み書きに もどる)</option></select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden><span id="f-pkopt-lab">せってい</span>
     <select id="f-pkopt"><option value="auto">★に合わせる</option></select>
@@ -1793,6 +1793,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="name"><span class="n">27</span>かるたを つくろう</span>
       <span class="chara chara-cheer" aria-hidden="true"></span>
       <span class="desc">すきな 行を えらぶと、読みふだと 絵ふだが 出る。きって あそべる。★1は 絵と 文つき、★2は 文を じぶんで、★3は 絵も 文も じぶんで。</span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="kuttsuki">
+      <span class="name"><span class="n">28</span>くっつきの ことば「が・に・で・と」</span>
+      <span class="chara chara-idea" aria-hidden="true"></span>
+      <span class="desc">絵を 見て、文の（　）に「が・に・で・と」を □から えらんで 書く。「は・を・へ」の つぎの ステップ。★1は 2つから、★2は 4つから、★3は（　）が 2つ。</span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="machibun">
+      <span class="name"><span class="n">29</span>文の まちがい さがし</span>
+      <span class="chara chara-think" aria-hidden="true"></span>
+      <span class="desc">「わたしわ こおえんえ いきました」の まちがいを さがす。★1は まちがいの 数を 見て ○、★2は 線を ひく、★3は ただしく 書く。</span>
       <span class="go">作る ▶</span>
     </button>
   </div>
@@ -2522,7 +2534,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function kimariTopicFor(g, ktopic, seed) {
     const list = kimariTopics(g);
     if (!list.length) return null;
-    return list.find((t) => t.id === ktopic) || list[(seed - 1) % list.length];
+    // late(あとから 足した 単元)は「じゅんばんに」に 入れない(前の 番号の プリントが かわらない ように)
+    const auto = list.filter((t) => !t.late);
+    return list.find((t) => t.id === ktopic) || auto[(seed - 1) % auto.length];
   }
   const kmLen = (s) => [...String(s).replace(/｜([^《]+)《[^》]+》/g, "$1")].length;
   // ローマ字で 小文字・大文字を えらべる 単元(①②③⑩は 大文字・小文字 そのものを 学ぶので のぞく)
@@ -4931,6 +4945,142 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const how = blank || lv === 3 ? "◎えと ぶんを かいて、きって あそぼう。" : lv === 2 ? "◎えに あう ぶんを かいて、きって あそぼう。" : "◎ふだを きって、かるたで あそぼう。";
     return pkHead("pk pk-kr", "かるたを つくろう", no, how, ans) + pkSvg(svg, 0);
   }
+  // ===== 2026/12/24:kuttsuki(くっつきの ことば)・machibun(文の まちがい さがし) =====
+  // 1字ずつ おなじ はばで ならべる(（　）や ますの ばしょが 字の かたちで ずれない ように)。すきまは 半分
+  const pkLineW = (t, fs) => [...t].reduce((a, c) => a + (c === " " ? 0.5 : 1), 0) * fs;
+  const pkLine = (x, y, t, fs, fill) => { let o = "", cx = x; for (const c of t) { if (c === " ") { cx += fs * 0.5; continue; } o += pkT(cx + fs / 2, y, c, fs, { font: PK_KANA, fill }); cx += fs; } return o; };
+
+  // ---------- 28 くっつきの ことば「が・に・で・と」(「は・を・へ」の つぎ)----------
+  // [絵, 文]。{ } が こたえ。4つの うち 1つだけが あてはまる 文に する(「りんごと ばなな」の ように よめて しまう ならびに 気を つける)
+  const KT_W = ["が", "に", "で", "と"];
+  const KT1 = [
+    ["rainbow", "そらに にじ{が} でました。"], ["tulip", "にわに はな{が} さきました。"], ["sailboat", "うみに ふね{が} うかんで います。"], ["crescent-moon", "そらに つき{が} でて います。"],
+    ["red-apple", "きに りんご{が} なって います。"], ["railway-car", "えきに でんしゃ{が} とまって います。"], ["frog", "いけに かえる{が} います。"], ["snowflake", "そらから ゆき{が} ふって きました。"],
+    ["alarm-clock", "とけい{が} りんりん なって います。"], ["star", "そらに ほし{が} ひかって います。"], ["mushroom", "やまに きのこ{が} はえて います。"], ["strawberry", "わたしは いちご{が} すきです。"],
+    ["watermelon", "ぼくは すいか{が} たべたいです。"], ["elephant", "ぞうは はな{が} ながいです。"], ["rabbit-face", "うさぎは みみ{が} ながいです。"],
+    ["railway-car", "ぼくは でんしゃ{に} のります。"], ["chair", "わたしは いす{に} すわります。"], ["desk", "ほんを つくえ{に} おきます。"], ["backpack", "ほんを かばん{に} いれます。"],
+    ["tulip", "ちょうが はな{に} とまりました。"], ["deciduous-tree", "さるが き{に} のぼります。"], ["mountain", "ぼくは やま{に} のぼります。"], ["house", "くまが いえ{に} かえります。"],
+    ["box", "いぬが はこ{に} はいりました。"], ["rabbit-face", "ぼくは はっぱを うさぎ{に} あげます。"], ["cat-face", "ぼくは えさを ねこ{に} あげます。"], ["bicycle", "わたしは じてんしゃ{に} のります。"],
+    ["fridge", "たまごを れいぞうこ{に} いれます。"], ["bed", "くまが べっど{に} はいりました。"], ["sled", "ぼくは そり{に} のります。"],
+    ["scissors", "かみを はさみ{で} きります。"], ["pencil", "じを えんぴつ{で} かきます。"], ["soap", "てを せっけん{で} あらいます。"], ["airplane", "ぼくは ひこうき{で} とおくへ いきます。"],
+    ["key", "とびらを かぎ{で} あけます。"], ["kitchen-knife", "にんじんを ほうちょう{で} きります。"], ["saw", "きを のこぎり{で} きります。"], ["blocks", "おしろを つみき{で} つくります。"],
+    ["magnifier", "ありを むしめがね{で} みます。"], ["map", "みちを ちず{で} しらべます。"], ["glue-stick", "かみを のり{で} はります。"], ["pot", "おゆを なべ{で} わかします。"],
+    ["bicycle", "ぼくは じてんしゃ{で} こうえんへ いきます。"], ["bus", "わたしは ばす{で} がっこうへ いきます。"], ["yarn", "てぶくろを けいと{で} あみます。"],
+    ["dog-face", "ぼくは いぬ{と} さんぽを します。"], ["cat-face", "わたしは ねこ{と} ねます。"], ["rabbit-face", "わたしは うさぎ{と} かけっこを します。"], ["dog-face", "いぬ{と} ねこが います。"],
+    ["red-apple", "りんご{と} ばななを かいました。"], ["pencil", "えんぴつ{と} けしごむを かいます。"], ["umbrella", "かさ{と} かばんを もちます。"], ["bear", "ぼくは くま{と} すもうを とりました。"],
+    ["dolphin", "わたしは いるか{と} およぎました。"], ["rice-ball", "おにぎり{と} たまごを たべました。"], ["peach", "もも{と} なしを たべました。"], ["crescent-moon", "つき{と} ほしが ひかって います。"],
+    ["teddy-bear", "わたしは ぬいぐるみ{と} ねます。"], ["strawberry", "いちご{と} ぶどうを たべました。"], ["socks", "くつした{と} ぼうしを かいました。"]
+  ].filter((x) => YPICS[x[0]]);
+  // （　）が 2つ。□の 2つを 1回ずつ つかう(入れかえると おかしく なる 文だけ)
+  const KT2 = [
+    ["monkey-face", "deciduous-tree", "さる{が} き{に} のぼりました。"], ["backpack", "open-book", "かばん{に} ほん{が} はいって います。"], ["dog-face", "box", "いぬ{が} はこ{に} はいりました。"],
+    ["butterfly", "tulip", "ちょう{が} はな{に} とまりました。"], ["desk", "alarm-clock", "つくえ{に} とけい{が} あります。"], ["dog-face", "sailboat", "ぼくは いぬ{と} ふね{に} のりました。"],
+    ["cat-face", "house", "わたしは ねこ{と} いえ{に} かえりました。"], ["dog-face", "railway-car", "ぼくは いぬ{と} でんしゃ{で} でかけました。"], ["crab", "scissors", "かに{が} はさみ{で} かみを きりました。"],
+    ["bear", "pencil", "くま{が} えんぴつ{で} えを かきました。"], ["panda", "soap", "ぱんだ{が} せっけん{で} てを あらいました。"], ["pig-face", "bicycle", "ぶた{が} じてんしゃ{に} のって います。"],
+    ["fox", "telephone", "きつね{が} でんわ{で} はなして います。"], ["mountain", "rainbow", "やま{に} にじ{が} かかりました。"], ["penguin", "sled", "ぺんぎん{が} そり{に} のって います。"],
+    ["bear", "rocket", "ぼくは くま{と} ろけっと{で} つきへ いきました。"], ["tiger-face", "saw", "とら{が} のこぎり{で} きを きりました。"], ["owl", "deciduous-tree", "ふくろう{が} き{に} とまって います。"],
+    ["monkey-face", "blocks", "ぼくは さる{と} つみき{で} あそびました。"], ["rabbit-face", "mountain", "わたしは うさぎ{と} やま{に} のぼりました。"]
+  ].filter((x) => YPICS[x[0]] && YPICS[x[1]]);
+  const KT_OPT = [["auto", "★に合わせる"], ["trace", "うすい 字を なぞる"], ["two", "2つから えらぶ"], ["four", "4つから えらぶ"], ["double", "（　）が 2つ"]];
+  function kuttsukiSheetHtml(st, no, opt) {
+    const ans = !!(opt && opt.answer), lv = st.level || 1, seed = st.seed + no - 1, rng = pkRng(st, no, 7411);
+    const mode = st.pkopt && st.pkopt !== "auto" ? st.pkopt : ["two", "four", "double"][lv - 1];
+    const dbl = mode === "double", n = dbl ? 5 : 6;
+    // 4つの ことばが かたよらない ように、ことばごとの 山札から じゅんに とる
+    let items;
+    if (dbl) items = deckSeq(KT2, n, seed, "kt2").map((d) => d[0]);
+    else {
+      const by = KT_W.map((w) => deckSeq(KT1.filter((x) => x[1].includes(`{${w}}`)), 2, seed, "kt1" + w).map((d) => d[0]));
+      const more = shuffled([0, 1, 2, 3], rng).slice(0, 2), used = new Set();
+      items = [];
+      for (const [k, i] of [[0, 0], [1, 0], [2, 0], [3, 0], [more[0], 1], [more[1], 1]]) {
+        // おなじ 絵は 1まいに 1回だけ
+        const c = [by[k][i], ...KT1.filter((x) => x[1].includes(`{${KT_W[k]}}`))].find((x) => x && !used.has(x[0]) && !items.includes(x));
+        items.push(c); used.add(c[0]);
+      }
+      items = shuffled(items, rng);
+    }
+    let svg = pkName(), top = 13;
+    const box = (x, y, ws, fs) => { const w = ws.length * (fs + 5) + 3; return pkR(x, y - fs * 0.85, w, fs * 1.7, { rx: 2, sw: 0.5 }) + ws.map((c, i) => pkT(x + 1.5 + (i + 0.5) * (fs + 5), y, c, fs, { font: PK_KANA })).join(""); };
+    if (mode === "four") { svg += box(60, 19, KT_W, 7.5); top = 29; }
+    const H = (250 - top) / n, ps = Math.min(31, H - 6);
+    items.forEach((it, i) => {
+      const y = top + i * H, s = it[it.length - 1], pics = it.slice(0, -1);
+      if (i) svg += pkL(0, y - 1, 186, y - 1, 0.25, "#bbb");
+      svg += pkNum(4.5, y + 6, i + 1);
+      pics.forEach((p, k) => { svg += pkImg(p, 11 + k * (ps + 3), y + (H - ps) / 2 - 1, ps); });
+      const x0 = 11 + pics.length * (ps + 3) + 3, parts = s.split(/\{(.)\}/).map((t, k) => (k && k % 2 === 0 ? t.trimStart() : t)), GAP = 3.1;   // （　）の はば(字の 何こぶん)
+      const units = parts.reduce((a, t, k) => a + (k % 2 ? GAP : pkLineW(t, 1)), 0);
+      // なぞる ときは えらばない ので □は 出さない
+      const pick = mode === "two" ? shuffled([parts[1], shuffled(KT_W.filter((w) => w !== parts[1]), rng)[0]], rng) : dbl ? shuffled([parts[1], parts[3]], rng) : null;
+      const two = dbl && units > 15;   // 絵が 2つで 文が 長い ときは 2行に
+      const rows = two ? (() => { const r = [[], []]; parts.forEach((t, k) => r[k < 2 ? 0 : 1].push([k, t])); return r; })() : [parts.map((t, k) => [k, t])];
+      const uMax = Math.max(...rows.map((r) => r.reduce((a, [k, t]) => a + (k % 2 ? GAP : pkLineW(t, 1)), 0)));
+      const fs = Math.min(8, (184 - x0) / uMax), yy = y + H / 2 + (pick ? 5 : 0);
+      if (pick) svg += box(x0, y + 7.5, pick, 5.6);
+      rows.forEach((r, ri) => {
+        let x = x0;
+        const cy = yy + (rows.length > 1 ? (ri ? 7.5 : -4) : 0);
+        for (const [k, t] of r) {
+          if (k % 2 === 0) { svg += pkLine(x, cy, t, fs); x += pkLineW(t, fs); continue; }
+          svg += pkT(x + fs * 0.32, cy, "（", fs * 1.25) + pkT(x + fs * (GAP - 0.42), cy, "）", fs * 1.25);
+          if (ans || mode === "trace") svg += pkT(x + fs * (GAP - 0.1) / 2, cy, t, fs * 1.05, { font: PK_KANA, fill: ans ? PK_RED : "#bbb" });
+          x += fs * GAP;
+        }
+      });
+    });
+    const how = mode === "trace" ? "◎（　）の じを なぞって、ぶんを よもう。" : dbl ? "◎□の 2つを（　）に 1つずつ かこう。" : "◎えを みて、□から えらんで（　）に かこう。";
+    return pkHead("pk pk-kt", "くっつきの ことば", no, how, ans) + pkSvg(svg, seed);
+  }
+
+  // ---------- 29 文の まちがい さがし ----------
+  // {まちがい|ただしい}(どちらも 1字)。は・を・へ、のばす おと、ちいさい 字、ず・づ
+  const MB = [
+    "わたし{わ|は} こ{お|う}えん{え|へ} いきました。", "ぼく{わ|は} ほん{お|を} よみました。", "いも{お|う}と{わ|は} え{お|を} かきます。", "おと{お|う}さん{わ|は} かいしゃ{え|へ} いきます。",
+    "{を|お}にぎり{お|を} たべました。", "せんせ{え|い}が ほん{お|を} よみます。", "が{つ|っ}こう{え|へ} いきます。", "きの{お|う}{わ|は} あめでした。", "にわで はな{お|を} みました。",
+    "ねこ{わ|は} さかな{お|を} たべます。", "でんし{や|ゃ}{お|を} みました。", "{を|お}かあさん{お|を} よびました。", "ぼく{わ|は} き{つ|っ}て{お|を} はりました。", "ひこ{お|う}きが とびました。",
+    "ぼ{お|う}し{お|を} かぶります。", "{を|お}とうと{わ|は} ねて います。", "いぬ{わ|は} そと{え|へ} でました。", "こ{う|お}り{お|を} いれます。", "お{う|お}きな ぞ{お|う}{お|を} みました。",
+    "ち{よ|ょ}うが とんで います。", "わたし{わ|は} て{お|を} あらいます。", "とけ{え|い}{お|を} みました。", "かわ{え|へ} あそびに いきます。", "えんぴつ{お|を} けず{つ|っ}た。", "おね{い|え}さん{わ|は} うたいます。",
+    "みず{お|を} のみました。", "き{よ|ょ}う{わ|は} いい てんきです。", "ろ{お|う}か{お|を} あるきます。", "ど{お|う}ぶつえん{え|へ} いきます。", "いえ{え|へ} かえります。", "くつ{お|を} はいて そと{え|へ} でます。",
+    "ぎ{ゆ|ゅ}うに{ゆ|ゅ}う{お|を} のみます。", "し{や|ゃ}しん{お|を} とりました。", "ね{づ|ず}み{お|を} みつけました。", "てがみ{お|を} かきました。", "こんにち{わ|は}、せんせ{え|い}。", "みか{ず|づ}き{お|を} みました。",
+    "ここで ま{つ|っ}て います。", "お{う|お}かみ{わ|は} やま{え|へ} いきました。", "と{う|お}く{え|へ} いきました。", "ぼくたち{わ|は} うた{お|を} うたいます。", "ざ{つ|っ}し{お|を} かいます。", "ゆうがた いえ{え|へ} かえりました。",
+    "みかんを み{つ|っ}つ たべました。", "と{う|お}り{お|を} あるきます。", "おもち{や|ゃ}{お|を} かたづけます。", "おじいさん{わ|は} はたけ{え|へ} いきました。"
+  ];
+  const mbParse = (s) => {
+    const out = [], re = /\{(.)\|(.)\}|([\s\S])/g;
+    for (let m; (m = re.exec(s));) out.push(m[1] ? { c: m[1], ok: m[2] } : { c: m[3] });
+    return out;
+  };
+  const MB_OPT = [["auto", "★に合わせる"], ["count", "まちがいの 数を おしえる(○)"], ["line", "まちがいに 線を ひく"], ["write", "ただしく 書く"]];
+  function machibunSheetHtml(st, no, opt) {
+    const ans = !!(opt && opt.answer), lv = st.level || 1, seed = st.seed + no - 1;
+    const mode = st.pkopt && st.pkopt !== "auto" ? st.pkopt : ["count", "line", "write"][lv - 1];
+    const n = mode === "write" ? 6 : 8, items = deckSeq(MB, n, seed, "mb").map((d) => mbParse(d[0]));
+    const top = 13, H = (250 - top) / n;
+    let svg = pkName();
+    // ますは どの 文も おなじ 大きさ(いちばん 長い 文に あわせる)。すきまも 1ます
+    const cs = Math.min(mode === "write" ? 12 : 10.5, 175 / Math.max(...items.map((x) => x.length)));
+    items.forEach((it, i) => {
+      const y = top + i * H, cy = y + (mode === "write" ? 11 : H / 2 + 1), k = it.filter((x) => x.ok).length;
+      if (i) svg += pkL(0, y - 1, 186, y - 1, 0.25, "#bbb");
+      svg += pkNum(4.5, cy, i + 1);
+      if (mode === "count") svg += pkT(184, y + 5, `まちがい ${k}つ`, 4.6, { anchor: "end", b: true });
+      it.forEach((x, j) => {
+        const cx = 11 + (j + 0.5) * cs, small = (c) => /[ゃゅょっ]/.test(c), fs = cs * 0.86;
+        const put = (c, yy, f, fill) => (c === " " ? "" : small(c) ? pkT(cx - f * 0.1, yy + f * 0.12, c, f * 0.74, { font: PK_KANA, fill }) : pkT(cx, yy, c, f, { font: PK_KANA, fill }));
+        svg += put(x.c, cy, fs);
+        if (mode === "write") {
+          svg += pkR(11 + j * cs, cy + 8, cs, cs, { sw: 0.4, stroke: "#666" });
+          if (ans) svg += put(x.ok || x.c, cy + 8 + cs / 2, fs * 0.92, x.ok ? PK_RED : "#222");
+        } else if (ans && x.ok) {
+          svg += mode === "count" ? pkRing(cx, cy, cs * 0.56) : pkL(cx - cs * 0.46, cy + cs * 0.6, cx + cs * 0.46, cy + cs * 0.6, 0.9, PK_RED);
+          svg += put(x.ok, cy - cs * 0.98, cs * 0.6, PK_RED);
+        }
+      });
+    });
+    const how = mode === "count" ? "◎まちがって いる じに ○を つけよう。" : mode === "line" ? "◎まちがって いる じに せんを ひこう。" : "◎まちがいを なおして、ただしく かこう。";
+    return pkHead("pk pk-mb", "まちがい さがし", no, how, ans) + pkSvg(svg, seed);
+  }
   const PK = {
     pictureStory: { name: PS_TITLE, short: PS_TITLE, html: pictureStorySheetHtml, opt: PS_OPT, optLabel: "お話", ans: true, fixedLevel: true },
     dakuon: { name: "てんてん・まるを つけよう", short: "てんてん・まる", html: dakuonSheetHtml, opt: DK_OPT, optLabel: "つける 字", ans: true },
@@ -4944,7 +5094,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     hint3: { name: "3つの ヒントで なあに?", short: "3つの ヒント", html: hint3SheetHtml, opt: H3_OPT, optLabel: "こたえ方", ans: true },
     itsudoko: { name: "いつ・どこで・だれが・なにを した", short: "いつ・どこで・だれが", html: itsudokoSheetHtml, opt: IT_OPT, optLabel: "書き方", ans: true },
     kimochi: { name: "こんな とき、どんな きもち?", short: "どんな きもち", html: kimochiSheetHtml, opt: KM2_OPT, optLabel: "えらぶ 数", ans: true },
-    karuta: { name: "かるたを つくろう", short: "かるた", html: karutaSheetHtml, opt: KRT_OPT, optLabel: "行", ans: false }
+    karuta: { name: "かるたを つくろう", short: "かるた", html: karutaSheetHtml, opt: KRT_OPT, optLabel: "行", ans: false },
+    kuttsuki: { name: "くっつきの ことば「が・に・で・と」", short: "くっつきの ことば", html: kuttsukiSheetHtml, opt: KT_OPT, optLabel: "こたえ方", ans: true },
+    machibun: { name: "文の まちがい さがし", short: "まちがい さがし", html: machibunSheetHtml, opt: MB_OPT, optLabel: "やり方", ans: true }
   };
   const isPK = (k) => Object.prototype.hasOwnProperty.call(PK, k);
 
@@ -6625,7 +6777,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   //  せってい は 学年・種類(CODE_KINDS の じゅん)・見えて いる えらぶ ところ。どれも けたを 大きめに きめて おくので、
   //  えらぶ ものが ふえても 前の 番号は かわらない。えらぶ ものは かならず うしろに 足す。
   const CODE_KINDS = ["both", "read", "write", "long", "story", "kimari", "renshu", "nikki", "yobi", "kanken",
-                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara", "hantai", "sagashi", "hint3", "itsudoko", "kimochi", "karuta", "meisaku"];
+                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara", "hantai", "sagashi", "hint3", "itsudoko", "kimochi", "karuta", "meisaku", "kuttsuki", "machibun"];
   const CODE_CAP = { "f-mwork": 128, "f-yhan": 64, "f-grade": 16, "f-ykind": 32, "f-yrow": 32, "f-ytheme": 64, "f-yplay": 16, "f-ycat": 16, "f-ylstyle": 16, "f-ylayout": 16,
                      "f-yn": 16, "f-ypn": 16, "f-ywn": 16, "f-pkopt": 32, "f-ybhint": 16, "f-kkq": 16, "f-kkmode": 32, "f-nsize": 16, "f-ktopic": 64,
                      "f-gread": 16, "f-gwrite": 16, "f-gstory": 16, "f-genre": 32, "f-read": 32, "f-write": 32 };
@@ -7231,6 +7383,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "3つの ヒントで なあに?", tag: "読むこと", desc: "3つの ヒントを 読んで、あう 絵に ○を つけます。", p: { grade: 1, kind: "hint3", pkopt: "pick" } },
         { name: "いつ・どこで・だれが・なにを した", tag: "書くこと", desc: "絵と ことばの カードを 見て、□に 書いて 文を つくります。", p: { grade: 1, kind: "itsudoko", pkopt: "copy" } },
         { name: "こんな とき、どんな きもち?", tag: "言葉", desc: "場面の 文を 読んで、きもちの 絵に ○を つけます。", p: { grade: 1, kind: "kimochi" } },
+        { name: "くっつきの ことば「が・に・で・と」", tag: "言葉", desc: "絵を 見て、文の（　）に あう ことばを □から えらんで 書きます。", p: { grade: 1, kind: "kuttsuki" } },
         { name: "かるたを つくろう", tag: "言葉あそび", desc: "読みふだと 絵ふだを きって、かるたで あそびます。", p: { grade: 1, kind: "karuta", pkopt: "a" } },
       ] },
     { key: 24, part: "中学部", name: "中学部1段階", short: "1段階",
@@ -7242,6 +7395,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         { name: "ことば あそび", tag: "言葉あそび", desc: "しりとり・ことば さがし・たりない 字・ならべかえ。", p: { grade: 0, y: { ykind: "play", yplay: "mix" } } },
         { name: "文章を よもう", tag: "読むこと", desc: "小1の 文章(物語・説明文・詩 など)と 問い。漢字の 読み書きも 少し。", p: { grade: 1, kind: "long", counts: [2, 2] } },
         { name: "「は」「を」「へ」", tag: "言葉", desc: "わたしは・ほんを・えきへ。正しい ほうを ○で かこみます。", p: { grade: 1, kind: "kimari", ktopic: "wo" } },
+        { name: "くっつきの ことば「が・に・で・と」", tag: "言葉", desc: "絵を 見て、文の（　）に あう ことばを □から えらんで 書きます。", p: { grade: 1, kind: "kuttsuki" } },
+        { name: "文の まちがい さがし", tag: "書くこと", desc: "「わたしわ」「がつこう」などの まちがいを 見つけます。★3は ただしく 書きます。", p: { grade: 1, kind: "machibun" } },
+        { name: "日づけと よう日", tag: "言葉", desc: "一日(ついたち)・二十日(はつか)・火よう日 などを 読んで 書きます。", p: { grade: 1, kind: "kimari", ktopic: "hizuke" } },
         { name: "ちいさい「っ」「ゃ」「ゅ」「ょ」", tag: "言葉", desc: "きって・でんしゃ など、正しい 書き方を ○で えらびます。", p: { grade: 1, kind: "kimari", ktopic: "chiisai" } },
         { name: "マーク・ひょうしきを よもう", tag: "読むこと", desc: "生活の 中の マークと ことばを 線で むすびます。", p: { grade: 1, kind: "mark" } },
         { name: "はがきの あて名を 書こう", tag: "書くこと", desc: "郵便番号・住所・名前・様を、うすい 字を なぞって たて書きで 書きます。", p: { grade: 2, kind: "hagaki", pkopt: "trace" } },
@@ -7373,7 +7529,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     { id: "bunpo", label: "文と 表記", sub: "主語・修飾語・つなぎ言葉・かなづかい", mk: "文", c: "#2f67b1",
       km: ["nobasu", "chiisai", "wo", "kuten", "kata", "kata2", "kanazukai", "shugo", "shushoku", "kosoado", "tsunagi", "tsunagi4", "keitai", "junjo", "bunkumi", "bunsetsu", "bunsei", "hinshi", "katsuyou", "jodoushi"] },
     { id: "kotoba", label: "言葉", sub: "敬語・ことわざ・慣用句・語い", mk: "言", c: "#8a4fc1",
-      km: ["nakama", "ue", "hantai", "teinei", "kotoba3", "jisho", "kotowaza", "kanyoku", "koji", "keigo", "keigo2", "keigo7", "wago", "ruigi", "hiyu", "hanashi", "hougen", "kana", "koten", "yoji", "giongo", "kazoe"] },
+      km: ["nakama", "ue", "hantai", "teinei", "kotoba3", "jisho", "kotowaza", "kanyoku", "koji", "keigo", "keigo2", "keigo7", "wago", "ruigi", "hiyu", "hanashi", "hougen", "kana", "koten", "yoji", "giongo", "kazoe", "hizuke"] },
     { id: "romaji", label: "ローマ字", sub: "訓令式・ヘボン式", mk: "Ａ", c: "#e0861b", km: [] },
     { id: "kana", label: "ひらがな・かきかた", sub: "ようじ", mk: "あ", c: "#c0446f", km: [] }
   ];
@@ -7442,7 +7598,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     kotoba: [
       { id: "keigo", label: "敬語・ていねい", t: ["teinei", "keigo", "keigo2", "keigo7", "hanashi"] },
       { id: "kotowaza", label: "ことわざ・慣用句", t: ["kotowaza", "kanyoku", "koji", "yoji"] },
-      { id: "goi", label: "語い(なかま・反対)", t: ["nakama", "ue", "hantai", "ruigi", "kotoba3", "wago", "jisho", "giongo", "kazoe"] },
+      { id: "goi", label: "語い(なかま・反対)", t: ["nakama", "ue", "hantai", "ruigi", "kotoba3", "wago", "jisho", "giongo", "kazoe", "hizuke"] },
       { id: "hyougen", label: "方言・古典・表現", t: ["hougen", "koten", "kana", "hiyu"] }
     ],
     romaji: [
@@ -7566,7 +7722,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      カタカナ・ひらがな、全角・半角、ことばの あいだの すきまは 同じと みる。ふりがなの 読みでも 見つかる。
      特別支援の 段階べつの 画面では、段階の 内容だけを さがす(算数プリントと 同じ)。 */
   const KM_KW = {   // 教科書や 指導要領の よびかた
-    giongo: "擬音語 擬態語 擬声語 オノマトペ 様子を表す言葉", kazoe: "助数詞 数え方 かぞえかた", machigai: "同音異字 同訓異字 まちがえやすい漢字 間違い 直す",
+    giongo: "擬音語 擬態語 擬声語 オノマトペ 様子を表す言葉", kazoe: "助数詞 数え方 かぞえかた", hizuke: "日付 ひづけ 曜日 ようび カレンダー ついたち はつか 一日 二十日", machigai: "同音異字 同訓異字 まちがえやすい漢字 間違い 直す",
     tsunagi: "接続語 接続詞 つなぎことば", tsunagi4: "接続語 接続詞 つなぎことば", kosoado: "指示語 こそあどことば",
     shushoku: "修飾語 くわしくする", okuri3: "送り仮名", okuri4: "送り仮名", jisho: "辞書 じしょ 国語辞典",
     kanjijiten: "辞書 じしょ 漢和辞典 部首 画数", shugo: "主語 述語 文の組み立て", bunkumi: "主語 述語 文の組み立て",
@@ -7730,6 +7886,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/24", t: "くっつきの ことば「が・に・で・と」:絵を 見て、（　）に □から えらんで 書く(★1 2つから・★2 4つから・★3（　）が 2つ)。「は・を・へ」の つぎに", g: 1, sel: '.kk-card[data-kind="kuttsuki"]' },
+    { d: "26/12/24", t: "文の まちがい さがし:「わたしわ こおえんえ いきました」の まちがいを 見つける(★1 まちがいの 数を おしえる・★2 線を ひく・★3 ただしく 書く)", g: 1, sel: '.kk-card[data-kind="machibun"]' },
+    { d: "26/12/24", t: "ことばの きまり:日づけと よう日(一日=ついたち、二十日=はつか、火よう日 など)の 読み書き", g: 1, sel: '.km-card[data-topic="hizuke"]' },
     { d: "26/12/24", t: "ようじ:おはなしを よもう(「ももたろう」「うさぎと かめ」「おおきな かぶ」など 14この おはなし。ひらがなの みじかい 文を よんで、絵や ことばに ○)", g: 0, sel: '.yj-card[data-ykind="hanashi"]' },
     { d: "26/12/24", t: "名作を 読もう:「ごんぎつね」「手袋を買いに」「注文の多い料理店」「やまなし」「蜘蛛の糸」「トロッコ」「羅生門」「走れメロス」「桃太郎」など 34作品を 246の 場面に 分けて 読む(たて書き・よこ書き、ふりがな、三択・記述)", tag: "すべて", g: 4, sel: '.kk-card[data-kind="meisaku"]' },
     { d: "26/12/22", t: "文章読解:問いの 答え方を「書く(書きぬき・記述)」にも できるように(問いは そのまま。本文に ある 答えは 書きぬき、ほかは 書く)", tag: "すべて", g: 4, sel: '.kk-card[data-story]', opts: { qmode: "write" } },
