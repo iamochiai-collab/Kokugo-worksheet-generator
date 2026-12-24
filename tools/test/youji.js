@@ -43,9 +43,10 @@ const path = require('path');
     });
     jobs.push({ ykind: 'word', ytheme: '14', ywn: 3, ytrace: 'lines', ylstyle: 'grayb', seed: 1 });
     jobs.push({ ykind: 'name', yname: 'やまだ はな', ytrace: 'lines', ylstyle: 'dashf', seed: 1 });
+    for (const w of T.OH) w.sc.forEach((_, i) => jobs.push({ ykind: 'hanashi', yhan: w.id, seed: i + 1 }));
     for (const j of jobs) {
       const s = T.buildYoujiSheet(Object.assign({ no: 1 }, j));
-      const where = `${j.ykind}${j.ytrace ? ' ' + j.ytrace : ''}${j.ylstyle ? ' ' + j.ylstyle : ''} ${j.yrow || j.ytheme || j.yplay || j.ymatch || j.yname || ''}${j.ywn ? ' ' + j.ywn + 'こ' : ''}${j.yscript ? j.yscript + ' ' + j.ycat + ' ' + j.yhint : ''}${j.ystep ? ' step' + j.ystep : ''} seed${j.seed}`;
+      const where = `${j.ykind}${j.ytrace ? ' ' + j.ytrace : ''}${j.ylstyle ? ' ' + j.ylstyle : ''} ${j.yrow || j.ytheme || j.yplay || j.ymatch || j.yname || j.yhan || ''}${j.ywn ? ' ' + j.ywn + 'こ' : ''}${j.yscript ? j.yscript + ' ' + j.ycat + ' ' + j.yhint : ''}${j.ystep ? ' step' + j.ystep : ''} seed${j.seed}`;
       if (s.ykind === 'word' && s.words.length !== Math.min(7, j.ywn)) bad.push(`${where}: ことばが ${s.words.length}`);
       if (s.ykind === 'match') {
         const want = [0, 3, 4, 5][j.ystep];
@@ -76,7 +77,7 @@ const path = require('path');
         for (const it of s.data.items) if (it.letters.join('') === it.w || [...it.letters].sort().join('') !== [...it.w].sort().join('')) bad.push(`${where}: ${it.w}`);
       }
       for (const answer of [false, true]) {
-        if (answer && !['play', 'pic', 'match'].includes(j.ykind)) continue;
+        if (answer && !['play', 'pic', 'match', 'hanashi'].includes(j.ykind)) continue;
         host.innerHTML = T.youjiSheetHtml(s, { answer });
         const el = host.querySelector('.sheet');
         el.style.transform = '';

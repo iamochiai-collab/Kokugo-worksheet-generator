@@ -79,6 +79,19 @@ blocks += reads
 ms = root / 'src' / 'data' / 'meisaku.json'
 if ms.exists():
     blocks.append(f'  var meisakuData = {json.dumps(json.loads(ms.read_text(encoding="utf-8")), ensure_ascii=False)};')
+# ようじの「おはなし」(src/ohanashi.txt)
+oh = []
+for ln in (root / "src" / "ohanashi.txt").read_text(encoding="utf-8").split("\n"):
+    k, body = ln[:1], ln[2:].strip()
+    if k == "@":
+        i, n, o = body.split("|"); oh.append({"id": i, "name": n, "from": o, "sc": []})
+    elif k == "s": oh[-1]["sc"].append({"name": body, "t": [], "q": []})
+    elif k == "t": oh[-1]["sc"][-1]["t"].append(body)
+    elif k == "q":
+        q = body.split("|")
+        assert len(q) == 4 and len(set(q)) == 4, body
+        oh[-1]["sc"][-1]["q"].append(q)
+blocks.append(f'  var ohanashiData = {json.dumps(oh, ensure_ascii=False)};')
 
 # --- 長文プリントの 土台の 高さ(tools/measure_layout.js が 書く) ---
 qwr = root / 'src' / 'data' / 'qwrite.json'
@@ -160,7 +173,7 @@ assert '{{' not in out, out[out.index('{{'):out.index('{{') + 60]
 (root / 'docs').mkdir(exist_ok=True)
 (root / 'docs' / 'index.html').write_text(out, encoding='utf-8')
 
-hook = ('  window.__T = { BANKS, READS, hasLong, buildSheet, sheetHtml, makeRng, splitWord, pickEntries, LAYOUT, fits, maxFor, estHeight, layoutOf, defaultCounts, labelsFor, longSheetFor, rubyHtml, learned, storiesOf, genresOf, genreFor, buildYoujiSheet, youjiSheetHtml, vocabQ, kakiSvg, pathPts, vmSet: (v) => (state.vmode = v), orient: (o) => { document.body.dataset.orient = o === "l" ? "l" : ""; }, applyOrient, hasLong, YD, YPOOL, KM, kimariTopics, buildKimariSheet, kimariSheetHtml, fixZoom, buildRenshuSheet, renshuSheetHtml, KINFO, fillSheets, fitForPrint, state, codeBase, kkBuild, kkSheetsHtml, kkPages, kkOnKun, KK_QS };\n'
+hook = ('  window.__T = { OH, BANKS, READS, hasLong, buildSheet, sheetHtml, makeRng, splitWord, pickEntries, LAYOUT, fits, maxFor, estHeight, layoutOf, defaultCounts, labelsFor, longSheetFor, rubyHtml, learned, storiesOf, genresOf, genreFor, buildYoujiSheet, youjiSheetHtml, vocabQ, kakiSvg, pathPts, vmSet: (v) => (state.vmode = v), orient: (o) => { document.body.dataset.orient = o === "l" ? "l" : ""; }, applyOrient, hasLong, YD, YPOOL, KM, kimariTopics, buildKimariSheet, kimariSheetHtml, fixZoom, buildRenshuSheet, renshuSheetHtml, KINFO, fillSheets, fitForPrint, state, codeBase, kkBuild, kkSheetsHtml, kkPages, kkOnKun, KK_QS };\n'
         '  renderHome();')
 assert out.count('  renderHome();') == 1
 (root / 'build').mkdir(exist_ok=True)
