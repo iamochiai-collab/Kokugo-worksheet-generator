@@ -325,6 +325,7 @@ button.nw-row:hover { background: #fff3c9; }
 .kind-card[data-kind="write"] { --k: var(--k-write); }
 .kind-card[data-kind="long"] { --k: var(--k-long); }
 .kind-card[data-story="1"] { --k: #2f8f8a; }
+.kind-card[data-kind="meisaku"] { --k: #a0365d; }
 .kind-card[data-kind="pic"] { --k: #e0861b; }
 .km-head { grid-column: 1 / -1; margin: 10px 0 -2px; font-weight: bold; font-size: 17px; color: var(--ui-ink); border-top: 1.5px dashed var(--ui-line); padding-top: 14px; }
 .km-head small { font-weight: normal; font-size: 12.5px; color: var(--ui-sub); margin-left: 8px; }
@@ -706,6 +707,15 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .q-read .choices { display: flex; flex-wrap: wrap; gap: 0.6mm 4mm; padding-left: 2.4em; font-size: 8.5pt; line-height: 1.5; }
 .q-read .choice { display: flex; gap: 3px; align-items: baseline; }
 .reading-box { white-space: pre-line; }
+/* 名作を 読もう */
+.ms-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1mm 4mm; margin: 0 0 1.5mm; font-size: 10.5pt; }
+.ms-t b { font-size: 13pt; letter-spacing: 0.03em; }
+.ms-t .ms-n { font-size: 9pt; border: 1px solid #555; border-radius: 1mm; padding: 0 1.6mm; }
+.ms-src { font-size: 6.5pt; line-height: 1.4; color: #555; margin: 0.8mm 0 0; text-align: right; }
+.sheet.sheet.long.ms .reading-box { text-align: left; }
+.sheet.stv .ms-t { margin: 0; margin-block-end: 2mm; }
+.sheet.stv .ms-t .ms-n { padding: 1.6mm 0; }
+.sheet.stv .ms-src { margin: 0; margin-block-start: 1mm; }
 /* 三択 いがいの 問い */
 .q-read .nk-cells { display: flex; flex-wrap: wrap; padding-left: 2.4em; margin-top: 0.8mm; }
 .q-read .nk-cell { width: 1.75em; height: 1.75em; border: 1px solid #555; margin-left: -1px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05em; }
@@ -1318,6 +1328,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <option value="nikki">日記・絵日記</option>
       <option value="yobi">べつの よびかた(ひらがな・カタカナ)</option>
       <option value="kanken">漢検ふう(級で えらぶ)</option>
+      <option value="meisaku">名作を 読もう</option>
     </select>
   </label>
   <label class="sheet-only kk-only pk-c" hidden>しゅるい
@@ -1409,6 +1420,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <option value="3">★★★</option>
     </select>
   </label>
+  <label class="sheet-only kk-only ms-c" hidden>作品
+    <select id="f-mwork"></select>
+  </label>
+  <label class="sheet-only kk-only ms-c" hidden>場面
+    <select id="f-mscene"></select>
+  </label>
+  <button type="button" class="secondary sheet-only kk-only ms-c" id="btn-msall" hidden>この 作品を ぜんぶ 作る</button>
   <label class="sheet-only kk-only">読みの 学年
     <select id="f-gread"></select>
   </label>
@@ -1614,6 +1632,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       <span class="name"><span class="n">5</span>文章読解</span>
       <span class="chara chara-guide" aria-hidden="true"></span>
       <span class="desc">漢字の 問題は なしで、文章(物語・説明文・詩・手紙・新聞 など)と 問い(三択・書きぬき・○× など)、言葉の 意味だけ。<b class="only"></b></span>
+      <span class="go">作る ▶</span>
+    </button>
+    <button class="kind-card kk-card" data-kind="meisaku">
+      <span class="name"><span class="n">名</span>名作を 読もう</span>
+      <span class="chara chara-book" aria-hidden="true"></span>
+      <span class="desc">「ごんぎつね」「手袋を買いに」「注文の多い料理店」「蜘蛛の糸」など。本物の 文章を 場面ごとに 読んで、問いに 答えます。たて書き・よこ書き、ふりがなも えらべます。</span>
       <span class="go">作る ▶</span>
     </button>
     <button class="kind-card kk-card" data-kind="renshu">
@@ -1883,6 +1907,11 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   //   あとから 足した 話(id が a5-…)は うしろに まわす(前の 番号の 話が ずれない ように)
   if (READS[5]) READS[6] = READS[5].filter((s) => !/^a5-/.test(s.id)).concat(READS[6] || [], READS[5].filter((s) => /^a5-/.test(s.id)));
   const hasLong = (g) => Boolean(READS[g] && READS[g].length);
+  // 名作を 読もう(著作権の 切れた 作品。tools/make_meisaku.py が 作る)
+  const MS = typeof meisakuData !== "undefined" ? meisakuData : { works: [], ruby: {}, mean: {} };
+  const MS_DEF = { 1: "dendenmushi", 2: "kyonennoki", 3: "tebukuro", 4: "gongitsune", 5: "chuumon", 6: "kumonoito", 7: "torokko" };
+  const msWork = (id, g) => MS.works.find((w) => w.id === id) || MS.works.find((w) => w.id === MS_DEF[g || 4]) || MS.works[0];
+  const msScene = (w, seed) => (Math.max(1, seed) - 1) % w.scenes.length;   // シード = 場面の 番号
   // ジャンル(物語・説明文・評論)。"all" は ぜんぶ
   const GENRES = [["all", "すべて"], ["story", "物語"], ["expo", "説明文"], ["essay", "評論"], ["poem", "詩"], ["letter", "手紙"], ["diary", "日記"],
                   ["folk", "昔話"], ["bio", "伝記"], ["record", "記録文"], ["howto", "説明書(作り方)"], ["news", "新聞"], ["talk", "話し合い"]];
@@ -2064,6 +2093,22 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     return sheet;
   }
 
+  /* ===== 名作を 読もう =====
+     1まい = 1つの 場面。シードが 場面の 番号なので、つづけて 作ると 話の じゅんに ならぶ。 */
+  function buildMeisaku(st) {
+    const g = st.grade, w = msWork(st.mwork, g), i = msScene(w, st.seed), sc = w.scenes[i];
+    const furi = st.mfuri || "over", vmode = g < 3 ? "none" : ["choice", "none"].includes(st.vmode) ? st.vmode : "write";
+    const rng = makeRng(strHash(sc.id) + g * 101);
+    const pos = spreadAnswers(sc.questions.length, 3, rng);
+    let qs = sc.questions.map((q, k) => Object.assign({ q: q.q }, placeAnswer(q.c, q.a, pos[k], rng)));
+    if (st.qmode === "write") qs = qs.map((q) => toWriteQ(q, sc.passage, g));
+    const sheet = { grade: g, gRead: g, gWrite: g, gStory: g, furi, genre: "all", kind: "long", level: 2, seed: st.seed, no: st.no || 1, groups: [],
+                    tk: false, big: false, label: BANKS[g - 1].label, ms: true, vmode, qmode: st.qmode, tate: (st.mdir || "v") === "v" };
+    sheet.story = { id: sc.id, genre: "story", passage: sc.passage, vocab: sc.vocab, questions: qs, vq: vocabQ(sc.vocab, g, rng, false),
+                    ms: { title: w.title, author: w.author, name: sc.name, i: i + 1, n: w.scenes.length, note: w.note, src: w.src } };
+    return sheet;
+  }
+
   /* ===== 三択の 問いを 書いて 答える 形に かえる =====
      正しい 答えが 本文に そのまま ある(2〜16字) → 書きぬき(字の 数だけ ます)。
      それ いがい → 書く(線。答えの ページには 正しい 答えを(れい)として 出す)。
@@ -2109,6 +2154,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      正しい 意味(src/data/vocab_mean.tsv)と、同じ 学年の ほかの 語の 意味 2つを ならべる。
      まちがいの 意味は、なるべく 同じ なかま(動きの 言葉・ようすの 言葉・ものの 名前)から えらぶ。 */
   const VM = typeof vocabMean !== "undefined" ? vocabMean : {};
+  for (const [w, m] of Object.entries(MS.mean)) if (!VM[w]) VM[w] = m;
   function vClass(m) {
     if (/(ようす|こと|もの|ところ|とき|人|気持ち)$/.test(m)) return "n";
     if (/い$/.test(m)) return "a";
@@ -2210,6 +2256,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      src/data/ruby.json(tools/furigana.py が 作る)に「もとの 文 → {漢字|かんじ} つきの 文」が ある。
      "over" は、子どもの 学年までに 習わない 漢字が 1字でも ある ところに だけ つける。 */
   const RUBY = typeof rubyData !== "undefined" ? rubyData : {};
+  for (const [t, m] of Object.entries(MS.ruby)) if (!RUBY[t]) RUBY[t] = m;
   // 書きぬき・記述に した ときの 言いつけ(toWriteQ)の ふりがな
   Object.assign(RUBY, {
     "文しょうから かきぬきましょう。": "{文|ぶん}しょうから かきぬきましょう。",
@@ -2383,7 +2430,9 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const title = story.genre === "poem" ? lab.story.replace(/文章|文しょう|ぶんしょう/, grade <= 2 ? "し" : "詩")
       : story.genre === "letter" ? lab.story.replace(/文章|文しょう|ぶんしょう/, grade <= 1 ? "てがみ" : "手紙") : lab.story;
     return `<section class="q-group${story.genre ? " sg-" + story.genre : ""}"><h3>${E(n)}${title}</h3>` +
-      `<div class="reading-box">${R(story.passage)}</div>` +
+      (story.ms ? `<p class="ms-t"><b>${R(story.ms.title)}</b><span>${R(story.ms.author)}</span><span class="ms-n">${tate ? `<span class="tcy">${story.ms.i}</span>／<span class="tcy">${story.ms.n}</span>` : `${story.ms.i}／${story.ms.n}`}</span><span>${R(story.ms.name)}</span></p>` : "") +
+      `<div class="reading-box">${story.ms ? R(story.passage).replace(/(^|\n|<br>)(?!と[、 　])(?=[^「『（(\n　])/g, "$1　") : R(story.passage)}</div>` +
+      (story.ms ? `<p class="ms-src">${story.ms.note ? esc(story.ms.note) + " " : ""}本文: 青空文庫(底本 ${esc(story.ms.src["底本"] || "")})</p>` : "") +
       `<div class="q-read">${qs}</div></section>` +
       (story.vocab.length && vmode !== "none"
         ? `<section class="q-group"><h3>${E(n + 1)}${choose ? lab.vocabC : lab.vocab}</h3>` +
@@ -2419,7 +2468,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const tate = storyOnly && sheet.tate;
     const extra = storyOnly ? 0 : slots ? Math.max(0, Math.min(L.cap, (L.limit - used) / slots)) : 0;
     return `<div class="sheet g${gs}${opt.answer ? " answer" : ""}${sheet.kind === "long" ? " long" : ""}${sheet.tk ? " tk" : ""}${sheet.big ? " bigbox" : ""}` +
-      `${sheet.story && furi !== "none" ? " furi" : ""}${tate ? " tate stv" : ""}"` +
+      `${sheet.story && furi !== "none" ? " furi" : ""}${tate ? " tate stv" : ""}${sheet.ms ? " ms" : ""}"` +
       ` style="--row-extra:${extra.toFixed(2)}mm">` +
       `<div class="sheet-head"><span class="label">${lab.title}</span>` +
       `<span class="no">${sheet.no}</span>` +
@@ -5853,7 +5902,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
                   kind: "both", level: 2, nRead: 8, nWrite: 8, seed: 1,
                   npic: 0, npaper: "p", ndir: "v", nline: "line", nsize: "auto", ntitle: false, nframe: "rect", nfeel: "6", nmemo2: "nikki", ybhint: "first", ybn: 5, kkq: 0, kkmode: "rw", kkn: 16, kkdir: "tate", pkopt: "auto", psform: "order",
                   ykind: "hira", yrow: "auto", ytheme: "auto", yplay: "mix", yscript: "hira", ycat: "all", yhint: "first",
-                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, yunp: "wide", ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
+                  ymatch: "word", ystep: 1, yname: "", ylimit: 0, ywn: 7, ypn: 8, ytate: "h", ylstyle: "dash", ycorner: false, ytrace: "font", yn: 5, yunp: "wide", ythick: "mid", yarr: true, ymid: false, ysdot: true, yedot: false, ytext: "", ylayout: "char", ysize: "m", ynum: true, ydir: "v", ypos: "l", ykn: "full", ypic: "none", ypaper: "p", yapos: "head", yans: "write", stdir: "h", mwork: "", mdir: "v", mfuri: "over", rn: 3, rtext: "", tk: false, big: false, stage: 0, ktopic: "auto", rcase: "lower", rstyle: "std", kfuri: "normal", klearn: "prev" };
   // 学年 0 は ようじ
   const gradeLabel = (g) => (g === 0 ? "ようじ" : BANKS[g - 1].label);
 
@@ -5937,10 +5986,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.gWrite = Number($("f-gwrite").value) || state.grade;
       state.gStory = Number($("f-gstory").value) || state.grade;
     }
-    state.furi = $("f-furi").value || "none";
+    if (state.kind !== "meisaku") state.furi = $("f-furi").value || "none";
     state.vmode = ["choice", "none"].includes($("f-vmode").value) ? $("f-vmode").value : "write";
     state.qmode = $("f-qmode").value === "write" ? "write" : "choice";
-    state.stdir = $("f-stdir").value === "v" ? "v" : "h";
+    if (state.kind !== "meisaku") state.stdir = $("f-stdir").value === "v" ? "v" : "h";
     // 長文の 学年に ない ジャンルなら 「すべて」に もどす
     state.genre = genreFor(state.gStory, changedId === "f-grade" ? state.genre : ($("f-genre").value || state.genre));
     state.level = Number($("f-level").value);
@@ -5967,6 +6016,18 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.kkmode = kkMode({ kkmode: $("f-kkmode").value });
       state.kkn = Number($("f-kkn").value) || 16;
       state.kkdir = $("f-kkdir").value === "yoko" ? "yoko" : "tate";
+      setMsg("");
+      return;
+    }
+    if (kind === "meisaku") {
+      const was = state.kind === "meisaku";
+      state.kind = "meisaku";
+      state.mwork = changedId === "f-grade" || !was ? MS_DEF[state.grade] : ($("f-mwork").value || MS_DEF[state.grade]);
+      if (changedId === "f-grade" || changedId === "f-mwork" || !was) { state.seed = 1; $("f-seed").value = "1"; }
+      if (was) {
+        state.mdir = $("f-stdir").value === "h" ? "h" : "v";
+        state.mfuri = $("f-furi").value || "over";
+      }
       setMsg("");
       return;
     }
@@ -6181,6 +6242,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const isNk = state.kind === "nikki";
     for (const el of document.querySelectorAll(".nk-c")) el.hidden = !isNk;
     for (const el of document.querySelectorAll(".yb-c")) el.hidden = state.kind !== "yobi";
+    for (const el of document.querySelectorAll(".ms-c")) el.hidden = state.kind !== "meisaku";
     for (const el of document.querySelectorAll(".kn-c")) el.hidden = state.kind !== "kanken";
     for (const el of document.querySelectorAll(".pk-c")) el.hidden = !isPK(state.kind);
     $("f-kind").closest("label").hidden = isPK(state.kind);
@@ -6252,6 +6314,27 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       $("f-nframe").closest("label").hidden = !(state.npic === 1 || (state.npic === 2 && memo2(state) === "enikki"));
       for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ans", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
                         "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-qmode", "f-tk", "f-big", "f-stdir"]) $(id).closest("label").hidden = true;
+      $("f-seed").value = String(state.seed);
+      return;
+    }
+    if (state.kind === "meisaku") {
+      const w = msWork(state.mwork, state.grade), k = msScene(w, state.seed);
+      state.mwork = w.id;
+      state.seed = k + 1;
+      $("f-kind").value = "meisaku";
+      $("f-mwork").innerHTML = MS.works.map((x) => `<option value="${x.id}">${esc(x.title)}(${esc(x.author)})</option>`).join("");
+      $("f-mwork").value = w.id;
+      $("f-mscene").innerHTML = w.scenes.map((x, i) => `<option value="${i + 1}">${i + 1}／${w.scenes.length} ${esc(x.name)}</option>`).join("");
+      $("f-mscene").value = String(k + 1);
+      $("btn-msall").textContent = `この 作品を ぜんぶ 作る(${w.scenes.length}場面)`;
+      $("f-furi").value = state.mfuri;
+      $("f-stdir").value = state.mdir;
+      $("f-vmode").value = state.vmode;
+      $("f-qmode").value = state.qmode;
+      for (const id of ["f-rn", "f-rtext", "f-level", "f-read", "f-write", "f-model", "f-anslist", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
+                        "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-tk", "f-big"]) $(id).closest("label").hidden = true;
+      for (const id of ["f-furi", "f-stdir", "f-qmode", "f-ans"]) $(id).closest("label").hidden = false;
+      $("f-vmode").closest("label").hidden = state.grade < 3;
       $("f-seed").value = String(state.seed);
       return;
     }
@@ -6394,6 +6477,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       }
       return out;
     }
+    if (state.kind === "meisaku") {
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const s = buildMeisaku(Object.assign({}, state, { seed: startSeed + i, no: i + 1 }));
+        out.push(markQ(sheetHtml(s, {})));
+        if (withAns) out.push(markA(sheetHtml(s, { answer: true })));
+      }
+      return out;
+    }
     const list = $("f-anslist").checked;
     const out = [];
     for (let i = 0; i < n; i++) {
@@ -6437,7 +6529,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      せってい は 画面の えらぶ ところ(CODE_IDS の じゅん。見えて いる ものだけ)を、ふつうの えらびを 0 に して ならべる。
      ふつうの まま なら 0 なので、番号は みじかい。じぶんで 入れた 字(ことば・名前)は 番号に 入らない(この 端末に だけ おぼえる)。 */
   const CTRL_IDS = ["f-grade", "f-gread", "f-gwrite", "f-gstory", "f-genre", "f-furi", "f-vmode", "f-stdir", "f-kind", "f-rn", "f-rtext", "f-ykind", "f-yrow", "f-ytheme", "f-yplay", "f-yscript", "f-ycat", "f-yhint", "f-ymatch", "f-ystep", "f-yname", "f-ylimit", "f-ywn", "f-ypn", "f-yapos", "f-yans", "f-ytate", "f-ytrace", "f-ylstyle", "f-ycorner", "f-yn", "f-ythick", "f-yarr", "f-ymid", "f-ysdot", "f-yedot", "f-ytext", "f-ylayout", "f-ysize", "f-ynum", "f-ydir", "f-ypos", "f-ykn", "f-ypic", "f-ypaper", "f-npic", "f-npaper", "f-ndir", "f-nline", "f-nsize", "f-ntitle", "f-nframe", "f-nfeel", "f-nmemo2", "f-ybhint", "f-ybn", "f-tk", "f-big", "f-level", "f-ktopic", "f-rcase", "f-rstyle", "f-kfuri", "f-klearn",
-                    "f-read", "f-write", "f-model", "f-ans", "f-anslist", "f-pkkind", "f-pkopt", "f-psform", "f-kkq", "f-kkmode", "f-kkn", "f-kkdir", "f-htsel", "f-yunp", "f-qmode"];
+                    "f-read", "f-write", "f-model", "f-ans", "f-anslist", "f-pkkind", "f-pkopt", "f-psform", "f-kkq", "f-kkmode", "f-kkn", "f-kkdir", "f-htsel", "f-yunp", "f-qmode", "f-mwork"];
   // 見える・見えないを きめる もの(学年・種類)を さきに。あとは 新しい ものを うしろに 足して いく(前の 番号が かわらない ように)
   const CODE_FIRST = ["f-grade", "f-kind", "f-ykind", "f-yscript", "f-ylayout", "f-npic", "f-nmemo2",
                       "f-gread", "f-gwrite", "f-gstory", "f-furi", "f-genre", "f-tk", "f-big", "f-read", "f-write", "f-level"];
@@ -6476,8 +6568,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   //  せってい は 学年・種類(CODE_KINDS の じゅん)・見えて いる えらぶ ところ。どれも けたを 大きめに きめて おくので、
   //  えらぶ ものが ふえても 前の 番号は かわらない。えらぶ ものは かならず うしろに 足す。
   const CODE_KINDS = ["both", "read", "write", "long", "story", "kimari", "renshu", "nikki", "yobi", "kanken",
-                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara", "hantai", "sagashi", "hint3", "itsudoko", "kimochi", "karuta"];
-  const CODE_CAP = { "f-grade": 16, "f-ykind": 32, "f-yrow": 32, "f-ytheme": 64, "f-yplay": 16, "f-ycat": 16, "f-ylstyle": 16, "f-ylayout": 16,
+                      "dakuon", "onsu", "mark", "hagaki", "pictureStory", "narabe", "takara", "hantai", "sagashi", "hint3", "itsudoko", "kimochi", "karuta", "meisaku"];
+  const CODE_CAP = { "f-mwork": 128, "f-grade": 16, "f-ykind": 32, "f-yrow": 32, "f-ytheme": 64, "f-yplay": 16, "f-ycat": 16, "f-ylstyle": 16, "f-ylayout": 16,
                      "f-yn": 16, "f-ypn": 16, "f-ywn": 16, "f-pkopt": 32, "f-ybhint": 16, "f-kkq": 16, "f-kkmode": 32, "f-nsize": 16, "f-ktopic": 64,
                      "f-gread": 16, "f-gwrite": 16, "f-gstory": 16, "f-genre": 32, "f-read": 32, "f-write": 32 };
   const codeCap = (el) => el.type === "checkbox" ? 2 : el.tagName === "SELECT" ? (CODE_CAP[el.id] || 8) : 0;
@@ -6596,7 +6688,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     // 前の 形:えらぶ ものの 数で けたが きまって いた。種類が ふえる 前の 数でも ためす
     const save = JSON.parse(JSON.stringify(state)), V0 = V;
     let ok = false;
-    for (const over of [{}, { "f-kind": 9 }, { "f-kind": 8 }, { "f-kind": 7 }, { "f-kind": 6 }]) {
+    for (const over of [{}, { "f-kind": 10 }, { "f-kind": 9 }, { "f-kind": 8 }, { "f-kind": 7 }, { "f-kind": 6 }]) {
       Object.assign(state, JSON.parse(JSON.stringify(save)));
       if (isPK(state.kind)) state.kind = "both";
       writeControls();
@@ -6873,11 +6965,13 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (h.other.length) {
         sh.classList.add("qr-room");
         fillSheets(one);
+        fitLand(sh); // 下を あけた ぶん、よこ向きの 紙は 中みを 入れなおす
         h = hits();
         if (h.other.length || h.lines.length || sh.offsetHeight > pagePx * (sh.classList.contains("tate") || sh.classList.contains("land") ? 210 / 297 : 1) + 1) {
           sh.classList.remove("qr-room", "has-qr");
           q.remove();
           fillSheets(one);
+          fitLand(sh);
         }
       }
       sh.style.transform = tr;
@@ -6909,7 +7003,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   function setOrient() {
     // A4 よこに するのは、ようじの たて書きの ときだけ
     const l = state.grade === 0 ? (state.ytate === "v" && TATE_KINDS.includes(state.ykind)) || kkLand(state)
-      : (state.kind === "long" && !state.nRead && !state.nWrite && state.stdir === "v") || (state.kind === "nikki" && state.npaper === "l");
+      : (state.kind === "meisaku" && state.mdir === "v") || (state.kind === "long" && !state.nRead && !state.nWrite && state.stdir === "v") || (state.kind === "nikki" && state.npaper === "l");
     document.body.dataset.orient = l ? "l" : "";
     PAGE_STYLE.textContent = l ? "@page { size: A4 landscape; margin: 0; }" : "";
   }
@@ -6984,7 +7078,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         el.style.marginBottom = `${el.offsetHeight * (z - 1)}px`;
         return sheet.offsetHeight <= pagePx;
       };
-      let lo = 1, hi = 1.5;
+      let lo = sheet.classList.contains("ms") ? 0.7 : 1, hi = 1.5;   // 名作は 本文を けずれないので、長い 場面は すこし 小さく する
       if (apply(hi)) lo = hi;
       else for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; if (apply(m)) lo = m; else hi = m; }
       apply(lo);
@@ -7158,6 +7252,12 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       state.kkmode = p.kkmode || "rw";
       state.kkq = kkQOf(p.grade);
       state.tk = false;
+    } else if (p.kind === "meisaku") {
+      state.grade = state.gRead = state.gWrite = state.gStory = p.grade;
+      state.kind = "meisaku";
+      state.mwork = p.mwork || MS_DEF[p.grade];
+      state.seed = 1;
+      state.tk = false;
     } else if (p.kind === "renshu") {
       state.grade = state.gRead = state.gWrite = state.gStory = p.grade;
       state.kind = "renshu";
@@ -7271,6 +7371,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     read: [
       { id: "long", label: "漢字 ＋ 長文", f: (it) => it.ds && it.ds.kind === "long" && !it.ds.story },
       { id: "story", label: "文章読解", f: (it) => it.ds && (it.ds.story || it.ds.kind === "pictureStory") },
+      { id: "meisaku", label: "名作を 読もう", f: (it) => !!(it.ds && it.ds.kind === "meisaku") },
       { id: "riyuu", label: "考えと 理由", t: ["riyuu", "genin"] }
     ],
     bunpo: [
@@ -7316,6 +7417,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         out.push({ g, sel: '.kk-card[data-kind="long"]:not([data-story])', name: "漢字 ＋ 長文読解", desc: "漢字の 読み・書きの あとに、長文と 問い。", ds: { kind: "long" } });
         out.push({ g, sel: '.kk-card[data-story]', name: "文章読解", desc: "文章と 問い、言葉の 意味だけ。", ds: { kind: "long", story: "1" } });
       }
+      if (d.id === "read") for (const w of MS.works) if (w.from === g)
+        out.push({ g, sel: '.kk-card[data-kind="meisaku"]', name: `名作『${w.title}』`, desc: `${w.author}。${w.scenes.length}の 場面に 分けて 読みます。`, ds: { kind: "meisaku", mwork: w.id }, opts: { mwork: w.id } });
       for (const t of kimariTopics(g)) {
         const ok = d.id === "romaji" ? /^romaji/.test(t.id) : d.km.includes(t.id);
         if (ok && !out.some((x) => x.topic === t.id)) out.push({ g, sel: `.km-card[data-topic="${t.id}"]`, name: t.name, desc: t.desc, topic: t.id, ds: { kind: "kimari", topic: t.id } });
@@ -7457,6 +7560,10 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       for (const [m, nm] of Object.entries(KK_ONE))
         out.push({ stage: false, g, gname: b.label, name: `漢検 ${kkQOf(g)}級 ${nm}だけ`, desc: `漢検の 級の 漢字で ${nm}の 問題を 1まい まるごと。`, kw: `漢検 漢字検定 ${nm} 画数 総画数 筆順 書き順 何画目 部首 部首名 送りがな 音読み 訓読み 対義語 類義語 熟語 四字熟語`, p: { grade: g, kind: "kanken", kkmode: m } });
       out.push({ stage: false, g, gname: b.label, name: `漢検 ${kkQOf(g)}級 もぎテスト`, desc: "本番みたいな 漢検の もぎテスト(読み・書き取り・画数・筆順・送りがな・部首・対義語・四字熟語 など)。", kw: "漢検 漢字検定 もぎテスト 模擬 過去問 筆順 画数 部首 送りがな 対義語 類義語 熟語の構成 四字熟語 音読み 訓読み", p: { grade: g, kind: "kanken", kkmode: "mogi" } });
+      for (const w of MS.works) if (w.from === g)
+        out.push({ stage: false, g, gname: b.label, name: `名作『${w.title}』`, desc: `${w.author}。本物の 文章を ${w.scenes.length}の 場面に 分けて 読みます。`,
+                   kw: "名作を読もう 名作 文学 物語 小説 読解 " + w.title + " " + w.author + " " + (MS.ruby[w.title] || "").replace(/\{[^|}]+\|([^}]+)\}/g, "$1") + " " + (MS.ruby[w.author] || "").replace(/\{[^|}]+\|([^}]+)\}/g, "$1"),
+                   p: { grade: g, kind: "meisaku", mwork: w.id } });
       for (const t of kimariTopics(g))
         out.push({ stage: false, g, gname: b.label, name: t.name, desc: t.desc,
                    kw: [KM_KW[t.id] || "", ...t.sections.map((x) => x.title), t.id.startsWith("romaji") ? "ローマ字 ろーまじ アルファベット" : ""].join(" "),
@@ -7562,6 +7669,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
+    { d: "26/12/24", t: "名作を 読もう:「ごんぎつね」「手袋を買いに」「注文の多い料理店」「やまなし」「蜘蛛の糸」「トロッコ」「羅生門」など 12作品を 83の 場面に 分けて 読む(たて書き・よこ書き、ふりがな、三択・記述)", tag: "すべて", g: 4, sel: '.kk-card[data-kind="meisaku"]' },
     { d: "26/12/22", t: "文章読解:問いの 答え方を「書く(書きぬき・記述)」にも できるように(問いは そのまま。本文に ある 答えは 書きぬき、ほかは 書く)", tag: "すべて", g: 4, sel: '.kk-card[data-story]', opts: { qmode: "write" } },
     { d: "26/12/22", t: "文章読解:新しく 足した 話(小1〜中学)に 文を 書きたして、前からの 話と 同じくらいの 長さに した。前の 話と にて いた 話は べつの 話に 入れかえ", tag: "すべて" },
     { d: "26/12/22", t: "文章読解:物語・説明文(中学は 評論)を さらに 各学年 25話ずつ 追加(小1〜中学で もう 350話)", tag: "すべて" },
@@ -7737,6 +7845,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         st.kind = "kimari"; st.ktopic = b.dataset.topic || "auto";
         return kimariSheetHtml(buildKimariSheet(st), {});
       }
+      if (b.dataset.kind === "meisaku") { st.kind = "meisaku"; st.mwork = b.dataset.mwork || MS_DEF[G]; st.seed = 1; st.mdir = "h"; return sheetHtml(buildMeisaku(st), {}); }
       if (b.dataset.kind === "yobi") { st.kind = "yobi"; return yobiSheetHtml(st, 1, {}); }
       if (b.dataset.kind === "kanken") { st.kind = "kanken"; st.kkmode = b.dataset.kkmode || "rw"; st.kkq = kkQOf(G); st.kkn = 16; return kkSheetsHtml(st, 1, {})[0]; }
       if (isPK(b.dataset.kind)) { st.kind = b.dataset.kind; st.pkopt = "auto"; return PK[st.kind].html(st, 1, {}); }
@@ -7810,6 +7919,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const keys = st.grade === 0 ? ["grade", ...FAV_Y]
       : st.kind === "kimari" ? ["grade", "kind", "ktopic", "rcase", "rstyle", "kfuri", "klearn"]
       : st.kind === "renshu" ? ["grade", "kind", "rn", "rtext"]
+      : st.kind === "meisaku" ? ["grade", "kind", "mwork", "mdir", "mfuri", "vmode", "qmode"]
       : st.kind === "yobi" ? ["grade", "kind", "ybhint", "ybn"]
       : st.kind === "kanken" ? ["grade", "kind", "kkq", "kkmode", "kkn", "kkdir"]
       : st.kind === "pictureStory" ? ["grade", "kind", "pkopt", "psform"]
@@ -7835,6 +7945,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       return t ? rubyBase(t.name) : "ことばの きまり";
     }
     if (st.kind === "long") return !st.nRead && !st.nWrite ? "文章読解" : "漢字 ＋ 長文読解";
+    if (st.kind === "meisaku") return `名作『${msWork(st.mwork, st.grade).title}』`;
     if (st.kind === "yobi") return "べつの よびかた";
     if (st.kind === "kanken") return `漢検 ${kkQ(st)}級 ` + kkModeName(kkMode(st));
     if (st.kind === "pictureStory") return (PS_STORIES[st.pkopt] || PS_STORIES.library).title + "・" + (PS_FORMS[st.psform] || PS_FORMS.order)[0];
@@ -7842,7 +7953,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     if (st.kind === "nikki") return (st.npic === 2 ? (memo2(st) === "enikki" ? "日記メモ(絵日記)" : "日記メモ") : st.npic ? "絵日記" : "日記") + (st.npaper === "l" ? "(A4 よこ)" : "");
     return ((KANJI_CARDS.find((c) => c.kind === st.kind) || {}).name || "漢字") + (st.tk ? "(大きい 字)" : "");
   }
-  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && st.kind !== "kanken" && st.kind !== "pictureStory" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
+  const favStars = (st) => st.grade > 0 && st.kind !== "kimari" && st.kind !== "renshu" && st.kind !== "nikki" && st.kind !== "yobi" && st.kind !== "meisaku" && st.kind !== "kanken" && st.kind !== "pictureStory" && !(st.kind === "long" && !st.nRead && !st.nWrite) ? "★".repeat(st.level) + "☆".repeat(3 - st.level) : "";
   function favList() {
     try {
       const a = JSON.parse(store.get("favs") || "[]");
@@ -8269,6 +8380,15 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
         show(1, state.seed);
         return;
       }
+      if (b.dataset.kind === "meisaku") {
+        state.kind = "meisaku";
+        state.mwork = b.dataset.mwork || MS_DEF[state.grade];
+        state.seed = 1;
+        writeControls();
+        setMsg("");
+        show(1, 1);
+        return;
+      }
       if (b.dataset.kind === "yobi") {
         state.kind = "yobi";
         writeControls();
@@ -8311,7 +8431,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       if (!b) return;
       const it = FOUND[Number(b.dataset.i)];
       if (!it) return;
-      if (it.p.grade === 0 || it.p.kind === "kimari" || it.p.kind === "renshu" || it.p.kind === "kanken" || isPK(it.p.kind) || it.stage) applyPreset(it);
+      if (it.p.grade === 0 || it.p.kind === "kimari" || it.p.kind === "renshu" || it.p.kind === "meisaku" || it.p.kind === "kanken" || isPK(it.p.kind) || it.stage) applyPreset(it);
       else {
         // ふつうの 学年の 漢字・文章の カード
         const g = it.p.grade;
@@ -8339,6 +8459,8 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
       writeControls();
       show(1, state.seed);
     });
+    $("f-mscene").addEventListener("change", () => { readControls(); state.seed = Number($("f-mscene").value) || 1; writeControls(); show(1, state.seed); });
+    $("btn-msall").addEventListener("click", () => { readControls(); show(msWork(state.mwork, state.grade).scenes.length, 1); });
     $("btn-print").addEventListener("click", () => { fitForPrint(); window.print(); });
     $("btn-batch").addEventListener("click", () => {
       readControls();
@@ -8447,7 +8569,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
     const seed = Number($("b-seed").value) || 1;
     const stateEl = $("b-state");
     // たて書きの 文章は 画像に すると 字が くずれる(html2canvas が たて書きを かけない)ので、印刷から PDF に して もらう
-    if (state.grade > 0 && state.kind === "long" && !state.nRead && !state.nWrite && state.stdir === "v") {
+    if (state.grade > 0 && ((state.kind === "meisaku" && state.mdir === "v") || (state.kind === "long" && !state.nRead && !state.nWrite && state.stdir === "v"))) {
       stateEl.textContent = "たて書きの 文章は ここでは PDF・JPG に できません。「画面に 出す」で 作ってから「印刷」を おし、プリンターを「PDF に 保存」に して ください。";
       return;
     }
@@ -8595,7 +8717,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   let hw = hwLoad();
   const hwSave = () => store.set("hw", hw ? JSON.stringify(hw) : "");
   const isLand = (st) => (st.grade === 0 ? (st.ytate === "v" && TATE_KINDS.includes(st.ykind)) || kkLand(st)
-    : (st.kind === "long" && !st.nRead && !st.nWrite && st.stdir === "v") || (st.kind === "nikki" && st.npaper === "l"));
+    : (st.kind === "meisaku" && st.mdir === "v") || (st.kind === "long" && !st.nRead && !st.nWrite && st.stdir === "v") || (st.kind === "nikki" && st.npaper === "l"));
   let hwMsgTimer = 0;
   function hwMsg(t, cls) {
     const el = $("hw-bar-msg");

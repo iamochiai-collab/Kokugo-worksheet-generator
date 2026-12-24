@@ -171,14 +171,30 @@ def markup(text):
     return post_fix(''.join(f'{{{s}|{r}}}' if r else s for s, r in segs))
 
 
-table, lost = {}, []
-for path in sorted(root.glob('src/data/read*.json')):
-    for d in json.loads(path.read_text(encoding='utf-8')):
-        texts = [d['passage']] + [q['q'] for q in d['questions']] + \
-                [c for q in d['questions'] if not q.get('t') for c in q['c']] + d['vocab'] + \
-                [x[0] if isinstance(x, list) else x for q in d['questions'] if q.get('t') in ('tf', 'order') for x in q['items']] + \
-                [q['ex'] for q in d['questions'] if q.get('t') == 'free' and q.get('ex')]
-        for t in texts:
+def main():
+    table, lost = {}, []
+    for path in sorted(root.glob('src/data/read*.json')):
+        for d in json.loads(path.read_text(encoding='utf-8')):
+            texts = [d['passage']] + [q['q'] for q in d['questions']] + \
+                    [c for q in d['questions'] if not q.get('t') for c in q['c']] + d['vocab'] + \
+                    [x[0] if isinstance(x, list) else x for q in d['questions'] if q.get('t') in ('tf', 'order') for x in q['items']] + \
+                    [q['ex'] for q in d['questions'] if q.get('t') == 'free' and q.get('ex')]
+            for t in texts:
+                if t in table or not HAS_KANJI.search(t):
+                    continue
+                m = markup(t)
+                if m is None:
+                    lost.append(t[:30])
+                else:
+                    table[t] = m
+
+    # --- 語句の 意味(src/data/vocab_mean.tsv。「意味を えらぶ」問題の 選択肢) ---
+    vm = root / 'src' / 'data' / 'vocab_mean.tsv'
+    if vm.exists():
+        for line in vm.read_text(encoding='utf-8').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            t = line.split('\t')[1]
             if t in table or not HAS_KANJI.search(t):
                 continue
             m = markup(t)
@@ -187,59 +203,48 @@ for path in sorted(root.glob('src/data/read*.json')):
             else:
                 table[t] = m
 
-# --- 語句の 意味(src/data/vocab_mean.tsv。「意味を えらぶ」問題の 選択肢) ---
-vm = root / 'src' / 'data' / 'vocab_mean.tsv'
-if vm.exists():
-    for line in vm.read_text(encoding='utf-8').splitlines():
-        if not line.strip() or line.startswith('#'):
+    # --- ことばの きまり(src/data/kimari.txt)の 文 ---
+    # データに もともと ある ｜漢字《よみ》 は そのまま のこし(アプリが「むずかしい 漢字」と して あつかう)、
+    # のこりの 漢字に {漢字|よみ} を つける。
+    sys.path.insert(0, str(root / 'tools'))
+    from kimari import load_kimari
+    EXPL = re.compile(r'(｜[^《]+《[^》]+》)')
+    km_texts = []
+    for t in load_kimari(root / 'src' / 'data' / 'kimari.txt'):
+        for sec in t['sections']:
+            km_texts += [sec['title'], sec['inst']] + sec.get('legend', []) + sec.get('box', [])
+            for it in sec['items']:
+                if isinstance(it, dict):
+                    km_texts += it['order']
+                    continue
+                for q in it:
+                    if q[0] in ('t', 'u'): km_texts.append(q[1])
+                    elif q[0] == 'c': km_texts += q[1]
+                    elif q[0] == 'w': km_texts += [q[1], q[2]]
+    km_n = 0
+    for t in km_texts:
+        if t in table or not HAS_KANJI.search(EXPL.sub('', t)):
             continue
-        t = line.split('\t')[1]
-        if t in table or not HAS_KANJI.search(t):
-            continue
-        m = markup(t)
-        if m is None:
-            lost.append(t[:30])
-        else:
-            table[t] = m
+        out = []
+        for part in EXPL.split(t):
+            if EXPL.fullmatch(part) or not HAS_KANJI.search(part):
+                out.append(part)
+            else:
+                m = markup(part)
+                if m is None:
+                    lost.append(part[:30])
+                    m = part
+                out.append(m)
+        table[t] = ''.join(out)
+        km_n += 1
+    print(f'ことばの きまり: {km_n} 文')
 
-# --- ことばの きまり(src/data/kimari.txt)の 文 ---
-# データに もともと ある ｜漢字《よみ》 は そのまま のこし(アプリが「むずかしい 漢字」と して あつかう)、
-# のこりの 漢字に {漢字|よみ} を つける。
-sys.path.insert(0, str(root / 'tools'))
-from kimari import load_kimari
-EXPL = re.compile(r'(｜[^《]+《[^》]+》)')
-km_texts = []
-for t in load_kimari(root / 'src' / 'data' / 'kimari.txt'):
-    for sec in t['sections']:
-        km_texts += [sec['title'], sec['inst']] + sec.get('legend', []) + sec.get('box', [])
-        for it in sec['items']:
-            if isinstance(it, dict):
-                km_texts += it['order']
-                continue
-            for q in it:
-                if q[0] in ('t', 'u'): km_texts.append(q[1])
-                elif q[0] == 'c': km_texts += q[1]
-                elif q[0] == 'w': km_texts += [q[1], q[2]]
-km_n = 0
-for t in km_texts:
-    if t in table or not HAS_KANJI.search(EXPL.sub('', t)):
-        continue
-    out = []
-    for part in EXPL.split(t):
-        if EXPL.fullmatch(part) or not HAS_KANJI.search(part):
-            out.append(part)
-        else:
-            m = markup(part)
-            if m is None:
-                lost.append(part[:30])
-                m = part
-            out.append(m)
-    table[t] = ''.join(out)
-    km_n += 1
-print(f'ことばの きまり: {km_n} 文')
+    pathlib.Path(root / 'src' / 'data' / 'ruby.json').write_text(
+        json.dumps(table, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+    print(f'ruby.json: {len(table)} 文に ふりがな', f'(あきらめた {len(lost)} 文)' if lost else '')
+    for t in lost[:10]:
+        print('  -', t)
 
-pathlib.Path(root / 'src' / 'data' / 'ruby.json').write_text(
-    json.dumps(table, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
-print(f'ruby.json: {len(table)} 文に ふりがな', f'(あきらめた {len(lost)} 文)' if lost else '')
-for t in lost[:10]:
-    print('  -', t)
+
+if __name__ == '__main__':
+    main()

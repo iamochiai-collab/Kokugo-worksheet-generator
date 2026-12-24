@@ -251,6 +251,7 @@ python3 tools/check_reads.py     # 長文の データ(形・へんな 文字・
 node tools/test/youji.js         # ようじの プリントを ぜんぶ 作り、1枚に 入るか・ことば あそびの 答えが 正しいかを 見る
 python3 tools/check_kimari.py    # ことばの きまりの データ(学年の 漢字・へんな 文字・重複)
 node tools/test/kimari.js        # ことばの きまりを ぜんぶ 作り、1枚に 入るか・問題数・答えを 見る
+node tools/test/meisaku.js      # 名作を 読もうの 場面を ぜんぶ 作り、1枚に 入るかを 見る
 node tools/test/shots.js         # README 用の 画像を とり直す
 ```
 
@@ -310,6 +311,18 @@ node tools/test/shots.js         # README 用の 画像を とり直す
 
 - 読解(物語文・縦書き)の プリント
 - 部首・筆順・同音異義語
+
+## 名作を 読もう
+
+著作権の 切れた 名作 12作品を、ほんものの 文章の まま 場面に 分けて(83場面・332問)、1まいに 1場面ずつ 読む プリントです(`kind: "meisaku"`。シードの 番号が 場面の 番号)。どの 学年でも 12作品 ぜんぶ えらべます。
+
+- `src/meisaku/<作品>.txt`:青空文庫の 本文(《ふりがな》つき)と 底本の 記録
+- `src/meisaku/scenes1.txt`・`scenes2.txt`:場面の 分け方(段落の はんい)・言葉の 意味・問い(正しい 答え|まちがい|まちがい)
+- `src/meisaku/yomi.json`:機械の ふりがなの 読みちがいを 直す 表
+- 直したら `python3 tools/make_meisaku.py` → `python3 tools/build.py` → `node tools/test/meisaku.js`(学年を しぼる ときは `… meisaku.js 4,5`)
+- 作品を 足す ときは、作者が 1967年 までに なくなって いて、青空文庫で「著作権なし」の ものだけに します。
+
+本文は [青空文庫](https://www.aozora.gr.jp/)の ものです。底本は プリントの 本文の 下に 出ます。「でんでんむしのかなしみ」だけは、カタカナ・むかしの かなづかいを いまの ひらがなに 直しています。
 
 ## 著作権・ライセンス
 

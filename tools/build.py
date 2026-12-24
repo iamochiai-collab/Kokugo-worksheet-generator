@@ -75,6 +75,11 @@ for path in sorted(root.glob('src/data/read*.json')):
     print(f'  {path.name}: {len(data)} 話')
 blocks += reads
 
+# --- 名作を 読もう(tools/make_meisaku.py が 作る) ---
+ms = root / 'src' / 'data' / 'meisaku.json'
+if ms.exists():
+    blocks.append(f'  var meisakuData = {json.dumps(json.loads(ms.read_text(encoding="utf-8")), ensure_ascii=False)};')
+
 # --- 長文プリントの 土台の 高さ(tools/measure_layout.js が 書く) ---
 qwr = root / 'src' / 'data' / 'qwrite.json'
 if qwr.exists():
