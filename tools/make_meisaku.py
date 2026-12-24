@@ -80,8 +80,10 @@ for f in sorted(SRC.glob('scenes*.txt')):
                 a, _, b = r.partition('-')
                 idx += range(int(a), int(b or a) + 1)
             raw = [W['_p'][i] for i in idx]
-            ps = '\n'.join(plain(x) for x in raw)
-            ruby[ps] = '\n'.join(mark(x, W['_k'], W['_f']) for x in raw)
+            # 「＋」で はじまる 行は、長い 段落を とちゅうで 分けた もの(まえの 行に つづける)
+            glue = lambda xs: '\n'.join(xs).replace('\n＋', '').lstrip('＋')
+            ps = glue([plain(x) for x in raw])
+            ruby[ps] = glue([mark(x, W['_k'], W['_f']) for x in raw])
             S = {'id': f"m-{W['id']}-{len(W['scenes']) + 1:02d}", 'name': name, 'passage': ps, 'questions': [], 'vocab': []}
             W['scenes'].append(S); S['_i'] = idx
         elif k == 'v':
