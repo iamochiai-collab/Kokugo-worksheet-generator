@@ -731,8 +731,11 @@ ruby rt { font-size: 0.5em; font-weight: normal; letter-spacing: 0; line-height:
 .q-read .q-list .paren u { display: inline-block; min-width: 2.2em; text-align: center; text-decoration: none; }
 .q-read .free { padding-left: 2.4em; }
 .q-read .free .fl { border-bottom: 1px solid #888; height: 7.5mm; display: flex; align-items: flex-end; }
-.q-read .free .ans.ex { font-size: 0.85em; line-height: 1.25; }
-.sheet.long.g1 .q-read .free .fl, .sheet.long.g2 .q-read .free .fl { height: 9mm; }
+.q-read .free .fl { position: relative; --lp: 7.5mm; }
+/* 答えの れいが 長い ときは、1本目の 線から 2本目の 線へ つづける(問いに かさならない ように) */
+.q-read .free .ans.ex { position: absolute; top: 0; left: 0; right: 0; font-size: 0.85em; line-height: calc(var(--lp) + 0.6mm); max-height: calc(var(--lp) * 2); }
+.q-read .free .ans.ex ruby, .q-read .free .ans.ex rt { line-height: 1; }
+.sheet.long.g1 .q-read .free .fl, .sheet.long.g2 .q-read .free .fl { height: 9mm; --lp: 9mm; }
 .q-read .mark {
   display: inline-block; background: var(--ink); color: #fff; font-size: 8pt; font-weight: bold;
   width: 1.7em; height: 1.7em; line-height: 1.7em; text-align: center; border-radius: 50%; flex: 0 0 auto;
@@ -1159,8 +1162,9 @@ body[data-orient="l"] { --paper-w: 297mm; --paper-h: 210mm; }
 .sheet.stv .vocab { display: flex; flex-direction: column; gap: 2mm; margin: 0; margin-block-start: 1mm; }
 .sheet.stv .q-read .nk-cells, .sheet.stv .q-read .q-list, .sheet.stv .q-read .free { padding: 0; padding-inline-start: 2.2em; }
 .sheet.stv .q-read .nk-cell { margin: 0; margin-block-start: -1px; }
-.sheet.stv .q-read .free { display: flex; flex-direction: row; }
-.sheet.stv .q-read .free .fl { height: auto; width: 7.5mm; border: 0; border-left: 1px solid #888; }
+.sheet.stv .q-read .free { display: block; }
+.sheet.stv.long .q-read .free .fl { height: auto; width: var(--lp); border: 0; border-left: 1px solid #888; }
+.sheet.stv .q-read .free .ans.ex { left: auto; right: 0; top: 0; bottom: 0; height: auto; max-height: none; width: calc(var(--lp) * 2); line-height: var(--lp); }
 .sheet.stv .vocab .v { align-items: flex-start; }
 .sheet.stv .vocab .v .word { min-width: 0; min-inline-size: 5em; }
 .sheet.stv .vocab .v .line { height: auto; width: auto; flex: 1; block-size: 7mm; border: 0; border-inline-start: 0; border-left: 1.2px solid var(--rule); }
@@ -1946,7 +1950,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   // 小6は 小5と 同じ 話(5・6年用に 書かれた もの)に、小6だけの 話(read6)を 足して 使う
   //   あとから 足した 話(id が a5-…)は うしろに まわす(前の 番号の 話が ずれない ように)
-  if (READS[5]) { const n6 = READS[6] || [], b6 = (x) => /^b[56]-/.test(x.id); READS[6] = READS[5].filter((s) => !/^[ab]5-/.test(s.id)).concat(n6.filter((x) => !b6(x)), READS[5].filter((s) => /^a5-/.test(s.id)), READS[5].filter(b6), n6.filter(b6)); }
+  if (READS[5]) { const n6 = READS[6] || [], late = (x) => /^[bc][56]-/.test(x.id); READS[6] = READS[5].filter((s) => !/^[abc]5-/.test(s.id)).concat(n6.filter((x) => !late(x)), READS[5].filter((s) => /^a5-/.test(s.id)), ...['b', 'c'].flatMap((k) => [READS[5], n6].map((L) => L.filter((s) => s.id.startsWith(k + '5-') || s.id.startsWith(k + '6-'))))); }
   const hasLong = (g) => Boolean(READS[g] && READS[g].length);
   // 名作を 読もう(著作権の 切れた 作品。tools/make_meisaku.py が 作る)
   const MS = typeof meisakuData !== "undefined" ? meisakuData : { works: [], ruby: {}, mean: {} };
@@ -8044,7 +8048,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/25", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いを ふやした(どの 学年も 1つの ジャンルに 2話ずつ、ぜんぶで 112話)", g: 3, sel: '.kk-card[data-story]' },
+    { d: "26/12/25", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いを ふやした(どの 学年も 1つの ジャンルに 6話ずつ、ぜんぶで 336話)", g: 3, sel: '.kk-card[data-story]' },
     { d: "26/12/25", t: "漢字の 読み書き:たて書き(右から)も えらべる ように(せっていの「書き方」。先生の 声から)", g: 2, sel: '.kk-card[data-kind="both"]', opts: { kdir: "tate" } },
     { d: "26/12/24", t: "くっつきの ことば「が・に・で・と」:絵を 見て、（　）に □から えらんで 書く(★1 2つから・★2 4つから・★3（　）が 2つ)。「は・を・へ」の つぎに", g: 1, sel: '.kk-card[data-kind="kuttsuki"]' },
     { d: "26/12/24", t: "文の まちがい さがし:「わたしわ こおえんえ いきました」の まちがいを 見つける(★1 まちがいの 数を おしえる・★2 線を ひく・★3 ただしく 書く)", g: 1, sel: '.kk-card[data-kind="machibun"]' },

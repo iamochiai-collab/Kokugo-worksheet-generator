@@ -1,0 +1,8 @@
+// 自分の 考えを 書く 問いの「れい」が、答えの プリントで 線から はみ出さないか(よこ書き・たて書き)
+const { chromium } = require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:1400}});await p.goto('file://'+require('path').resolve(__dirname,'../../build/test.html'));
+const r=await p.evaluate(()=>{const T=window.__T,h=document.getElementById('sheets');document.body.dataset.view='sheet';const bad=[];let n=0,two=0;const G=['poem','letter','diary','folk','bio','record','howto','news','talk'];
+for(const tate of [false,true])for(const furi of ['none','all'])for(let g=1;g<=7;g++)for(const ge of G){const L=T.storiesOf(g,ge);if(!L.length)continue;for(let k=1;k<=L.length;k++){const s=T.buildSheet({grade:g,gStory:g,kind:'long',level:2,seed:k,no:1,nRead:0,nWrite:0,furi,genre:ge});s.tate=tate;h.innerHTML=T.sheetHtml(s,{answer:true});T.fixZoom(h);if(s.tate)T.applyOrient(h);
+for(const e of h.querySelectorAll('.ans.ex')){n++;const v=getComputedStyle(e).writingMode!=='horizontal-tb';const R=document.createRange();R.selectNodeContents(e);const t=R.getBoundingClientRect(),f=e.closest('.free').getBoundingClientRect(),fl=e.closest('.fl').getBoundingClientRect();
+const over=v?Math.max(f.left-t.left,t.right-f.right,t.bottom-f.bottom):Math.max(t.bottom-f.bottom,f.top-t.top,t.right-f.right);const u=v?fl.width:fl.height;if((v?t.width:t.height)>u*1.2)two++;if(over>u*0.15)bad.push([tate,v,furi,g,ge,k,Math.round(over/u*100)/100,e.textContent.slice(0,14)])}}}
+return {n,two,nb:bad.length,bad:bad.sort((a,b)=>b[6]-a[6]).slice(0,25)}});console.log(JSON.stringify(r).replace(/\],\[/g,'],\n['));
+await b.close();process.exit(r.nb?1:0)})()
