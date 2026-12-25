@@ -57,6 +57,34 @@ const path = require('path');
       }
     }
   }
+  // 漢字の 読み書きの たて書き(svg):1枚に 入る 数の くみあわせ ぜんぶで、1ページに おさまり、問題が ぜんぶ 出るか
+  const vbad = await page.evaluate(() => {
+    const T = window.__T, out = [];
+    for (let g = 1; g <= T.BANKS.length; g++) for (const tk of [false, true]) for (const big of [false, true]) for (const grow of [false, true]) {
+      const lk = (tk ? 'tk' : 'normal') + (big ? 'L' : '');
+      for (let nr = 0; nr <= 16; nr += 2) for (let nw = 0; nw <= 16; nw += 2) {
+        if (!nr && !nw || !T.fits(lk, nr, nw, g)) continue;
+        for (const level of [1, 2, 3]) for (const seed of [1, 7, 23, 99]) {
+          const kind = nr && nw ? 'both' : nr ? 'read' : 'write';
+          const sheet = T.buildSheet({ grade: g, kind, level, count: nr + nw, seed, no: 1, nRead: nr, nWrite: nw, tk, big });
+          const L = T.ktLayout(sheet, grow), where = `たて書き 学年${g} 読み${nr} 書き${nw}${tk ? ' 大きい字' : ''}${big ? ' 大きいます' : ''} ★${level} seed${seed}`;
+          const placed = L.pages.flat().reduce((a, e) => a + e.b.its.length, 0);
+          if (placed !== nr + nw) out.push(`${where}: 問題が ${placed} 問(${nr + nw} 問の はず)`);
+          // ふつうの 数(よこ書きの はじめの 数)は 1ページ。読みと 書きの 数が かたよる ときは 2ページまで
+          const def = ((tk ? T.TK_DEFAULTS : T.DEFAULTS)[kind] || []).join() === [nr, nw].join();
+          if (L.pages.length > (def ? 1 : 2)) out.push(`${where}: ${L.pages.length} ページに なった`);
+          for (const p of L.pages) for (const e of p) {
+            const bottom = e.y + (e.head ? 13 : e.cont ? 5 : 0) + e.b.h;
+            if (bottom > 250.01) out.push(`${where}: 下に はみ出し ${bottom.toFixed(1)}mm`);
+          }
+          const html = T.ktSheetsHtml(sheet, { answer: true, grow }).join('');
+          if (!html.includes('<svg')) out.push(`${where}: 紙が できない`);
+        }
+      }
+    }
+    return out;
+  });
+  bad.push(...vbad);
   await browser.close();
   if (bad.length) {
     console.log(`NG ${bad.length} 件`);
