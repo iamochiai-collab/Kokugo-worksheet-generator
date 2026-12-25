@@ -1950,7 +1950,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
   }
   // 小6は 小5と 同じ 話(5・6年用に 書かれた もの)に、小6だけの 話(read6)を 足して 使う
   //   あとから 足した 話(id が a5-…)は うしろに まわす(前の 番号の 話が ずれない ように)
-  if (READS[5]) { const n6 = READS[6] || [], late = (x) => /^[bc][56]-/.test(x.id); READS[6] = READS[5].filter((s) => !/^[abc]5-/.test(s.id)).concat(n6.filter((x) => !late(x)), READS[5].filter((s) => /^a5-/.test(s.id)), ...['b', 'c'].flatMap((k) => [READS[5], n6].map((L) => L.filter((s) => s.id.startsWith(k + '5-') || s.id.startsWith(k + '6-'))))); }
+  if (READS[5]) { const n6 = READS[6] || [], late = (x) => /^[bcd][56]-/.test(x.id); READS[6] = READS[5].filter((s) => !/^[abcd]5-/.test(s.id)).concat(n6.filter((x) => !late(x)), READS[5].filter((s) => /^a5-/.test(s.id)), ...['b', 'c', 'd'].flatMap((k) => [READS[5], n6].map((L) => L.filter((s) => s.id.startsWith(k + '5-') || s.id.startsWith(k + '6-'))))); }
   const hasLong = (g) => Boolean(READS[g] && READS[g].length);
   // 名作を 読もう(著作権の 切れた 作品。tools/make_meisaku.py が 作る)
   const MS = typeof meisakuData !== "undefined" ? meisakuData : { works: [], ruby: {}, mean: {} };
@@ -8048,7 +8048,7 @@ a.xsite-a:focus-visible { outline: 3px solid var(--xc); outline-offset: 2px; }
      { d:日づけ, t:文, g:学年(0=ようじ), sel:ホームの カード, opts:{せってい}, tab:"stage"|"domain", domain }
      ★ 機能を 足したら ここにも 1行 足すこと(10こまで 出す) */
   const CHANGES = [
-    { d: "26/12/25", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いを ふやした(どの 学年も 1つの ジャンルに 6話ずつ、ぜんぶで 336話)", g: 3, sel: '.kk-card[data-story]' },
+    { d: "26/12/25", t: "文章読解:詩・手紙・日記・昔話・伝記・記録文・説明書・新聞・話し合いを ふやした(どの 学年も 1つの ジャンルに 8話ずつ、ぜんぶで 448話)", g: 3, sel: '.kk-card[data-story]' },
     { d: "26/12/25", t: "漢字の 読み書き:たて書き(右から)も えらべる ように(せっていの「書き方」。先生の 声から)", g: 2, sel: '.kk-card[data-kind="both"]', opts: { kdir: "tate" } },
     { d: "26/12/24", t: "くっつきの ことば「が・に・で・と」:絵を 見て、（　）に □から えらんで 書く(★1 2つから・★2 4つから・★3（　）が 2つ)。「は・を・へ」の つぎに", g: 1, sel: '.kk-card[data-kind="kuttsuki"]' },
     { d: "26/12/24", t: "文の まちがい さがし:「わたしわ こおえんえ いきました」の まちがいを 見つける(★1 まちがいの 数を おしえる・★2 線を ひく・★3 ただしく 書く)", g: 1, sel: '.kk-card[data-kind="machibun"]' },
